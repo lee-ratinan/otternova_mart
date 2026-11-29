@@ -9,6 +9,9 @@ $routes->get('terms-of-service', 'Home::termsOfService');
 $routes->get('terms-of-service/v/(:segment)', 'Home::termsOfService/$1'); // an earlier version, by its label
 $routes->get('privacy-policy', 'Home::privacyPolicy');
 $routes->get('privacy-policy/v/(:segment)', 'Home::privacyPolicy/$1'); // an earlier version, by its label
+// Otternova's announcements shown now, for the line at the top of the mart's own pages (JSON); under _/ so that no
+// business slug can be taken for it
+$routes->get('_/announcements', 'Home::announcements');
 
 // BUSINESS //
 // product info page

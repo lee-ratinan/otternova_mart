@@ -3,6 +3,7 @@
 namespace App\Controllers;
 
 use CodeIgniter\Exceptions\PageNotFoundException;
+use CodeIgniter\HTTP\ResponseInterface;
 
 class Home extends BaseController
 {
@@ -61,6 +62,29 @@ class Home extends BaseController
             'failed'           => $failed,
             'page_url'         => static fn (int $n): string => base_url('search') . '?' . http_build_query(['q' => $q] + ($n > 1 ? ['page' => $n] : [])),
         ]);
+    }
+
+    /**
+     * GET _/announcements: Otternova's announcements to the customers shown now, from LINK_INTERNAL_API
+     * v1/mart/announcements in the page's language, for partials/announcement_line;
+     * {announcements: [{public_id, message, link_url}]}, none when the API cannot be reached
+     * @return ResponseInterface
+     */
+    public function announcements(): ResponseInterface
+    {
+        [$code, $body] = $this->fetchApi('v1/mart/announcements', ['lang' => $this->request->getLocale()]);
+        $live = [];
+        if ($code === 200 && is_array($body['data']['announcements'] ?? null)) {
+            foreach ($body['data']['announcements'] as $row) {
+                $live[] = [
+                    'public_id' => (string) ($row['public_id'] ?? ''),
+                    'message'   => (string) ($row['message'] ?? ''),
+                    'link_url'  => (string) ($row['link_url'] ?? ''),
+                ];
+            }
+        }
+
+        return $this->response->setJSON(['announcements' => $live])->setHeader('Cache-Control', 'no-store');
     }
 
     /**
