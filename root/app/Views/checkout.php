@@ -150,12 +150,12 @@ foreach (array_keys($errors) as $field) {
                             <div class="section-fields">
                                 <div class="option-list" id="shipping-options">
                                     <?php foreach ($checkout['shipping_methods'] as $method): ?>
-                                        <label class="option<?= $method['available'] ? '' : ' unavailable' ?>" data-method="<?= esc($method['public_id'], 'attr') ?>">
+                                        <label class="option<?= $method['selectable'] ? '' : ' unavailable' ?>" data-method="<?= esc($method['public_id'], 'attr') ?>">
                                             <input type="radio" name="shipping" value="<?= esc($method['public_id'], 'attr') ?>" data-type="<?= esc($method['type'], 'attr') ?>"
-                                                <?= $checkout['shipping'] === $method['public_id'] || ($checkout['shipping'] === '' && $state['choice']['shipping'] === $method['public_id']) ? 'checked' : '' ?><?= $method['available'] ? '' : ' disabled' ?>>
+                                                <?= $checkout['shipping'] === $method['public_id'] || ($checkout['shipping'] === '' && $state['choice']['shipping'] === $method['public_id']) ? 'checked' : '' ?><?= $method['selectable'] ? '' : ' disabled' ?>>
                                             <span class="option-body">
                                                 <span class="option-name"><?= esc($method['name']) ?></span>
-                                                <span class="option-note" data-note><?= esc(implode(' · ', array_filter([$method['unavailable'], $method['eta'], $method['store'], $method['description']]))) ?></span>
+                                                <span class="option-note" data-note><?= esc(implode(' · ', array_filter([$method['unavailable'], $method['area'], $method['eta'], $method['store'], $method['description']]))) ?></span>
                                             </span>
                                             <span class="option-fee" data-fee><?= esc($method['fee']) ?></span>
                                         </label>
@@ -424,10 +424,10 @@ foreach (array_keys($errors) as $field) {
                 methods.forEach((method) => {
                     const option = form.querySelector('.option[data-method="' + method.public_id + '"]');
                     if (!option) return;
-                    option.classList.toggle('unavailable', !method.available);
-                    option.querySelector('input').disabled = !method.available;
+                    option.classList.toggle('unavailable', !method.selectable);
+                    option.querySelector('input').disabled = !method.selectable;
                     option.querySelector('[data-fee]').textContent = method.fee;
-                    option.querySelector('[data-note]').textContent = [method.unavailable, method.eta, method.store, method.description].filter(Boolean).join(' · ');
+                    option.querySelector('[data-note]').textContent = [method.unavailable, method.area, method.eta, method.store, method.description].filter(Boolean).join(' · ');
                 });
                 // a way to pay kept to the store (cash) cannot be had for a parcel: off, and unpicked
                 data.payment_methods.forEach((method) => {
@@ -451,6 +451,8 @@ foreach (array_keys($errors) as $field) {
             form.addEventListener('change', (event) => {
                 if (event.target.name === 'shipping') { showDelivery(); requote(); }
                 if (event.target.name === 'pickup_store') { pickupStore = event.target.value; requote(); }
+                // a home delivery may deliver to some provinces only
+                if (event.target.name === 'subdivision_code') requote();
                 if (event.target.name === 'payment') { show(byId('payment-error'), ''); requote(); }
             });
             byId('discount-apply').addEventListener('click', () => { if (byId('discount').value.trim() !== '') requote(); });

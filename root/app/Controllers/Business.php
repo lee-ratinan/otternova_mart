@@ -427,7 +427,7 @@ class Business extends BaseController
             return redirect()->to($this->businessUrl($businessSlug, 'cart'));
         }
         $state = $this->checkoutState($businessSlug);
-        [$code, $quote] = $this->quoteCart($businessSlug, $lines, $state['choice'], $locale);
+        [$code, $quote] = $this->quoteCart($businessSlug, $lines, self::quoteChoice($state), $locale);
         if ($code !== 200) {
             return redirect()->to($this->businessUrl($businessSlug, 'cart'))->with('cart_error', lang('Business.cart.try-again'));
         }
@@ -459,7 +459,7 @@ class Business extends BaseController
             'meta_keywords'    => $site['meta']['keywords'],
             'site'             => $site,
             'state'            => $state,
-            'checkout'         => $this->checkoutView($quote, $lines, $currency, $locale),
+            'checkout'         => $this->checkoutView($quote, $lines, $currency, $locale, $state['delivery']['subdivision_code']),
             'errors'           => session()->getFlashdata('checkout_errors') ?? [],
             'error'            => session()->getFlashdata('checkout_error'),
             'notices'          => session()->getFlashdata('checkout_notices') ?? [],
@@ -1333,7 +1333,7 @@ class Business extends BaseController
         if ($missing > 0) {
             return redirect()->to($cart)->with('cart_error', lang('Business.cart.names-needed', [$missing]));
         }
-        [$code, $quote] = $this->quoteCart($businessSlug, $lines, $this->checkoutState($businessSlug)['choice'], $locale);
+        [$code, $quote] = $this->quoteCart($businessSlug, $lines, self::quoteChoice($this->checkoutState($businessSlug)), $locale);
         if ($code !== 200) {
             return redirect()->to($cart)->with('cart_error', lang('Business.cart.try-again'));
         }
@@ -1357,7 +1357,7 @@ class Business extends BaseController
         $site   = $this->site($businessSlug, $locale);
         $lines  = $this->cartLines($businessSlug);
         $state  = $this->rememberCheckout($businessSlug);
-        [$code, $quote] = $lines === [] ? [200, null] : $this->quoteCart($businessSlug, $lines, $state['choice'], $locale);
+        [$code, $quote] = $lines === [] ? [200, null] : $this->quoteCart($businessSlug, $lines, self::quoteChoice($state), $locale);
         if ($code !== 200) {
             return $this->response->setStatusCode(503)->setJSON(['ok' => false, 'message' => lang('Business.cart.try-again')]);
         }
@@ -1366,7 +1366,8 @@ class Business extends BaseController
         }
         $this->dropBadDiscount($businessSlug, $quote);
 
-        return $this->response->setJSON(['ok' => true, 'checkout' => $this->checkoutView($quote, $lines, (string) $site['business']['currency_code'], $locale)]);
+        return $this->response->setJSON(['ok' => true, 'checkout' => $this->checkoutView($quote, $lines, (string) $site['business']['currency_code'], $locale,
+            $state['delivery']['subdivision_code'])]);
     }
 
     /**
@@ -1421,10 +1422,10 @@ class Business extends BaseController
                 return $cart;
             }
 
-            return redirect()->to($back)->with('checkout_errors', $this->apiErrors($body['errors'] ?? []));
+            return redirect()->to($back)->with('checkout_errors', $this->apiErrors($body['errors'] ?? [], $state['delivery']['subdivision_code']));
         }
         if ($code === 422) {
-            return redirect()->to($back)->with('checkout_errors', $this->apiErrors($body['errors'] ?? []));
+            return redirect()->to($back)->with('checkout_errors', $this->apiErrors($body['errors'] ?? [], $state['delivery']['subdivision_code']));
         }
 
         return redirect()->to($back)->with('checkout_error', lang('Business.cart.try-again'));
@@ -2805,6 +2806,15 @@ class Business extends BaseController
     }
 
     /**
+     * The choices of a checkout as v1/mart/quote takes them: with the address's province, so a home delivery limited to
+     * some provinces says whether it delivers there
+     */
+    private static function quoteChoice(array $state): array
+    {
+        return $state['choice'] + ['subdivision_code' => (string) ($state['delivery']['subdivision_code'] ?? '')];
+    }
+
+    /**
      * v1/mart/quote for the cart
      * @return array{int, array|null} [http status, the quote]
      */
@@ -2878,8 +2888,12 @@ class Business extends BaseController
         };
     }
 
-    /** v1/mart/order's errors (field => code) as the checkout page shows them */
-    private function apiErrors(array $errors): array
+    /**
+     * v1/mart/order's errors (field => code) as the checkout page shows them
+     * @param string $subdivision the address's province: a home delivery that does not deliver there asks for one when
+     *                            there is none
+     */
+    private function apiErrors(array $errors, string $subdivision = ''): array
     {
         $out = [];
         foreach ($errors as $field => $code) {
@@ -2890,7 +2904,7 @@ class Business extends BaseController
             } elseif (str_starts_with($field, 'lines.')) {
                 $out['lines'] = lang('Business.checkout.changed');
             } elseif ($field === 'shipping') {
-                $out['shipping'] = $this->shippingError($code);
+                $out['shipping'] = $code === 'area' && $subdivision === '' ? lang('Business.checkout.area-choose-province') : $this->shippingError($code);
             } elseif ($field === 'discount') {
                 $out['discount'] = $this->discountError(['code' => $code]);
             } elseif ($field === 'payment') {
@@ -2919,6 +2933,7 @@ class Business extends BaseController
             'pickup_store'  => lang('Business.checkout.pickup-store-required'),
             'stock'         => lang('Business.checkout.unavailable-stock'),
             'weight'        => lang('Business.checkout.unavailable-weight'),
+            'area'          => lang('Business.checkout.unavailable-area'),
             'none'          => lang('Business.checkout.no-shipping'),
             default         => lang('Business.checkout.shipping-required'),
         };
@@ -2937,12 +2952,39 @@ class Business extends BaseController
     }
 
     /**
+     * Where a home delivery limited to some provinces delivers, as its note reads: the first few provinces by name
+     * @param list<array{country_code: string, subdivision_code: string|null}> $areas
+     * @return string|null Null when it delivers anywhere in the country
+     */
+    private static function areaNote(array $areas): ?string
+    {
+        $names = [];
+        foreach ($areas as $area) {
+            $code = (string) ($area['subdivision_code'] ?? '');
+            if ($code !== '') {
+                $names[] = listSupportedSubdivisions((string) $area['country_code'])[$code] ?? $code;
+            }
+        }
+        if ($names === []) {
+            return null;
+        }
+        $shown = 3;
+
+        return count($names) <= $shown
+            ? lang('Business.checkout.area-only', [implode(', ', $names)])
+            : lang('Business.checkout.area-only-more', [implode(', ', array_slice($names, 0, $shown)), count($names) - $shown]);
+    }
+
+    /**
      * v1/mart/quote as the checkout page shows it
      * @return array{lines: list<array>, needs_shipping: bool, shipping_methods: list<array>, shipping: string,
      *               pickup_store: string, shipping_error: string|null, discount: array|null, discount_error: string|null,
      *               payment_methods: list<array>, payment: string, payment_error: string|null, totals: array}
+     * A home delivery that does not deliver to the province (or no province is chosen yet) can still be picked, so the
+     * address, with its province, can be filled in; it says where it delivers, and the shipping error why it cannot.
+     * @param string $subdivision the address's province, '' while none is chosen
      */
-    private function checkoutView(array $quote, array $lines, string $currency, string $locale): array
+    private function checkoutView(array $quote, array $lines, string $currency, string $locale, string $subdivision = ''): array
     {
         $money  = fn (string $amount): string => $this->money((float) $amount, $currency, $locale);
         $images = array_column($lines, 'image', 'id');
@@ -2969,7 +3011,9 @@ class Business extends BaseController
                 'eta'           => $m['eta_days_max'] === null ? null : lang('Business.checkout.eta', [$m['eta_days_min'] ?? $m['eta_days_max'], $m['eta_days_max']]),
                 'fee'           => (float) $m['fee'] === 0.0 ? lang('Business.checkout.free') : $money($m['fee']),
                 'available'     => $m['available'],
-                'unavailable'   => $m['available'] ? null : $this->shippingError($m['unavailable']),
+                'selectable'    => $m['available'] || ($m['unavailable'] ?? null) === 'area',
+                'unavailable'   => $m['available'] || ($m['unavailable'] ?? null) === 'area' ? null : $this->shippingError($m['unavailable']),
+                'area'          => self::areaNote((array) ($m['areas'] ?? [])),
                 'store'         => $m['store']['name'] ?? null,
                 'pickup_stores' => $m['pickup_stores'] === null ? null : array_map(fn (array $store): array => [
                     'public_id' => $store['public_id'],
@@ -2980,7 +3024,11 @@ class Business extends BaseController
             'shipping'        => $quote['shipping']['public_id'] ?? '',
             'shipping_type'   => $quote['shipping']['type'] ?? null,
             'pickup_store'    => $quote['shipping']['pickup_store']['public_id'] ?? '',
-            'shipping_error'  => in_array($quote['shipping_error'] ?? null, [null, 'none'], true) ? null : $this->shippingError($quote['shipping_error']),
+            'shipping_error'  => match (true) {
+                in_array($quote['shipping_error'] ?? null, [null, 'none'], true)     => null,
+                $quote['shipping_error'] === 'area' && $subdivision === ''           => lang('Business.checkout.area-choose-province'),
+                default                                                              => $this->shippingError($quote['shipping_error']),
+            },
             'discount'        => $quote['discount'] === null ? null : [
                 'code'        => $quote['discount']['code'],
                 'description' => $quote['discount']['description'],
