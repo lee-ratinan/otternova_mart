@@ -88,6 +88,29 @@ class Home extends BaseController
     }
 
     /**
+     * GET _/promotion/{business}: the promotion the business's pages show now, from LINK_INTERNAL_API v1/mart/promotion
+     * in the page's language, for partials/promotion; {promotion: {public_id, line, link_url, image_url, ends_at} or
+     * null}, null when the API cannot be reached. Under _/ so no business slug clashes with it.
+     * @param string $businessSlug
+     * @return ResponseInterface
+     */
+    public function promotion(string $businessSlug): ResponseInterface
+    {
+        [$code, $body] = $this->fetchApi('v1/mart/promotion', ['business_slug' => $businessSlug, 'lang' => $this->request->getLocale()]);
+        $row       = $code === 200 && is_array($body['data']['promotion'] ?? null) ? $body['data']['promotion'] : null;
+        $https     = static fn (mixed $url): string => is_string($url) && preg_match('#^https?://#i', $url) === 1 ? $url : '';
+        $promotion = $row === null ? null : [
+            'public_id' => (string) ($row['public_id'] ?? ''),
+            'line'      => (string) ($row['line'] ?? ''),
+            'link_url'  => is_string($row['link_url'] ?? null) && preg_match('#^https://#i', $row['link_url']) === 1 ? $row['link_url'] : '',
+            'image_url' => $https($row['image_url'] ?? null),
+            'ends_at'   => (string) ($row['ends_at'] ?? ''),
+        ];
+
+        return $this->response->setJSON(['promotion' => $promotion])->setHeader('Cache-Control', 'no-store');
+    }
+
+    /**
      * Terms of Service page: the marketplace's version in effect, or the earlier one named by $label
      * (/terms-of-service/v/2025-12-01)
      * @param string $label

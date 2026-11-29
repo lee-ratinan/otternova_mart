@@ -115,6 +115,9 @@ $faviconUrl = isset($logo['url']) && $logo['shape'] === 'S' ? $logo['url'] : ass
 <?php if ($preview !== null): ?>
     <div class="alert alert-warning text-center rounded-0 mb-0 py-2 small" role="status"><?= esc(lang('Business.customized.preview-' . $preview)) ?></div>
 <?php endif ?>
+<?php if ($preview === null): // the business's own promotion ?>
+    <?= view('partials/promotion') ?>
+<?php endif ?>
 <header id="header" class="header d-flex align-items-center sticky-top">
     <div class="container d-flex align-items-center justify-content-between">
         <a href="<?= esc($menu[0]['url'] ?? $system_home_url, 'attr') ?>" class="logo d-flex align-items-center">
@@ -289,5 +292,8 @@ $socialLinks  = socialLinksOf($site);
 <script src="<?= assets_url('vendor/swiper11.2.10/swiper-bundle.min.js') ?>"></script>
 <!-- Main JS File -->
 <script src="<?= assets_url('themes/mart-sites/js/main.js') ?>"></script>
+<?php if ($preview === null): ?>
+<script><?= view('scripts/promotion', ['url' => base_url('_/promotion/' . rawurlencode($business_slug))]) ?></script>
+<?php endif ?>
 </body>
 </html>

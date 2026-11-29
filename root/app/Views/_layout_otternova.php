@@ -66,6 +66,9 @@
 <?php if (! isset($business_slug)): // Otternova's announcements, on the mart's own pages only ?>
     <?= view('partials/announcement_line') ?>
 <?php endif ?>
+<?php if (isset($business_slug) && empty($preview)): // the business's own promotion, on its shop pages ?>
+    <?= view('partials/promotion') ?>
+<?php endif ?>
 <header id="header" class="header position-relative">
     <!-- Main Header -->
     <div class="main-bar">
@@ -451,6 +454,9 @@ $socialLinks  = socialLinksOf($site);
 <script>AOS.init();</script>
 <?php if (! isset($business_slug)): ?>
 <script><?= view('scripts/announcement_line', ['url' => base_url('_/announcements')]) ?></script>
+<?php endif ?>
+<?php if (isset($business_slug) && empty($preview)): ?>
+<script><?= view('scripts/promotion', ['url' => base_url('_/promotion/' . rawurlencode($business_slug))]) ?></script>
 <?php endif ?>
 </body>
 </html>

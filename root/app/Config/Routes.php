@@ -12,6 +12,7 @@ $routes->get('privacy-policy/v/(:segment)', 'Home::privacyPolicy/$1'); // an ear
 // Otternova's announcements shown now, for the line at the top of the mart's own pages (JSON); under _/ so that no
 // business slug can be taken for it
 $routes->get('_/announcements', 'Home::announcements');
+$routes->get('_/promotion/(:segment)', 'Home::promotion/$1'); // a business's promotion, for its shop pages
 
 // BUSINESS //
 // product info page
