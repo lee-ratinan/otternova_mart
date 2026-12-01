@@ -39,9 +39,17 @@ $faviconUrl = isset($logo['url']) && $logo['shape'] === 'S' ? $logo['url'] : ass
     <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
     <?php if (isset($google_fonts_url)): ?>
         <link href="<?= esc($google_fonts_url, 'attr') ?>" rel="stylesheet">
+    <?php elseif ('th' == $locale): ?>
+        <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Thai:wght@400..700&family=Prompt:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+    <?php elseif ('ja' == $locale): ?>
+        <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;700&family=Noto+Serif+JP:wght@400..700&display=swap" rel="stylesheet">
+    <?php elseif ('zh-TW' == $locale): ?>
+        <link href="https://fonts.googleapis.com/css2?family=Chiron+GoRound+TC:wght@400..700&family=Noto+Serif+TC:wght@400..700&display=swap" rel="stylesheet">
+    <?php elseif ('zh-SG' == $locale): ?>
+        <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400..700&family=Noto+Serif+SC:wght@400..700&display=swap" rel="stylesheet">
     <?php else: ?>
-        <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&family=Montserrat:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
-    <?php endif ?>
+        <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@200..700&family=Raleway:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+    <?php endif; ?>
     <!-- Vendor CSS Files -->
     <link href="<?= assets_url('vendor/bootstrap5.3.8/css/bootstrap.min.css') ?>" rel="stylesheet">
     <link href="<?= assets_url('vendor/bootstrap-icons1.13.1/bootstrap-icons.css') ?>" rel="stylesheet">

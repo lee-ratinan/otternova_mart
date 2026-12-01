@@ -992,7 +992,7 @@ if (!function_exists('listDefaultThemeVariables')) {
                 '--nav-font'     => 'Oswald, sans-serif'
             ],
             'ja'    => [
-                '--default-font' => '"Noto Sans JP", system-ui, -apple-system, "Noto Sans", sans-serif',
+                '--default-font' => '"Noto Serif JP", system-ui, -apple-system, "Noto Sans", sans-serif',
                 '--heading-font' => '"M PLUS Rounded 1c", sans-serif',
                 '--nav-font'     => '"M PLUS Rounded 1c", sans-serif'
             ],
@@ -1001,10 +1001,15 @@ if (!function_exists('listDefaultThemeVariables')) {
                 '--heading-font' => 'Prompt, sans-serif',
                 '--nav-font'     => 'Prompt, sans-serif'
             ],
+            'zh-SG' => [
+                '--default-font' => '"Noto Serif SC", system-ui, -apple-system, "Noto Sans", sans-serif',
+                '--heading-font' => '"Noto Sans SC", sans-serif',
+                '--nav-font'     => '"Noto Sans SC", sans-serif'
+            ],
             'zh-TW' => [
-                '--default-font' => '"Noto Sans TC", system-ui, -apple-system, "Noto Sans", sans-serif',
-                '--heading-font' => '"Zen Old Mincho", sans-serif',
-                '--nav-font'     => '"Zen Old Mincho", sans-serif'
+                '--default-font' => '"Noto Serif TC", system-ui, -apple-system, "Noto Sans", sans-serif',
+                '--heading-font' => '"Chiron GoRound TC", sans-serif',
+                '--nav-font'     => '"Chiron GoRound TC", sans-serif'
             ]
         ];
         if (in_array($locale, ['id', 'ms'])) {
