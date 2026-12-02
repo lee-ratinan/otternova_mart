@@ -1010,6 +1010,11 @@ if (!function_exists('listDefaultThemeVariables')) {
                 '--default-font' => '"Noto Serif TC", system-ui, -apple-system, "Noto Sans", sans-serif',
                 '--heading-font' => '"Chiron GoRound TC", sans-serif',
                 '--nav-font'     => '"Chiron GoRound TC", sans-serif'
+            ],
+            'ko'    => [
+                '--default-font' => '"Noto Serif KR", system-ui, -apple-system, "Noto Sans", sans-serif',
+                '--heading-font' => '"Chiron GoRound TC", sans-serif',
+                '--nav-font'     => '"Chiron GoRound TC", sans-serif'
             ]
         ];
         if (in_array($locale, ['id', 'ms'])) {
