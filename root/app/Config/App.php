@@ -87,7 +87,9 @@ class App extends BaseConfig
     . '\x{4E00}-\x{9FFF}'  // CJK Unified Ideographs
     . '\x{3040}-\x{309F}'  // Hiragana
     . '\x{30A0}-\x{30FF}'  // Katakana
-    . '\x{AC00}-\x{D7AF}'  // Hangul
+    . '\x{AC00}-\x{D7AF}'  // Hangul Syllables
+    . '\x{1100}-\x{11FF}'  // Hangul Jamo
+    . '\x{3130}-\x{318F}'  // Hangul Compatibility Jamo
     . '\x{00C0}-\x{024F}'  // Latin-1 Supplement + Latin Extended-A/B
     . '\x{1E00}-\x{1EFF}'; // Latin Extended Additional (Vietnamese)
 
@@ -128,7 +130,7 @@ class App extends BaseConfig
      *
      * @var list<string>
      */
-    public array $supportedLocales = ['en-US', 'id', 'ja', 'ms', 'th', 'zh-SG', 'zh-TW'];
+    public array $supportedLocales = ['en-US', 'id', 'ja', 'ko', 'ms', 'th', 'zh-SG', 'zh-TW'];
 
     /**
      * --------------------------------------------------------------------------
