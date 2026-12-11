@@ -41,7 +41,7 @@ return [
         'hero'             => [
             'eyebrow'    => 'OtterNova のショップ',
             'title'      => '個性あるショップを、シンプルなお会計で',
-            'lead'       => 'OtterNovaMart は、OtterNova を利用する小さなお店が商品を販売し、予約を受け付け、お客様の注文を管理する場所です。ショップごとに専用のページと価格があり、お届け方法もそれぞれ異なります。',
+            'lead'       => 'OtterNovaMart は、小さなお店が予約を受け付け、商品を販売する場所です。ショップごとに専用のページと価格があり、お届け方法もそれぞれ異なります。',
             'find-order' => '注文を探す',
             'for-owners' => '事業者の方へ',
         ],
@@ -88,7 +88,7 @@ return [
         ],
         'owners'           => [
             'title' => '事業者の方へ',
-            'text'  => 'OtterNova で商品・サービス・予約をオンラインに掲載し、OtterNovaMart で注文を受け付けましょう。',
+            'text'  => 'OtterNova でサービスや商品をオンラインに掲載しましょう。',
             'cta'   => 'OtterNova を見る',
         ],
     ],

@@ -41,7 +41,7 @@ return [
         'hero'             => [
             'eyebrow'    => 'Kedai di OtterNova',
             'title'      => 'Kedai bebas, satu pembayaran yang mudah',
-            'lead'       => 'OtterNovaMart ialah tempat perniagaan kecil di OtterNova menjual produk, menerima tempahan dan menjejaki pesanan anda. Setiap kedai mempunyai halaman sendiri, harga sendiri dan cara sendiri untuk menghantar barangan kepada anda.',
+            'lead'       => 'OtterNovaMart ialah tempat perniagaan kecil menerima tempahan dan menjual produk mereka. Setiap kedai mempunyai halaman sendiri, harga sendiri dan cara sendiri untuk menghantar barangan kepada anda.',
             'find-order' => 'Cari pesanan saya',
             'for-owners' => 'Ada perniagaan?',
         ],
@@ -88,7 +88,7 @@ return [
         ],
         'owners'           => [
             'title' => 'Ada perniagaan?',
-            'text'  => 'Letakkan produk, perkhidmatan dan tempahan anda dalam talian dengan OtterNova, dan terima pesanan di OtterNovaMart.',
+            'text'  => 'Letakkan perkhidmatan dan produk anda dalam talian dengan OtterNova.',
             'cta'   => 'Lihat OtterNova',
         ],
     ],

@@ -160,7 +160,7 @@ $this->extend('_layout_otternova');
                     </div>
                 </div>
                 <div class="row g-4 offers">
-                    <?php foreach ([['bi-bag', 'products'], ['bi-calendar2-check', 'appointments'], ['bi-people', 'sessions']] as [$icon, $key]): ?>
+                    <?php foreach ([['bi-calendar2-check', 'appointments'], ['bi-people', 'sessions'], ['bi-bag', 'products']] as [$icon, $key]): ?>
                         <div class="col-md-4">
                             <div class="offer">
                                 <i class="bi <?= $icon ?>" aria-hidden="true"></i>

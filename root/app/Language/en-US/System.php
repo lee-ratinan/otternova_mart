@@ -41,7 +41,7 @@ return [
         'hero'             => [
             'eyebrow'    => 'Shops on OtterNova',
             'title'      => 'Independent shops, one simple checkout',
-            'lead'       => 'OtterNovaMart is where small businesses on OtterNova sell their products, take bookings and keep track of your orders. Each shop has its own page, its own prices and its own way of getting things to you.',
+            'lead'       => 'OtterNovaMart is where small businesses take bookings and sell their products. Each shop has its own page, its own prices and its own way of getting things to you.',
             'find-order' => 'Find my order',
             'for-owners' => 'Run a business?',
         ],
@@ -88,7 +88,7 @@ return [
         ],
         'owners'           => [
             'title' => 'Run a business?',
-            'text'  => 'Put your products, services and bookings online with OtterNova, and take orders on OtterNovaMart.',
+            'text'  => 'Put your services and products online with OtterNova.',
             'cta'   => 'See OtterNova',
         ],
     ],

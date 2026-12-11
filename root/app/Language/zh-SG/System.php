@@ -41,7 +41,7 @@ return [
         'hero'             => [
             'eyebrow'    => 'OtterNova 上的商店',
             'title'      => '独立小店，一次轻松结账',
-            'lead'       => 'OtterNovaMart 是 OtterNova 上的小型商家销售产品、接受预约并跟进您订单的地方。每家商店都有自己的页面、自己的价格，以及自己的送货方式。',
+            'lead'       => 'OtterNovaMart 是小型商家接受预约和销售产品的地方。每家商店都有自己的页面、自己的价格，以及自己的送货方式。',
             'find-order' => '查找我的订单',
             'for-owners' => '您是商家吗？',
         ],
@@ -88,7 +88,7 @@ return [
         ],
         'owners'           => [
             'title' => '您是商家吗？',
-            'text'  => '通过 OtterNova 把您的产品、服务和预约放上网，并在 OtterNovaMart 接受订单。',
+            'text'  => '通过 OtterNova 把您的服务和产品放上网。',
             'cta'   => '了解 OtterNova',
         ],
     ],
