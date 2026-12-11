@@ -388,15 +388,15 @@ return [
         'works-at'     => 'Works at',
         'proficiency'  => ['N' => 'native', 'F' => 'fluent', 'C' => 'conversational', 'B' => 'basic'],
     ],
-    // Report to Otternova (Business::report()): a visitor reports the business or one of its products or services
+    // Report to OtterNova (Business::report()): a visitor reports the business or one of its products or services
     'report-page'        => [
-        'title'            => 'Report to Otternova',
+        'title'            => 'Report to OtterNova',
         'report-business'  => 'Report this business',
         'report-product'   => 'Report this product',
         'report-service'   => 'Report this service',
         'about-business'   => 'You are reporting {0}.',
         'about-item'       => 'You are reporting {0} of {1}.',
-        'intro'            => 'Tell Otternova if something here breaks the rules of OtterNovaMart. Our team reviews every report. The business is not told who reported it.',
+        'intro'            => 'Tell OtterNova if something here breaks the rules of OtterNovaMart. Our team reviews every report. The business is not told who reported it.',
         'audience-title'   => 'This business says who it welcomes:',
         'audience'         => [
             'lgbt'     => 'It is LGBTQ+ friendly, or for LGBTQ+ people.',
@@ -417,9 +417,9 @@ return [
         'details'          => 'Details',
         'details-hint'     => 'What did you see, and where? Needed for offensive content and something else.',
         'email'            => 'Your email (optional)',
-        'email-hint'       => 'Only if you want Otternova to contact you about this report. The business never sees it.',
+        'email-hint'       => 'Only if you want OtterNova to contact you about this report. The business never sees it.',
         'send'             => 'Send report',
-        'sent'             => 'Thank you. Otternova will review your report.',
+        'sent'             => 'Thank you. OtterNova will review your report.',
         'check'            => 'Please check the highlighted fields.',
         'failed'           => 'Your report could not be sent. Please try again.',
         'unavailable'      => 'The report form is not available right now. Please try again later.',

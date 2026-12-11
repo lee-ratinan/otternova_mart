@@ -9,7 +9,7 @@ $routes->get('terms-of-service', 'Home::termsOfService');
 $routes->get('terms-of-service/v/(:segment)', 'Home::termsOfService/$1'); // an earlier version, by its label
 $routes->get('privacy-policy', 'Home::privacyPolicy');
 $routes->get('privacy-policy/v/(:segment)', 'Home::privacyPolicy/$1'); // an earlier version, by its label
-// Otternova's announcements shown now, for the line at the top of the mart's own pages (JSON); under _/ so that no
+// OtterNova's announcements shown now, for the line at the top of the mart's own pages (JSON); under _/ so that no
 // business slug can be taken for it
 $routes->get('_/announcements', 'Home::announcements');
 $routes->get('_/promotion/(:segment)', 'Home::promotion/$1'); // a business's promotion, for its shop pages
@@ -45,7 +45,7 @@ $routes->post('(:any)/my-order-history/sign-out', 'Business::signOutOrderHistory
 $routes->get('(:any)/pages/(:segment)', 'Business::showBusinessPages/$1/$2');
 $routes->get('(:any)/design-preview/(:segment)', 'Business::designPreview/$1/$2');
 $routes->get('(:any)/contact-us', 'Business::contactUs/$1'); // the business's contact details and its stores
-$routes->get('(:any)/report', 'Business::report/$1'); // report the business, or ?item= one of its products or services, to Otternova
+$routes->get('(:any)/report', 'Business::report/$1'); // report the business, or ?item= one of its products or services, to OtterNova
 $routes->get('(:any)/staff', 'Business::staff/$1'); // the people it shows, when it shows any
 // business main page
 $routes->get('(:any)/home', 'Business::systemHome/$1'); // show main home

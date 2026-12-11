@@ -385,15 +385,15 @@ return [
         'works-at'     => '勤務店舗',
         'proficiency'  => ['N' => 'ネイティブ', 'F' => '流暢', 'C' => '日常会話', 'B' => '初級'],
     ],
-    // Report to Otternova (Business::report()): a visitor reports the business or one of its products or services
+    // Report to OtterNova (Business::report()): a visitor reports the business or one of its products or services
     'report-page'        => [
-        'title'            => 'Otternovaに報告',
+        'title'            => 'OtterNovaに報告',
         'report-business'  => 'この事業を報告',
         'report-product'   => 'この商品を報告',
         'report-service'   => 'このサービスを報告',
         'about-business'   => '{0}を報告しています。',
         'about-item'       => '{1}の{0}を報告しています。',
-        'intro'            => 'ここにOtterNovaMartのルールに反するものがあれば、Otternovaにお知らせください。すべての報告をチームが確認します。報告者が誰かは事業者に伝えられません。',
+        'intro'            => 'ここにOtterNovaMartのルールに反するものがあれば、OtterNovaにお知らせください。すべての報告をチームが確認します。報告者が誰かは事業者に伝えられません。',
         'audience-title'   => 'この事業は歓迎する人を明示しています：',
         'audience'         => [
             'lgbt'     => 'LGBTQ+フレンドリー、またはLGBTQ+の方向けです。',
@@ -414,9 +414,9 @@ return [
         'details'          => '詳細',
         'details-hint'     => '何を、どこで見ましたか？不快なコンテンツとその他の場合は必須です。',
         'email'            => 'メールアドレス（任意）',
-        'email-hint'       => 'この報告についてOtternovaから連絡を希望する場合のみ。事業者には表示されません。',
+        'email-hint'       => 'この報告についてOtterNovaから連絡を希望する場合のみ。事業者には表示されません。',
         'send'             => '報告を送信',
-        'sent'             => 'ありがとうございます。Otternovaが報告を確認します。',
+        'sent'             => 'ありがとうございます。OtterNovaが報告を確認します。',
         'check'            => 'ハイライトされた項目を確認してください。',
         'failed'           => '報告を送信できませんでした。もう一度お試しください。',
         'unavailable'      => '現在、報告フォームは利用できません。後でもう一度お試しください。',

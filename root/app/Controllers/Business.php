@@ -712,7 +712,7 @@ class Business extends BaseController
     private const REPORT_REASONS = ['PROHIBITED', 'SCAM', 'MISLEADING', 'INTELLECTUAL_PROPERTY', 'OFFENSIVE', 'CHILD_SAFETY', 'OTHER'];
 
     /**
-     * Report to Otternova: the form a visitor reports the business on, or, with ?item=, one of its products or
+     * Report to OtterNova: the form a visitor reports the business on, or, with ?item=, one of its products or
      * services. A closed shop has it too, as its customers' orders go on. The form token comes from
      * v1/mart/report-token, with the audiences the business declared (lgbt, naturist, adult): the page warns that
      * reports about them are ignored and marked as spam. What sendReport() left for the page after a send is shown.
@@ -753,9 +753,9 @@ class Business extends BaseController
 
     /**
      * POST from the report form: reason_code, details, email, item (a product's or service's public_id, or empty),
-     * form_token and website (the honeypot). v1/mart/report takes it to Otternova; its messages, in the visitor's
+     * form_token and website (the honeypot). v1/mart/report takes it to OtterNova; its messages, in the visitor's
      * language, are shown back on the page, and the fields come back filled in after an error, but never the token or
-     * the honeypot. A report sent is answered the same whatever Otternova makes of it.
+     * the honeypot. A report sent is answered the same whatever OtterNova makes of it.
      * @param string $businessSlug
      * @return RedirectResponse To the form
      */

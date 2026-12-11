@@ -27,11 +27,11 @@ return [
     ],
     // OtterNovaMart's own home page (Home::index())
     'home'       => [
-        'meta-description' => 'OtterNovaMart는 Otternova를 이용하는 개인 상점이 주문과 예약을 받는 곳입니다.',
+        'meta-description' => 'OtterNovaMart는 OtterNova를 이용하는 개인 상점이 주문과 예약을 받는 곳입니다.',
         'hero'             => [
-            'eyebrow'    => 'Otternova의 상점',
+            'eyebrow'    => 'OtterNova의 상점',
             'title'      => '개성 있는 상점, 간편한 결제',
-            'lead'       => 'OtterNovaMart는 Otternova를 이용하는 작은 상점들이 상품을 판매하고, 예약을 받고, 고객의 주문을 관리하는 곳입니다. 상점마다 전용 페이지와 가격이 있고, 배송 방법도 각각 다릅니다.',
+            'lead'       => 'OtterNovaMart는 OtterNova를 이용하는 작은 상점들이 상품을 판매하고, 예약을 받고, 고객의 주문을 관리하는 곳입니다. 상점마다 전용 페이지와 가격이 있고, 배송 방법도 각각 다릅니다.',
             'find-order' => '주문 찾기',
             'for-owners' => '사업자이신가요?',
         ],
@@ -81,8 +81,8 @@ return [
         ],
         'owners'           => [
             'title' => '사업자이신가요?',
-            'text'  => 'Otternova에 상품, 서비스, 예약을 온라인으로 올리고 OtterNovaMart에서 주문을 받으세요.',
-            'cta'   => 'Otternova 둘러보기',
+            'text'  => 'OtterNova에 상품, 서비스, 예약을 온라인으로 올리고 OtterNovaMart에서 주문을 받으세요.',
+            'cta'   => 'OtterNova 둘러보기',
         ],
     ],
 ];

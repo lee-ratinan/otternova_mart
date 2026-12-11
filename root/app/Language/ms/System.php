@@ -27,11 +27,11 @@ return [
     ],
     // OtterNovaMart's own home page (Home::index())
     'home'       => [
-        'meta-description' => 'OtterNovaMart ialah tempat kedai-kedai bebas di Otternova menerima pesanan dan tempahan.',
+        'meta-description' => 'OtterNovaMart ialah tempat kedai-kedai bebas di OtterNova menerima pesanan dan tempahan.',
         'hero'             => [
-            'eyebrow'    => 'Kedai di Otternova',
+            'eyebrow'    => 'Kedai di OtterNova',
             'title'      => 'Kedai bebas, satu pembayaran yang mudah',
-            'lead'       => 'OtterNovaMart ialah tempat perniagaan kecil di Otternova menjual produk, menerima tempahan dan menjejaki pesanan anda. Setiap kedai mempunyai halaman sendiri, harga sendiri dan cara sendiri untuk menghantar barangan kepada anda.',
+            'lead'       => 'OtterNovaMart ialah tempat perniagaan kecil di OtterNova menjual produk, menerima tempahan dan menjejaki pesanan anda. Setiap kedai mempunyai halaman sendiri, harga sendiri dan cara sendiri untuk menghantar barangan kepada anda.',
             'find-order' => 'Cari pesanan saya',
             'for-owners' => 'Ada perniagaan?',
         ],
@@ -81,8 +81,8 @@ return [
         ],
         'owners'           => [
             'title' => 'Ada perniagaan?',
-            'text'  => 'Letakkan produk, perkhidmatan dan tempahan anda dalam talian dengan Otternova, dan terima pesanan di OtterNovaMart.',
-            'cta'   => 'Lihat Otternova',
+            'text'  => 'Letakkan produk, perkhidmatan dan tempahan anda dalam talian dengan OtterNova, dan terima pesanan di OtterNovaMart.',
+            'cta'   => 'Lihat OtterNova',
         ],
     ],
 ];

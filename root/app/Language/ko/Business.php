@@ -388,15 +388,15 @@ return [
         'works-at'     => '근무 지점',
         'proficiency'  => ['N' => '원어민', 'F' => '유창함', 'C' => '일상 회화', 'B' => '기초'],
     ],
-    // Report to Otternova (Business::report()): a visitor reports the business or one of its products or services
+    // Report to OtterNova (Business::report()): a visitor reports the business or one of its products or services
     'report-page'        => [
-        'title'            => 'Otternova에 신고',
+        'title'            => 'OtterNova에 신고',
         'report-business'  => '이 업체 신고',
         'report-product'   => '이 상품 신고',
         'report-service'   => '이 서비스 신고',
         'about-business'   => '{0}을(를) 신고합니다.',
         'about-item'       => '{1}의 {0}을(를) 신고합니다.',
-        'intro'            => '이곳에 OtterNovaMart 규칙을 위반하는 것이 있다면 Otternova에 알려 주세요. 모든 신고는 저희 팀이 검토합니다. 신고자가 누구인지는 업체에 알리지 않습니다.',
+        'intro'            => '이곳에 OtterNovaMart 규칙을 위반하는 것이 있다면 OtterNova에 알려 주세요. 모든 신고는 저희 팀이 검토합니다. 신고자가 누구인지는 업체에 알리지 않습니다.',
         'audience-title'   => '이 업체는 다음과 같은 분을 환영한다고 밝히고 있습니다:',
         'audience'         => [
             'lgbt'     => 'LGBTQ+ 친화적이거나 LGBTQ+를 위한 곳입니다.',
@@ -417,9 +417,9 @@ return [
         'details'          => '상세 내용',
         'details-hint'     => '무엇을 어디에서 보셨나요? 불쾌한 콘텐츠와 기타 항목은 필수입니다.',
         'email'            => '이메일 (선택)',
-        'email-hint'       => 'Otternova가 이 신고에 관해 연락하기를 원하는 경우에만 입력하세요. 업체에는 절대 공개되지 않습니다.',
+        'email-hint'       => 'OtterNova가 이 신고에 관해 연락하기를 원하는 경우에만 입력하세요. 업체에는 절대 공개되지 않습니다.',
         'send'             => '신고 보내기',
-        'sent'             => '감사합니다. Otternova가 신고를 검토하겠습니다.',
+        'sent'             => '감사합니다. OtterNova가 신고를 검토하겠습니다.',
         'check'            => '강조 표시된 항목을 확인해 주세요.',
         'failed'           => '신고를 보내지 못했습니다. 다시 시도해 주세요.',
         'unavailable'      => '지금은 신고 양식을 사용할 수 없습니다. 나중에 다시 시도해 주세요.',

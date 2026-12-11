@@ -385,15 +385,15 @@ return [
         'works-at'     => '工作地点',
         'proficiency'  => ['N' => '母语', 'F' => '流利', 'C' => '日常会话', 'B' => '基础'],
     ],
-    // Report to Otternova (Business::report()): a visitor reports the business or one of its products or services
+    // Report to OtterNova (Business::report()): a visitor reports the business or one of its products or services
     'report-page'        => [
-        'title'            => '向 Otternova 举报',
+        'title'            => '向 OtterNova 举报',
         'report-business'  => '举报此业务',
         'report-product'   => '举报此产品',
         'report-service'   => '举报此服务',
         'about-business'   => '您正在举报 {0}。',
         'about-item'       => '您正在举报 {1} 的 {0}。',
-        'intro'            => '如果这里有违反 OtterNovaMart 规则的内容，请告诉 Otternova。我们的团队会审核每一份举报。业务不会得知举报人是谁。',
+        'intro'            => '如果这里有违反 OtterNovaMart 规则的内容，请告诉 OtterNova。我们的团队会审核每一份举报。业务不会得知举报人是谁。',
         'audience-title'   => '此业务已说明它欢迎的对象：',
         'audience'         => [
             'lgbt'     => '对 LGBTQ+ 友好，或面向 LGBTQ+ 人士。',
@@ -414,9 +414,9 @@ return [
         'details'          => '详情',
         'details-hint'     => '您看到了什么，在哪里？冒犯内容和其他问题必须填写。',
         'email'            => '您的电子邮件（可选）',
-        'email-hint'       => '仅在您希望 Otternova 就此举报联系您时填写。业务永远看不到。',
+        'email-hint'       => '仅在您希望 OtterNova 就此举报联系您时填写。业务永远看不到。',
         'send'             => '提交举报',
-        'sent'             => '谢谢。Otternova 将审核您的举报。',
+        'sent'             => '谢谢。OtterNova 将审核您的举报。',
         'check'            => '请检查标出的字段。',
         'failed'           => '无法提交举报。请再试一次。',
         'unavailable'      => '举报表单目前无法使用。请稍后再试。',

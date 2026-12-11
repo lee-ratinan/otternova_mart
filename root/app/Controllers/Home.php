@@ -65,7 +65,7 @@ class Home extends BaseController
     }
 
     /**
-     * GET _/announcements: Otternova's announcements to the customers shown now, from LINK_INTERNAL_API
+     * GET _/announcements: OtterNova's announcements to the customers shown now, from LINK_INTERNAL_API
      * v1/mart/announcements in the page's language, for partials/announcement_line;
      * {announcements: [{public_id, message, link_url}]}, none when the API cannot be reached
      * @return ResponseInterface

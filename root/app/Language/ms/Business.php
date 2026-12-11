@@ -385,15 +385,15 @@ return [
         'works-at'     => 'Bekerja di',
         'proficiency'  => ['N' => 'bahasa ibunda', 'F' => 'fasih', 'C' => 'perbualan', 'B' => 'asas'],
     ],
-    // Report to Otternova (Business::report()): a visitor reports the business or one of its products or services
+    // Report to OtterNova (Business::report()): a visitor reports the business or one of its products or services
     'report-page'        => [
-        'title'            => 'Laporkan kepada Otternova',
+        'title'            => 'Laporkan kepada OtterNova',
         'report-business'  => 'Laporkan perniagaan ini',
         'report-product'   => 'Laporkan produk ini',
         'report-service'   => 'Laporkan perkhidmatan ini',
         'about-business'   => 'Anda melaporkan {0}.',
         'about-item'       => 'Anda melaporkan {0} milik {1}.',
-        'intro'            => 'Beritahu Otternova jika ada sesuatu di sini yang melanggar peraturan OtterNovaMart. Pasukan kami menyemak setiap laporan. Perniagaan tidak diberitahu siapa yang melapor.',
+        'intro'            => 'Beritahu OtterNova jika ada sesuatu di sini yang melanggar peraturan OtterNovaMart. Pasukan kami menyemak setiap laporan. Perniagaan tidak diberitahu siapa yang melapor.',
         'audience-title'   => 'Perniagaan ini menyatakan siapa yang dialu-alukannya:',
         'audience'         => [
             'lgbt'     => 'Ia mesra LGBTQ+, atau untuk golongan LGBTQ+.',
@@ -414,9 +414,9 @@ return [
         'details'          => 'Butiran',
         'details-hint'     => 'Apa yang anda lihat, dan di mana? Diperlukan untuk kandungan menyinggung dan lain-lain.',
         'email'            => 'E-mel anda (pilihan)',
-        'email-hint'       => 'Hanya jika anda mahu Otternova menghubungi anda tentang laporan ini. Perniagaan tidak pernah melihatnya.',
+        'email-hint'       => 'Hanya jika anda mahu OtterNova menghubungi anda tentang laporan ini. Perniagaan tidak pernah melihatnya.',
         'send'             => 'Hantar laporan',
-        'sent'             => 'Terima kasih. Otternova akan menyemak laporan anda.',
+        'sent'             => 'Terima kasih. OtterNova akan menyemak laporan anda.',
         'check'            => 'Sila semak medan yang diserlahkan.',
         'failed'           => 'Laporan anda tidak dapat dihantar. Sila cuba lagi.',
         'unavailable'      => 'Borang laporan tidak tersedia sekarang. Sila cuba lagi kemudian.',

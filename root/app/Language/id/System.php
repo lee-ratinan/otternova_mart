@@ -27,11 +27,11 @@ return [
     ],
     // OtterNovaMart's own home page (Home::index())
     'home'       => [
-        'meta-description' => 'OtterNovaMart adalah tempat toko-toko independen di Otternova menerima pesanan dan reservasi.',
+        'meta-description' => 'OtterNovaMart adalah tempat toko-toko independen di OtterNova menerima pesanan dan reservasi.',
         'hero'             => [
-            'eyebrow'    => 'Toko di Otternova',
+            'eyebrow'    => 'Toko di OtterNova',
             'title'      => 'Toko independen, satu checkout yang mudah',
-            'lead'       => 'OtterNovaMart adalah tempat usaha kecil di Otternova menjual produk, menerima reservasi, dan mencatat pesanan Anda. Setiap toko punya halaman sendiri, harga sendiri, dan caranya sendiri untuk mengantarkan pesanan kepada Anda.',
+            'lead'       => 'OtterNovaMart adalah tempat usaha kecil di OtterNova menjual produk, menerima reservasi, dan mencatat pesanan Anda. Setiap toko punya halaman sendiri, harga sendiri, dan caranya sendiri untuk mengantarkan pesanan kepada Anda.',
             'find-order' => 'Cari pesanan saya',
             'for-owners' => 'Punya usaha?',
         ],
@@ -81,8 +81,8 @@ return [
         ],
         'owners'           => [
             'title' => 'Punya usaha?',
-            'text'  => 'Tampilkan produk, layanan, dan reservasi Anda secara online dengan Otternova, dan terima pesanan di OtterNovaMart.',
-            'cta'   => 'Lihat Otternova',
+            'text'  => 'Tampilkan produk, layanan, dan reservasi Anda secara online dengan OtterNova, dan terima pesanan di OtterNovaMart.',
+            'cta'   => 'Lihat OtterNova',
         ],
     ],
 ];

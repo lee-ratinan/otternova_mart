@@ -27,11 +27,11 @@ return [
     ],
     // OtterNovaMart's own home page (Home::index())
     'home'       => [
-        'meta-description' => 'OtterNovaMart 是 Otternova 上的独立商店接受订单和预约的地方。',
+        'meta-description' => 'OtterNovaMart 是 OtterNova 上的独立商店接受订单和预约的地方。',
         'hero'             => [
-            'eyebrow'    => 'Otternova 上的商店',
+            'eyebrow'    => 'OtterNova 上的商店',
             'title'      => '独立小店，一次轻松结账',
-            'lead'       => 'OtterNovaMart 是 Otternova 上的小型商家销售产品、接受预约并跟进您订单的地方。每家商店都有自己的页面、自己的价格，以及自己的送货方式。',
+            'lead'       => 'OtterNovaMart 是 OtterNova 上的小型商家销售产品、接受预约并跟进您订单的地方。每家商店都有自己的页面、自己的价格，以及自己的送货方式。',
             'find-order' => '查找我的订单',
             'for-owners' => '您是商家吗？',
         ],
@@ -81,8 +81,8 @@ return [
         ],
         'owners'           => [
             'title' => '您是商家吗？',
-            'text'  => '通过 Otternova 把您的产品、服务和预约放上网，并在 OtterNovaMart 接受订单。',
-            'cta'   => '了解 Otternova',
+            'text'  => '通过 OtterNova 把您的产品、服务和预约放上网，并在 OtterNovaMart 接受订单。',
+            'cta'   => '了解 OtterNova',
         ],
     ],
 ];

@@ -386,15 +386,15 @@ return [
         'works-at'     => 'ประจำที่',
         'proficiency'  => ['N' => 'ภาษาแม่', 'F' => 'คล่อง', 'C' => 'สื่อสารได้', 'B' => 'พื้นฐาน'],
     ],
-    // Report to Otternova (Business::report()): a visitor reports the business or one of its products or services
+    // Report to OtterNova (Business::report()): a visitor reports the business or one of its products or services
     'report-page'        => [
-        'title'            => 'รายงานถึง Otternova',
+        'title'            => 'รายงานถึง OtterNova',
         'report-business'  => 'รายงานธุรกิจนี้',
         'report-product'   => 'รายงานสินค้านี้',
         'report-service'   => 'รายงานบริการนี้',
         'about-business'   => 'คุณกำลังรายงาน {0}',
         'about-item'       => 'คุณกำลังรายงาน {0} ของ {1}',
-        'intro'            => 'แจ้ง Otternova หากมีสิ่งใดที่นี่ผิดกฎของ OtterNovaMart ทีมงานของเราตรวจสอบทุกรายงาน และธุรกิจจะไม่ทราบว่าใครเป็นผู้รายงาน',
+        'intro'            => 'แจ้ง OtterNova หากมีสิ่งใดที่นี่ผิดกฎของ OtterNovaMart ทีมงานของเราตรวจสอบทุกรายงาน และธุรกิจจะไม่ทราบว่าใครเป็นผู้รายงาน',
         'audience-title'   => 'ธุรกิจนี้ระบุว่าต้อนรับใคร:',
         'audience'         => [
             'lgbt'     => 'เป็นมิตรกับ LGBTQ+ หรือสำหรับกลุ่ม LGBTQ+',
@@ -415,9 +415,9 @@ return [
         'details'          => 'รายละเอียด',
         'details-hint'     => 'คุณเห็นอะไร และที่ไหน? จำเป็นสำหรับเนื้อหาไม่เหมาะสมและอื่น ๆ',
         'email'            => 'อีเมลของคุณ (ไม่บังคับ)',
-        'email-hint'       => 'เฉพาะเมื่อคุณต้องการให้ Otternova ติดต่อกลับเรื่องรายงานนี้ ธุรกิจจะไม่เห็นอีเมลนี้',
+        'email-hint'       => 'เฉพาะเมื่อคุณต้องการให้ OtterNova ติดต่อกลับเรื่องรายงานนี้ ธุรกิจจะไม่เห็นอีเมลนี้',
         'send'             => 'ส่งรายงาน',
-        'sent'             => 'ขอบคุณ Otternova จะตรวจสอบรายงานของคุณ',
+        'sent'             => 'ขอบคุณ OtterNova จะตรวจสอบรายงานของคุณ',
         'check'            => 'กรุณาตรวจสอบช่องที่ไฮไลต์',
         'failed'           => 'ไม่สามารถส่งรายงานได้ กรุณาลองอีกครั้ง',
         'unavailable'      => 'แบบฟอร์มรายงานไม่พร้อมใช้งานในขณะนี้ กรุณาลองใหม่ภายหลัง',

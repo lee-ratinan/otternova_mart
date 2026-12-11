@@ -27,11 +27,11 @@ return [
     ],
     // OtterNovaMart's own home page (Home::index())
     'home'       => [
-        'meta-description' => 'OtterNovaMart は、Otternova の個人店が注文や予約を受け付ける場所です。',
+        'meta-description' => 'OtterNovaMart は、OtterNova の個人店が注文や予約を受け付ける場所です。',
         'hero'             => [
-            'eyebrow'    => 'Otternova のショップ',
+            'eyebrow'    => 'OtterNova のショップ',
             'title'      => '個性あるショップを、シンプルなお会計で',
-            'lead'       => 'OtterNovaMart は、Otternova を利用する小さなお店が商品を販売し、予約を受け付け、お客様の注文を管理する場所です。ショップごとに専用のページと価格があり、お届け方法もそれぞれ異なります。',
+            'lead'       => 'OtterNovaMart は、OtterNova を利用する小さなお店が商品を販売し、予約を受け付け、お客様の注文を管理する場所です。ショップごとに専用のページと価格があり、お届け方法もそれぞれ異なります。',
             'find-order' => '注文を探す',
             'for-owners' => '事業者の方へ',
         ],
@@ -81,8 +81,8 @@ return [
         ],
         'owners'           => [
             'title' => '事業者の方へ',
-            'text'  => 'Otternova で商品・サービス・予約をオンラインに掲載し、OtterNovaMart で注文を受け付けましょう。',
-            'cta'   => 'Otternova を見る',
+            'text'  => 'OtterNova で商品・サービス・予約をオンラインに掲載し、OtterNovaMart で注文を受け付けましょう。',
+            'cta'   => 'OtterNova を見る',
         ],
     ],
 ];

@@ -27,11 +27,11 @@ return [
     ],
     // OtterNovaMart's own home page (Home::index())
     'home'       => [
-        'meta-description' => 'OtterNovaMart is where independent shops on Otternova take orders and bookings.',
+        'meta-description' => 'OtterNovaMart is where independent shops on OtterNova take orders and bookings.',
         'hero'             => [
-            'eyebrow'    => 'Shops on Otternova',
+            'eyebrow'    => 'Shops on OtterNova',
             'title'      => 'Independent shops, one simple checkout',
-            'lead'       => 'OtterNovaMart is where small businesses on Otternova sell their products, take bookings and keep track of your orders. Each shop has its own page, its own prices and its own way of getting things to you.',
+            'lead'       => 'OtterNovaMart is where small businesses on OtterNova sell their products, take bookings and keep track of your orders. Each shop has its own page, its own prices and its own way of getting things to you.',
             'find-order' => 'Find my order',
             'for-owners' => 'Run a business?',
         ],
@@ -81,8 +81,8 @@ return [
         ],
         'owners'           => [
             'title' => 'Run a business?',
-            'text'  => 'Put your products, services and bookings online with Otternova, and take orders on OtterNovaMart.',
-            'cta'   => 'See Otternova',
+            'text'  => 'Put your products, services and bookings online with OtterNova, and take orders on OtterNovaMart.',
+            'cta'   => 'See OtterNova',
         ],
     ],
 ];

@@ -69,7 +69,7 @@
     ?>
 </head>
 <body class="index-page lang-<?= $locale ?>">
-<?php if (! isset($business_slug)): // Otternova's announcements, on the mart's own pages only ?>
+<?php if (! isset($business_slug)): // OtterNova's announcements, on the mart's own pages only ?>
     <?= view('partials/announcement_line') ?>
 <?php endif ?>
 <?php if (isset($business_slug) && empty($preview)): // the business's own promotion, on its shop pages ?>

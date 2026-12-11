@@ -385,15 +385,15 @@ return [
         'works-at'     => '服務據點',
         'proficiency'  => ['N' => '母語', 'F' => '流利', 'C' => '日常對話', 'B' => '基礎'],
     ],
-    // Report to Otternova (Business::report()): a visitor reports the business or one of its products or services
+    // Report to OtterNova (Business::report()): a visitor reports the business or one of its products or services
     'report-page'        => [
-        'title'            => '向 Otternova 檢舉',
+        'title'            => '向 OtterNova 檢舉',
         'report-business'  => '檢舉此業務',
         'report-product'   => '檢舉此產品',
         'report-service'   => '檢舉此服務',
         'about-business'   => '您正在檢舉 {0}。',
         'about-item'       => '您正在檢舉 {1} 的 {0}。',
-        'intro'            => '如果這裡有違反 OtterNovaMart 規則的內容，請告訴 Otternova。我們的團隊會審核每一份檢舉。業務不會得知檢舉人是誰。',
+        'intro'            => '如果這裡有違反 OtterNovaMart 規則的內容，請告訴 OtterNova。我們的團隊會審核每一份檢舉。業務不會得知檢舉人是誰。',
         'audience-title'   => '此業務已說明它歡迎的對象：',
         'audience'         => [
             'lgbt'     => '對 LGBTQ+ 友善，或以 LGBTQ+ 人士為對象。',
@@ -414,9 +414,9 @@ return [
         'details'          => '詳情',
         'details-hint'     => '您看到了什麼，在哪裡？冒犯內容和其他問題必須填寫。',
         'email'            => '您的電子郵件（選填）',
-        'email-hint'       => '僅在您希望 Otternova 就此檢舉聯絡您時填寫。業務永遠看不到。',
+        'email-hint'       => '僅在您希望 OtterNova 就此檢舉聯絡您時填寫。業務永遠看不到。',
         'send'             => '送出檢舉',
-        'sent'             => '謝謝。Otternova 將審核您的檢舉。',
+        'sent'             => '謝謝。OtterNova 將審核您的檢舉。',
         'check'            => '請檢查標示的欄位。',
         'failed'           => '無法送出檢舉。請再試一次。',
         'unavailable'      => '檢舉表單目前無法使用。請稍後再試。',

@@ -1,7 +1,7 @@
 <?php
 /**
- * Report to Otternova (Business::report()): a visitor reports the business, or one of its products or services, for
- * Otternova's staff to review. The business never sees who reported it. A business that declared who it is for
+ * Report to OtterNova (Business::report()): a visitor reports the business, or one of its products or services, for
+ * OtterNova's staff to review. The business never sees who reported it. A business that declared who it is for
  * (LGBTQ+ friendly, naturist, adults only) is introduced with a warning that reports about that are ignored and marked
  * as spam, as the API does with them.
  *
