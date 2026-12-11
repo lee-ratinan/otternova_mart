@@ -89,7 +89,8 @@ return [
         'owners'           => [
             'title' => '事業者の方へ',
             'text'  => 'OtterNova でサービスや商品をオンラインに掲載しましょう。',
-            'cta'   => 'OtterNova を見る',
+            'cta'   => '使い方を見る',
+            'start' => '無料で始める',
         ],
     ],
 ];

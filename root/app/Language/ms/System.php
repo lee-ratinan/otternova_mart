@@ -89,7 +89,8 @@ return [
         'owners'           => [
             'title' => 'Ada perniagaan?',
             'text'  => 'Letakkan perkhidmatan dan produk anda dalam talian dengan OtterNova.',
-            'cta'   => 'Lihat OtterNova',
+            'cta'   => 'Lihat cara ia berfungsi',
+            'start' => 'Mula secara percuma',
         ],
     ],
 ];

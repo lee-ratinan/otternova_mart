@@ -22,7 +22,8 @@ class Home extends BaseController
             'slug'             => 'home',
             'css'              => listDefaultThemeVariables($locale),
             'meta_description' => lang('System.home.meta-description'),
-            'www_url'          => rtrim((string) (getenv('LINK_WWW') ?: 'https://otternova.com/'), '/') . '/home',
+            'www_url'          => getenv('LINK_WWW') ?: 'https://otternova.com/',
+            'client_url'       => getenv('LINK_CLIENT') ?: 'https://client.otternova.com/',
         ];
         return view('home', $data);
     }

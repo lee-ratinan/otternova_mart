@@ -9,7 +9,8 @@
  * No listing of shops yet: that waits for an API endpoint of the businesses that chose to be listed.
  *
  * @var string $locale
- * @var string $www_url the OtterNova site, for business owners
+ * @var string $www_url    the OtterNova site, for business owners
+ * @var string $client_url the OtterNova Client app, where they sign up
  */
 $this->extend('_layout_otternova');
 ?>
@@ -19,11 +20,11 @@ $this->extend('_layout_otternova');
         .mart-home h1, .mart-home h2, .mart-home h3 { text-wrap: balance; }
         .lang-th .mart-home h1, .lang-th .mart-home h2, .lang-th .mart-home h3 { text-wrap: wrap; } /* balancing splits Thai words */
         .lang-ko .mart-home { word-break: keep-all; }
-        .mart-home .btn-main, .mart-home .btn-ghost { display: inline-flex; align-items: center; gap: 10px; border-radius: 999px; padding: 14px 28px; font-weight: 600; }
+        .mart-home .btn-main, .mart-home .btn-ghost, .mart-home .btn-secondary { display: inline-flex; align-items: center; gap: 10px; border-radius: 999px; padding: 14px 28px; font-weight: 600; }
         .mart-home .btn-main { background: var(--accent-color); color: var(--contrast-color); }
         .mart-home .btn-main:hover { background: color-mix(in srgb, var(--accent-color), #000 12%); color: var(--contrast-color); }
-        .mart-home .btn-ghost { color: #fff; border: 1px solid rgba(255, 255, 255, .28); }
-        .mart-home .btn-ghost:hover { color: #fff; border-color: #fff; background: rgba(255, 255, 255, .08); }
+        .mart-home .btn-ghost, .mart-home .btn-secondary { color: #fff; background: transparent; border: 1px solid rgba(255, 255, 255, .28); }
+        .mart-home .btn-ghost:hover, .mart-home .btn-secondary:hover { color: #fff; border-color: #fff; background: rgba(255, 255, 255, .08); }
         .mart-home .btn:focus-visible { outline: 3px solid color-mix(in srgb, var(--accent-color), #fff 45%); outline-offset: 3px; }
 
         /* hero: the OtterNova site's city picture under the mart's navy */
@@ -144,7 +145,6 @@ $this->extend('_layout_otternova');
                 </div>
             </div>
         </section>
-
         <!-- What a customer can do at a shop -->
         <section id="what" class="section light-background">
             <div class="container">
@@ -172,7 +172,6 @@ $this->extend('_layout_otternova');
                 </div>
             </div>
         </section>
-
         <!-- How to get back to an order: every order belongs to one shop, so the way back is through that shop -->
         <section id="orders" class="section">
             <div class="container">
@@ -204,7 +203,6 @@ $this->extend('_layout_otternova');
                 </div>
             </div>
         </section>
-
         <!-- For business owners: the OtterNova site is where they find out more -->
         <section id="owners" class="section pt-0">
             <div class="container">
@@ -212,7 +210,10 @@ $this->extend('_layout_otternova');
                     <div class="owners-text">
                         <h2><?= lang('System.home.owners.title') ?></h2>
                         <p><?= lang('System.home.owners.text') ?></p>
-                        <a href="<?= esc($www_url, 'attr') ?>" class="btn btn-main"><?= lang('System.home.owners.cta') ?> <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
+                        <div class="d-flex flex-wrap align-items-center gap-3">
+                            <a href="<?= esc($www_url, 'attr') ?>" class="btn btn-main"><?= lang('System.home.owners.cta') ?> <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
+                            <a href="<?= esc($client_url, 'attr') ?>" class="btn btn-secondary"><?= lang('System.home.owners.start') ?></a>
+                        </div>
                     </div>
                     <div class="owners-pic"><img src="<?= assets_url('img/website/hero-about-us.webp') ?>" alt="<?= esc(lang('System.home.alt.owners'), 'attr') ?>" width="1200" height="800" loading="lazy"></div>
                 </div>

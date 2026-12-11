@@ -89,7 +89,8 @@ return [
         'owners'           => [
             'title' => 'Run a business?',
             'text'  => 'Put your services and products online with OtterNova.',
-            'cta'   => 'See OtterNova',
+            'cta'   => 'See how it works',
+            'start' => 'Start for free',
         ],
     ],
 ];

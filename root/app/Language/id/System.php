@@ -89,7 +89,8 @@ return [
         'owners'           => [
             'title' => 'Punya usaha?',
             'text'  => 'Tampilkan layanan dan produk Anda secara online dengan OtterNova.',
-            'cta'   => 'Lihat OtterNova',
+            'cta'   => 'Lihat cara kerjanya',
+            'start' => 'Mulai gratis',
         ],
     ],
 ];
