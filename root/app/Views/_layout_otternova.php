@@ -63,8 +63,9 @@
     if (isset($site['business'])) {
         $homeUrl = base_url(rawurlencode($site['business']['slug']));
     }
-    // the search for businesses (Home::searchResults()): on the mart's own home page and its results, not a shop's pages
-    $showSearch  = ! isset($business_slug) && in_array($slug ?? '', ['home', 'search'], true);
+    // the search for businesses (Home::searchResults()): on the mart's own home page, not a shop's pages; the results
+    // page has its own, larger one
+    $showSearch  = ! isset($business_slug) && ($slug ?? '') === 'home';
     $searchQuery = (string) ($search_query ?? '');
     ?>
 </head>
