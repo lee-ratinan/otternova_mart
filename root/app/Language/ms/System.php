@@ -28,6 +28,16 @@ return [
     // OtterNovaMart's own home page (Home::index())
     'home'       => [
         'meta-description' => 'OtterNovaMart ialah tempat kedai-kedai bebas di OtterNova menerima pesanan dan tempahan.',
+        // what each picture shows, for screen readers
+        'alt'              => [
+            'city'      => 'Jalan bandar di antara bangunan kaca yang tinggi',
+            'booked'    => 'Pelanggan duduk di sofa di rumah, tersenyum melihat telefon yang memaparkan tempahan kelas yoga yang telah disahkan',
+            'arrival'   => 'Pelanggan di kaunter spa Thai menunjukkan telefon dan berkata, “Hai, saya ada tempahan pada pukul 13:00!”',
+            'reception' => 'Penyambut tetamu sekolah bahasa Jepun menyerahkan dokumen kepada pelajar yang menggalas beg',
+            'friends'   => 'Dua rakan memakai hoodie berwarna-warni melihat komputer riba bersama-sama di kafe',
+            'team'      => 'Rakan sekerja bertepuk tangan “high five” di atas meja mesyuarat yang penuh',
+            'owners'    => 'Enam orang yang tersenyum berdiri sebaris di pejabat berdinding bata',
+        ],
         'hero'             => [
             'eyebrow'    => 'Kedai di OtterNova',
             'title'      => 'Kedai bebas, satu pembayaran yang mudah',
@@ -36,12 +46,9 @@ return [
             'for-owners' => 'Ada perniagaan?',
         ],
         'stack'            => [
-            'product'      => 'Tambah ke troli',
-            'product-note' => 'Produk terus daripada kedai',
-            'booking'      => 'Tempah masa',
-            'booking-note' => 'Pilih slot atau sertai sesi',
-            'order'        => 'Pesanan IN2611-0001',
-            'order-note'   => 'Semak statusnya pada bila-bila masa',
+            'booking'   => 'Tempah masa',
+            'easy'      => 'Mudah Digunakan',
+            'easy-note' => 'Jejaki tempahan/pembayaran di mana-mana',
         ],
         'what'             => [
             'title'        => 'Apa yang boleh anda lakukan di kedai',

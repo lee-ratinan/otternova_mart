@@ -28,6 +28,16 @@ return [
     // OtterNovaMart's own home page (Home::index())
     'home'       => [
         'meta-description' => 'OtterNovaMart is where independent shops on OtterNova take orders and bookings.',
+        // what each picture shows, for screen readers
+        'alt'              => [
+            'city'      => 'City street between tall glass buildings',
+            'booked'    => 'Customer on a sofa at home, smiling at a phone that shows a confirmed yoga class booking',
+            'arrival'   => 'Customer at a Thai spa’s front desk, showing a phone and saying, “Hi, I have a booking at 13:00!”',
+            'reception' => 'Receptionist at a Japanese language school handing a document to a student with a backpack',
+            'friends'   => 'Two friends in colourful hoodies looking at a laptop together in a café',
+            'team'      => 'Colleagues giving each other a high five over a busy meeting table',
+            'owners'    => 'Six smiling people standing side by side in a brick-walled office',
+        ],
         'hero'             => [
             'eyebrow'    => 'Shops on OtterNova',
             'title'      => 'Independent shops, one simple checkout',
@@ -36,12 +46,9 @@ return [
             'for-owners' => 'Run a business?',
         ],
         'stack'            => [
-            'product'      => 'Add to cart',
-            'product-note' => 'Products from the shop itself',
-            'booking'      => 'Book a time',
-            'booking-note' => 'Pick a slot or join a session',
-            'order'        => 'Order IN2611-0001',
-            'order-note'   => 'Check its status any time',
+            'booking'   => 'Book a time',
+            'easy'      => 'Easy to Use',
+            'easy-note' => 'Track booking/payment anywhere',
         ],
         'what'             => [
             'title'        => 'What you can do at a shop',

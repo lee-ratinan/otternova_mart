@@ -28,6 +28,16 @@ return [
     // OtterNovaMart's own home page (Home::index())
     'home'       => [
         'meta-description' => 'OtterNovaMart는 OtterNova를 이용하는 개인 상점이 주문과 예약을 받는 곳입니다.',
+        // what each picture shows, for screen readers
+        'alt'              => [
+            'city'      => '높은 유리 건물 사이로 난 도시 거리',
+            'booked'    => '집 소파에 앉아 요가 수업 예약이 확정된 휴대전화 화면을 보며 웃는 고객',
+            'arrival'   => '태국식 스파 안내 데스크에서 휴대전화를 보여 주며 “안녕하세요, 13시에 예약했어요!”라고 말하는 고객',
+            'reception' => '일본어 학교 안내 데스크에서 배낭을 멘 학생에게 서류를 건네는 직원',
+            'friends'   => '카페에서 함께 노트북을 보는 알록달록한 후드티 차림의 두 친구',
+            'team'      => '자료가 가득한 회의 테이블 위로 하이파이브를 하는 동료들',
+            'owners'    => '벽돌 벽 사무실에 나란히 서서 웃고 있는 여섯 사람',
+        ],
         'hero'             => [
             'eyebrow'    => 'OtterNova의 상점',
             'title'      => '개성 있는 상점, 간편한 결제',
@@ -36,12 +46,9 @@ return [
             'for-owners' => '사업자이신가요?',
         ],
         'stack'            => [
-            'product'      => '장바구니에 담기',
-            'product-note' => '상점에서 바로 보내는 상품',
-            'booking'      => '시간 예약',
-            'booking-note' => '빈 시간을 고르거나 세션에 참여하세요',
-            'order'        => '주문 IN2611-0001',
-            'order-note'   => '언제든지 상태를 확인할 수 있습니다',
+            'booking'   => '시간 예약',
+            'easy'      => '쉬운 사용',
+            'easy-note' => '어디서나 예약/결제 확인',
         ],
         'what'             => [
             'title'        => '상점에서 할 수 있는 일',

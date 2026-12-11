@@ -4,7 +4,8 @@
  * "Powered by" link, or lost the link to their order; now and then a business owner looking at the platform.
  * It says what the mart is, what customers can do at a shop, how to get back to an order, and where owners go.
  * Its look follows the OtterNova site's home page (dark picture hero, framed picture, icon cards) in the mart's own
- * colours; the pictures are the shared ones under LINK_ASSETS, all decorative.
+ * colours; the pictures are the shared ones under LINK_ASSETS, described in
+ * System.home.alt: change a picture and its text there, in every language.
  * No listing of shops yet: that waits for an API endpoint of the businesses that chose to be listed.
  *
  * @var string $locale
@@ -43,7 +44,8 @@ $this->extend('_layout_otternova');
         .mart-home .chip { display: flex; align-items: center; gap: 12px; padding: 10px 14px 10px 10px; border-radius: 16px; font-size: 13px; line-height: 1.4; color: rgba(255, 255, 255, .82); background: rgba(10, 24, 40, .78); border: 1px solid rgba(255, 255, 255, .16); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
         .mart-home .chip i { flex: 0 0 38px; height: 38px; border-radius: 11px; display: grid; place-items: center; font-size: 18px; color: #fff; background: var(--accent-color); }
         .mart-home .chip strong { display: block; font-family: var(--heading-font); font-size: 16px; font-weight: 500; color: #fff; }
-        .mart-home .shot .chip { position: absolute; left: 12px; right: 12px; bottom: 12px; }
+        .mart-home .shot .chip { position: absolute; left: 12px; bottom: 12px; max-width: calc(100% - 24px); padding-right: 18px; }
+        .mart-home .shot .chip.top { top: 12px; bottom: auto; } /* clear of the phone in the picture */
         .mart-home .collage > .chip { position: absolute; right: -12px; bottom: -30px; padding-right: 22px; color: var(--default-color); background: #fff; border-color: transparent; box-shadow: 0 20px 40px -16px rgba(0, 0, 0, .55); }
         .mart-home .collage > .chip strong { color: var(--heading-color); }
 
@@ -100,8 +102,9 @@ $this->extend('_layout_otternova');
             .mart-home .collage { gap: 10px; }
             .mart-home .collage > .chip { bottom: -60px; }
             .mart-home .shot { border-radius: 16px; }
-            .mart-home .shot .chip { left: 8px; right: 8px; bottom: 8px; padding: 8px 10px; }
-            .mart-home .shot .chip i, .mart-home .shot .chip span { display: none; }
+            .mart-home .shot .chip { left: 8px; bottom: 8px; max-width: calc(100% - 16px); padding: 8px 14px; }
+            .mart-home .shot .chip.top { top: 8px; bottom: auto; }
+            .mart-home .shot .chip i { display: none; }
         }
         @media (prefers-reduced-motion: reduce) {
             .mart-home [data-aos] { opacity: 1 !important; transform: none !important; transition: none !important; }
@@ -110,7 +113,7 @@ $this->extend('_layout_otternova');
     <main class="main mart-home">
         <!-- What the mart is -->
         <section id="hero" class="hero">
-            <div class="hero-bg" aria-hidden="true"><img src="<?= assets_url('img/website/hero-img.webp') ?>" alt="" width="1920" height="1080"></div>
+            <div class="hero-bg"><img src="<?= assets_url('img/website/hero-img.webp') ?>" alt="<?= esc(lang('System.home.alt.city'), 'attr') ?>" width="1920" height="1080"></div>
             <div class="container">
                 <div class="row align-items-center g-5">
                     <div class="col-lg-6" data-aos="fade-up" data-aos-duration="700" data-aos-once="true">
@@ -123,19 +126,19 @@ $this->extend('_layout_otternova');
                         </div>
                     </div>
                     <div class="col-lg-6" data-aos="fade-up" data-aos-duration="700" data-aos-delay="150" data-aos-once="true">
-                        <div class="collage" aria-hidden="true">
+                        <div class="collage">
                             <div class="shot tall">
-                                <img src="<?= assets_url('img/solution-use-cases/culinary-teachers.webp') ?>" alt="" width="900" height="1200">
-                                <div class="chip"><i class="bi bi-bag"></i><div><strong><?= lang('System.home.stack.product') ?></strong><span><?= lang('System.home.stack.product-note') ?></span></div></div>
+                                <img src="<?= assets_url('img/website/mart-hero-1.webp') ?>" alt="<?= esc(lang('System.home.alt.booked'), 'attr') ?>" width="600" height="1200">
+                                <div class="chip top" aria-hidden="true"><i class="bi bi-people"></i><div><strong><?= lang('System.home.what.sessions.title') ?></strong></div></div>
                             </div>
                             <div class="shot">
-                                <img src="<?= assets_url('img/solution-use-cases/hair-stylists.webp') ?>" alt="" width="900" height="1200">
-                                <div class="chip"><i class="bi bi-calendar2-check"></i><div><strong><?= lang('System.home.stack.booking') ?></strong><span><?= lang('System.home.stack.booking-note') ?></span></div></div>
+                                <img src="<?= assets_url('img/website/mart-hero-2.webp') ?>" alt="<?= esc(lang('System.home.alt.arrival'), 'attr') ?>" width="600" height="600">
+                                <div class="chip" aria-hidden="true"><i class="bi bi-calendar2-check"></i><div><strong><?= lang('System.home.stack.booking') ?></strong></div></div>
                             </div>
                             <div class="shot">
-                                <img src="<?= assets_url('img/solution-use-cases/tour-operators.webp') ?>" alt="" width="900" height="1200">
+                                <img src="<?= assets_url('img/website/mart-hero-3.webp') ?>" alt="<?= esc(lang('System.home.alt.reception'), 'attr') ?>" width="600" height="600">
                             </div>
-                            <div class="chip"><i class="bi bi-receipt"></i><div><strong><?= lang('System.home.stack.order') ?></strong><span><?= lang('System.home.stack.order-note') ?></span></div></div>
+                            <div class="chip"><i class="bi bi-phone" aria-hidden="true"></i><div><strong><?= lang('System.home.stack.easy') ?></strong><span><?= lang('System.home.stack.easy-note') ?></span></div></div>
                         </div>
                     </div>
                 </div>
@@ -148,7 +151,7 @@ $this->extend('_layout_otternova');
                 <div class="row align-items-center g-5">
                     <div class="col-lg-6">
                         <div class="framed" data-aos="fade-up" data-aos-once="true">
-                            <img src="<?= assets_url('img/website/hero-solutions-1.webp') ?>" alt="" width="1024" height="1024" loading="lazy">
+                            <img src="<?= assets_url('img/website/hero-solutions-1.webp') ?>" alt="<?= esc(lang('System.home.alt.friends'), 'attr') ?>" width="1024" height="1024" loading="lazy">
                         </div>
                     </div>
                     <div class="col-lg-6 ps-lg-5">
@@ -191,7 +194,7 @@ $this->extend('_layout_otternova');
                     </div>
                     <div class="col-lg-5">
                         <div class="order-note" data-aos="fade-up" data-aos-once="true">
-                            <img src="<?= assets_url('img/otternova-greeting.webp') ?>" alt="" loading="lazy">
+                            <img src="<?= assets_url('img/website/hero-solutions-2.webp') ?>" alt="<?= esc(lang('System.home.alt.team'), 'attr') ?>" width="1200" height="1200" loading="lazy">
                             <div>
                                 <h3><?= lang('System.home.orders.help.title') ?></h3>
                                 <p><?= lang('System.home.orders.help.text') ?></p>
@@ -211,7 +214,7 @@ $this->extend('_layout_otternova');
                         <p><?= lang('System.home.owners.text') ?></p>
                         <a href="<?= esc($www_url, 'attr') ?>" class="btn btn-main"><?= lang('System.home.owners.cta') ?> <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
                     </div>
-                    <div class="owners-pic"><img src="<?= assets_url('img/website/hero-about-us.webp') ?>" alt="" width="1200" height="800" loading="lazy"></div>
+                    <div class="owners-pic"><img src="<?= assets_url('img/website/hero-about-us.webp') ?>" alt="<?= esc(lang('System.home.alt.owners'), 'attr') ?>" width="1200" height="800" loading="lazy"></div>
                 </div>
             </div>
         </section>

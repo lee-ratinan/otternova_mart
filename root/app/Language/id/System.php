@@ -28,6 +28,16 @@ return [
     // OtterNovaMart's own home page (Home::index())
     'home'       => [
         'meta-description' => 'OtterNovaMart adalah tempat toko-toko independen di OtterNova menerima pesanan dan reservasi.',
+        // what each picture shows, for screen readers
+        'alt'              => [
+            'city'      => 'Jalan kota di antara gedung-gedung kaca yang tinggi',
+            'booked'    => 'Pelanggan duduk di sofa di rumah, tersenyum melihat ponsel yang menampilkan reservasi kelas yoga yang sudah dikonfirmasi',
+            'arrival'   => 'Pelanggan di meja resepsionis spa Thailand menunjukkan ponsel dan berkata, “Hai, saya ada reservasi pukul 13.00!”',
+            'reception' => 'Resepsionis sekolah bahasa Jepang menyerahkan dokumen kepada siswa yang membawa ransel',
+            'friends'   => 'Dua teman berjaket hoodie warna-warni melihat laptop bersama di kafe',
+            'team'      => 'Rekan kerja saling tos di atas meja rapat yang penuh',
+            'owners'    => 'Enam orang tersenyum berdiri berdampingan di kantor berdinding bata',
+        ],
         'hero'             => [
             'eyebrow'    => 'Toko di OtterNova',
             'title'      => 'Toko independen, satu checkout yang mudah',
@@ -36,12 +46,9 @@ return [
             'for-owners' => 'Punya usaha?',
         ],
         'stack'            => [
-            'product'      => 'Tambah ke keranjang',
-            'product-note' => 'Produk langsung dari tokonya',
-            'booking'      => 'Pesan waktu',
-            'booking-note' => 'Pilih slot atau ikuti sesi',
-            'order'        => 'Pesanan IN2611-0001',
-            'order-note'   => 'Cek statusnya kapan saja',
+            'booking'   => 'Pesan waktu',
+            'easy'      => 'Mudah Digunakan',
+            'easy-note' => 'Pantau reservasi/pembayaran di mana saja',
         ],
         'what'             => [
             'title'        => 'Yang bisa Anda lakukan di toko',

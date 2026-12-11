@@ -28,6 +28,16 @@ return [
     // OtterNovaMart's own home page (Home::index())
     'home'       => [
         'meta-description' => 'OtterNovaMart は、OtterNova の個人店が注文や予約を受け付ける場所です。',
+        // what each picture shows, for screen readers
+        'alt'              => [
+            'city'      => '高層のガラス張りビルに挟まれた街の通り',
+            'booked'    => '自宅のソファで、ヨガクラスの予約確定画面が表示されたスマートフォンを見て笑顔になるお客様',
+            'arrival'   => 'タイ式スパの受付でスマートフォンを見せながら「13時に予約しています」と伝えるお客様',
+            'reception' => '日本語学校の受付で、リュックを背負った生徒に書類を手渡すスタッフ',
+            'friends'   => 'カフェで一緒にノートパソコンを見る、カラフルなパーカー姿の友人二人',
+            'team'      => '資料が広がる会議テーブル越しにハイタッチする同僚たち',
+            'owners'    => 'れんが壁のオフィスに並んで立つ笑顔の六人',
+        ],
         'hero'             => [
             'eyebrow'    => 'OtterNova のショップ',
             'title'      => '個性あるショップを、シンプルなお会計で',
@@ -36,12 +46,9 @@ return [
             'for-owners' => '事業者の方へ',
         ],
         'stack'            => [
-            'product'      => 'カートに入れる',
-            'product-note' => 'ショップ直送の商品',
-            'booking'      => '日時を予約',
-            'booking-note' => '空き枠を選ぶか、セッションに参加',
-            'order'        => '注文 IN2611-0001',
-            'order-note'   => 'ステータスはいつでも確認できます',
+            'booking'   => '日時を予約',
+            'easy'      => 'かんたん操作',
+            'easy-note' => '予約・支払いをどこでも確認',
         ],
         'what'             => [
             'title'        => 'ショップでできること',

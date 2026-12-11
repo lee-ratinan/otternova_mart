@@ -28,6 +28,16 @@ return [
     // OtterNovaMart's own home page (Home::index())
     'home'       => [
         'meta-description' => 'OtterNovaMart 是 OtterNova 上的獨立商店接受訂單與預約的地方。',
+        // what each picture shows, for screen readers
+        'alt'              => [
+            'city'      => '高聳玻璃大樓之間的城市街道',
+            'booked'    => '顧客坐在家中沙發上，笑著看手機上已確認的瑜伽課預約',
+            'arrival'   => '顧客在泰式水療中心櫃檯出示手機，說：「你好，我預約了13:00！」',
+            'reception' => '日語學校的櫃檯人員把文件遞給背著背包的學生',
+            'friends'   => '兩位穿著彩色連帽上衣的朋友在咖啡廳一起看筆記型電腦',
+            'team'      => '同事們在擺滿資料的會議桌上方擊掌',
+            'owners'    => '六個人面帶笑容，並肩站在磚牆辦公室裡',
+        ],
         'hero'             => [
             'eyebrow'    => 'OtterNova 上的商店',
             'title'      => '獨立小店，一次輕鬆結帳',
@@ -36,12 +46,9 @@ return [
             'for-owners' => '您是商家嗎？',
         ],
         'stack'            => [
-            'product'      => '加入購物車',
-            'product-note' => '商店直接提供的商品',
-            'booking'      => '預約時段',
-            'booking-note' => '選擇時段或報名課程',
-            'order'        => '訂單 IN2611-0001',
-            'order-note'   => '隨時查詢訂單狀態',
+            'booking'   => '預約時段',
+            'easy'      => '簡單易用',
+            'easy-note' => '隨時隨地查看預約/付款',
         ],
         'what'             => [
             'title'        => '您可以在商店做什麼',
