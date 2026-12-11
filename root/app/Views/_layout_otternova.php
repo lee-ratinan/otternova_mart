@@ -339,6 +339,19 @@ $socialLinks  = socialLinksOf($site);
 </footer>
 <?php else: ?>
 <footer id="footer" class="footer">
+    <?php if (! isset($business_name)): // the mart's own pages, not a shop that is not open yet ?>
+    <?php helper(['list', 'locale']); // listSupportedLanguages(), locale_switch_url() ?>
+    <div class="footer-main py-4">
+        <div class="container">
+            <nav class="footer-languages justify-content-center" aria-label="<?= esc(lang('Business.footer.language'), 'attr') ?>">
+                <i class="bi bi-translate" aria-hidden="true"></i>
+                <?php foreach (listSupportedLanguages() as $langCode => $langName): ?>
+                    <a href="<?= esc(locale_switch_url($langCode), 'attr') ?>" lang="<?= esc($langCode, 'attr') ?>" hreflang="<?= esc($langCode, 'attr') ?>"<?= $langCode === $locale ? ' class="active" aria-current="true"' : '' ?>><?= esc($langName) ?></a>
+                <?php endforeach ?>
+            </nav>
+        </div>
+    </div>
+    <?php endif ?>
     <div class="footer-bottom">
         <div class="container">
             <div class="d-flex flex-column flex-md-row align-items-center justify-content-between gap-2">
