@@ -114,7 +114,7 @@ $this->extend('_layout_otternova');
     <main class="main mart-home">
         <!-- What the mart is -->
         <section id="hero" class="hero">
-            <div class="hero-bg"><img src="<?= assets_url('img/website/hero-img.webp') ?>" alt="<?= esc(lang('System.home.alt.city'), 'attr') ?>" width="1920" height="1080"></div>
+            <div class="hero-bg"><img src="<?= assets_url('img/website/hero-img-' . $locale . '.webp') ?>" alt="<?= esc(lang('System.home.alt.city'), 'attr') ?>" width="1920" height="1080"></div>
             <div class="container">
                 <div class="row align-items-center g-5">
                     <div class="col-lg-6" data-aos="fade-up" data-aos-duration="700" data-aos-once="true">
