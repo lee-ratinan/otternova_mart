@@ -46,7 +46,7 @@ return [
         ],
         'hero'             => [
             'eyebrow'    => 'OtterNova 上的商店',
-            'title'      => '独立小店，一次轻松结账',
+            'title'      => '预约、订位、购物，一站搞定。',
             'lead'       => 'OtterNovaMart 是小型商家接受预约和销售产品的地方。每家商店都有自己的页面、自己的价格，以及自己的送货方式。',
             'find-order' => '查找我的订单',
             'for-owners' => '您是商家吗？',

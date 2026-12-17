@@ -46,7 +46,7 @@ return [
         ],
         'hero'             => [
             'eyebrow'    => 'Toko di OtterNova',
-            'title'      => 'Toko independen, satu checkout yang mudah',
+            'title'      => 'Pesan, reservasi, dan belanja di satu tempat.',
             'lead'       => 'OtterNovaMart adalah tempat usaha kecil menerima reservasi dan menjual produk mereka. Setiap toko punya halaman sendiri, harga sendiri, dan caranya sendiri untuk mengantarkan pesanan kepada Anda.',
             'find-order' => 'Cari pesanan saya',
             'for-owners' => 'Punya usaha?',

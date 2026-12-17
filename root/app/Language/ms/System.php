@@ -46,7 +46,7 @@ return [
         ],
         'hero'             => [
             'eyebrow'    => 'Kedai di OtterNova',
-            'title'      => 'Kedai bebas, satu pembayaran yang mudah',
+            'title'      => 'Tempah, buat reservasi dan beli-belah di satu tempat.',
             'lead'       => 'OtterNovaMart ialah tempat perniagaan kecil menerima tempahan dan menjual produk mereka. Setiap kedai mempunyai halaman sendiri, harga sendiri dan cara sendiri untuk menghantar barangan kepada anda.',
             'find-order' => 'Cari pesanan saya',
             'for-owners' => 'Ada perniagaan?',

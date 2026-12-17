@@ -46,7 +46,7 @@ return [
         ],
         'hero'             => [
             'eyebrow'    => 'Shops on OtterNova',
-            'title'      => 'Independent shops, one simple checkout',
+            'title'      => 'Book, reserve, and shop in one place.',
             'lead'       => 'OtterNovaMart is where small businesses take bookings and sell their products. Each shop has its own page, its own prices and its own way of getting things to you.',
             'find-order' => 'Find my order',
             'for-owners' => 'Run a business?',

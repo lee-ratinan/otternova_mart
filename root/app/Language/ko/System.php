@@ -46,7 +46,7 @@ return [
         ],
         'hero'             => [
             'eyebrow'    => 'OtterNova의 상점',
-            'title'      => '개성 있는 상점, 간편한 결제',
+            'title'      => '예약부터 쇼핑까지, 한 곳에서.',
             'lead'       => 'OtterNovaMart는 작은 상점들이 예약을 받고 상품을 판매하는 곳입니다. 상점마다 전용 페이지와 가격이 있고, 배송 방법도 각각 다릅니다.',
             'find-order' => '주문 찾기',
             'for-owners' => '사업자이신가요?',
