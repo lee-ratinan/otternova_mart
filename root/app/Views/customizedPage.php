@@ -9,9 +9,7 @@
 $this->extend('_layout_customized');
 ?>
 <?= $this->section('content') ?>
-    <main class="main">
-        <?php foreach ($sections as $section): ?>
-            <?= view($section['view'], ['section' => $section, 'business_slug' => $business_slug]) ?>
-        <?php endforeach ?>
-    </main>
+    <?php foreach ($sections as $section): ?>
+        <?= view($section['view'], ['section' => $section, 'business_slug' => $business_slug]) ?>
+    <?php endforeach ?>
 <?= $this->endSection() ?>

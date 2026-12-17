@@ -111,7 +111,7 @@ $this->extend('_layout_otternova');
             .mart-home [data-aos] { opacity: 1 !important; transform: none !important; transition: none !important; }
         }
     </style>
-    <main class="main mart-home">
+    <div class="main mart-home">
         <!-- What the mart is -->
         <section id="hero" class="hero">
             <div class="hero-bg"><img src="<?= assets_url('img/website/hero-img-' . $locale . '.webp') ?>" alt="<?= esc(lang('System.home.alt.city'), 'attr') ?>" width="1920" height="1080"></div>
@@ -219,5 +219,5 @@ $this->extend('_layout_otternova');
                 </div>
             </div>
         </section>
-    </main>
+    </div>
 <?= $this->endSection() ?>

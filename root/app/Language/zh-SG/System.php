@@ -1,6 +1,12 @@
 <?php
 return [
     'site-title' => 'OtterNovaMart',
+    // the accessible names of the layout's own controls
+    'a11y'       => [
+        'skip-to-content' => '跳到主要内容',
+        'scroll-top'      => '返回顶部',
+        'menu'            => '菜单',
+    ],
     'page'       => [
         'home'             => '主页',
         'search'           => '搜索结果',

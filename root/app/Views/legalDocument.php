@@ -16,7 +16,7 @@ $json     = static fn (string $text): string => json_encode($text, JSON_HEX_TAG 
 $number   = 0;
 ?>
 <?= $this->section('content') ?>
-<main class="main">
+<div class="main">
     <div class="page-title light-background">
         <div class="container d-lg-flex justify-content-between align-items-center">
             <h1 class="mb-2 mb-lg-0"><?= esc($title) ?></h1>
@@ -111,7 +111,7 @@ $number   = 0;
             </div>
         </div>
     </section>
-</main>
+</div>
 <?php if ($sections !== []): ?>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.2/marked.min.js"></script>
     <script>

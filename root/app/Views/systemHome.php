@@ -21,7 +21,7 @@ $hasCards     = $carousel !== [];
 
 ?>
 <?= $this->section('content') ?>
-    <main class="main">
+    <div class="main">
         <!-- Hero Section -->
         <section id="hero" class="hero section light-background">
             <div class="container">
@@ -280,5 +280,5 @@ $hasCards     = $carousel !== [];
                 </div>
             </section><!-- /Cards Section -->
         <?php endif ?>
-    </main>
+    </div>
 <?= $this->endSection() ?>

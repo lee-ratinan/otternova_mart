@@ -1,19 +1,71 @@
 <!DOCTYPE html>
-<html lang="<?= $locale ?>">
+<?php
+helper(['list', 'locale']); // listSupportedLanguages(), locale_switch_url()
+// the title: the page, the business (unless the page is named after it), then the mart
+$pageTitle  = (string) ($page_title ?? lang('System.page.' . $slug));
+$titleParts = [$pageTitle];
+if (! empty($business_name) && $business_name !== $pageTitle) {
+    $titleParts[] = $business_name;
+}
+$titleParts[] = lang('System.site-title');
+$fullTitle    = implode(' | ', $titleParts);
+$description  = trim((string) ($meta_description ?? ''));
+// a page in the language picked with ?hl= is its own page for search engines; with no ?hl= it is the one for any
+// language (x-default). The steps of an order, a customer's own orders and the search results are not indexed.
+$indexable  = empty($noindex) && empty($preview);
+$hlChosen   = is_string(service('request')->getGet('hl'));
+$plainUrl   = current_url();
+$canonical  = $plainUrl . ($hlChosen ? '?hl=' . rawurlencode($locale) : '');
+$altLocales = [];
+if ($indexable) {
+    $altLocales = isset($business_slug)
+        ? array_values(array_filter(array_map(static fn ($row): string => (string) ($row['code'] ?? ''), is_array($site['languages'] ?? null) ? $site['languages'] : []), 'strlen'))
+        : array_keys(listSupportedLanguages());
+}
+?>
+<html lang="<?= esc($locale, 'attr') ?>">
 <head>
     <meta charset="utf-8">
     <meta content="width=device-width, initial-scale=1.0" name="viewport">
-    <title><?= esc($page_title ?? lang('System.page.' . $slug)) ?> | <?= esc((isset($business_name) ? $business_name . ' | ' : '') . lang('System.site-title')) ?></title>
-    <meta name="description" content="<?= esc($meta_description ?? '???', 'attr') ?>">
-    <meta name="keywords" content="<?= esc($meta_keywords ?? '???', 'attr') ?>">
+    <title><?= esc($fullTitle) ?></title>
+    <?php if ($description !== ''): ?>
+    <meta name="description" content="<?= esc($description, 'attr') ?>">
+    <?php endif ?>
+    <?php if (trim((string) ($meta_keywords ?? '')) !== ''): ?>
+    <meta name="keywords" content="<?= esc($meta_keywords, 'attr') ?>">
+    <?php endif ?>
+    <?php if ($indexable): ?>
+    <link rel="canonical" href="<?= esc($canonical, 'attr') ?>">
+    <?php if (count($altLocales) > 1): ?>
+    <?php foreach ($altLocales as $altLocale): ?>
+    <link rel="alternate" hreflang="<?= esc($altLocale, 'attr') ?>" href="<?= esc($plainUrl . '?hl=' . rawurlencode($altLocale), 'attr') ?>">
+    <?php endforeach ?>
+    <link rel="alternate" hreflang="x-default" href="<?= esc($plainUrl, 'attr') ?>">
+    <?php endif ?>
+    <?php else: ?>
+    <meta name="robots" content="noindex, follow">
+    <?php endif ?>
     <!-- Favicons -->
     <?php
+    // OtterNova's own logo, or its festive one while FESTIVE_LOGO is set
+    $festiveLogo = (string) env('FESTIVE_LOGO', '');
+    $defaultLogo = $festiveLogo !== '' ? assets_url('img/festive-logos/' . $festiveLogo . '.webp') : assets_url('img/logo.webp');
+    $logoUrl     = isset($logo['url']) ? $logo['url'] : $defaultLogo;
     // the business's logo, when it has one; a wide one is too narrow for a favicon, so that keeps OtterNova's
-    $logoUrl    = isset($logo['url']) ? $logo['url'] : assets_url('img/logo.webp');
-    $faviconUrl = isset($logo['url']) && $logo['shape'] === 'S' ? $logo['url'] : assets_url('img/logo.webp');
+    $faviconUrl  = isset($logo['url']) && $logo['shape'] === 'S' ? $logo['url'] : assets_url('img/logo.webp');
     ?>
     <link href="<?= esc($faviconUrl, 'attr') ?>" rel="icon">
     <link href="<?= esc($faviconUrl, 'attr') ?>" rel="apple-touch-icon">
+    <!-- Link previews (Open Graph) -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="<?= esc(lang('System.site-title'), 'attr') ?>">
+    <meta property="og:title" content="<?= esc($fullTitle, 'attr') ?>">
+    <?php if ($description !== ''): ?>
+    <meta property="og:description" content="<?= esc($description, 'attr') ?>">
+    <?php endif ?>
+    <meta property="og:url" content="<?= esc($canonical, 'attr') ?>">
+    <meta property="og:image" content="<?= esc($og_image ?? $logoUrl, 'attr') ?>">
+    <meta name="twitter:card" content="summary">
     <!-- Fonts -->
     <link href="https://fonts.googleapis.com" rel="preconnect">
     <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
@@ -41,6 +93,11 @@
     <style>
         :root {<?php foreach ($css['fonts'] as $key => $values) : ?><?= $key . ': ' . $values ?>;<?php endforeach; ?>}
         :root {<?php foreach ($css['colors'] as $key => $values) : ?><?= $key . ': ' . $values ?>;<?php endforeach; ?>}
+        /* the header's name and a page title shown beside the page's own h1: styled as main.css styles the h1s they were */
+        .header .main-bar .logo .sitename {font-size: 24px; margin: 0; font-weight: 600; color: var(--heading-color); font-family: var(--heading-font); letter-spacing: -0.01em; line-height: 1.2;}
+        @media (max-width: 768px) {.header .main-bar .logo .sitename {font-size: 18px;}}
+        .page-title .page-heading {font-size: 24px; font-weight: 700; color: var(--heading-color); font-family: var(--heading-font); line-height: 1.2;}
+        .skip-link:focus {position: fixed !important; top: 8px; left: 8px; z-index: 10000; padding: 8px 16px; background: var(--surface-color, #fff); color: var(--accent-color); border: 2px solid var(--accent-color); border-radius: 6px;}
     </style>
     <link href="<?= assets_url('themes/mart/css/main.css') ?>" rel="stylesheet">
     <!-- =======================================================
@@ -69,7 +126,8 @@
     $searchQuery = (string) ($search_query ?? '');
     ?>
 </head>
-<body class="index-page lang-<?= $locale ?>">
+<body class="index-page lang-<?= esc($locale, 'attr') ?>">
+<a href="#main" class="skip-link visually-hidden-focusable"><?= esc(lang('System.a11y.skip-to-content')) ?></a>
 <?php if (! isset($business_slug)): // OtterNova's announcements, on the mart's own pages only ?>
     <?= view('partials/announcement_line') ?>
 <?php endif ?>
@@ -84,8 +142,12 @@
                 <!-- Logo -->
                 <div class="col-auto">
                     <a href="<?= esc($homeUrl, 'attr') ?>" class="logo d-flex align-items-center">
-                        <img src="<?= esc($logoUrl, 'attr') ?>" alt="<?= esc((isset($business_name) ? $business_name : lang('System.site-title'))) ?>">
-                        <h1 class="sitename"><?= esc((isset($business_name) ? $business_name : lang('System.site-title'))) ?></h1>
+                        <img src="<?= esc($logoUrl, 'attr') ?>" alt=""><!-- the name beside it names the link -->
+                        <?php if (! empty($business_name)): ?>
+                            <span class="sitename"><?= esc($business_name) ?></span>
+                        <?php else: ?>
+                            <span class="sitename"><img src="<?= esc(assets_url('img/otternova-text-logo-black.webp'), 'attr') ?>" alt="<?= esc(lang('System.site-title'), 'attr') ?>"></span>
+                        <?php endif; ?>
                     </a>
                 </div>
                 <!-- Search -->
@@ -106,14 +168,14 @@
                         <!-- Mobile Search Toggle -->
                         <button class="action-btn mobile-search-toggle d-lg-none" type="button" data-bs-toggle="collapse" data-bs-target="#mobileSearch" aria-expanded="false" aria-controls="mobileSearch"
                                 aria-label="<?= esc(lang('System.search.label'), 'attr') ?>">
-                            <i class="bi bi-search"></i>
+                            <i class="bi bi-search" aria-hidden="true"></i>
                         </button>
                         <?php endif ?>
                         <?php if (isset($cart)): ?>
                         <!-- Cart -->
                         <div class="dropdown" id="header-cart">
                             <button class="action-btn" data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-label="<?= esc(lang('Business.cart.open', [$cart['summary']['items_label']]), 'attr') ?>">
-                                <i class="bi bi-bag"></i>
+                                <i class="bi bi-bag" aria-hidden="true"></i>
                                 <span class="badge-count"<?= $cart['summary']['items'] > 0 ? '' : ' hidden' ?>><?= $cart['summary']['items'] > 99 ? '99+' : $cart['summary']['items'] ?></span>
                             </button>
                             <div class="dropdown-menu cart-flyout">
@@ -126,7 +188,7 @@
                                     <form method="post" action="<?= esc($cart['urls']['remove'], 'attr') ?>" class="flyout-remove">
                                         <?= csrf_field() ?>
                                         <input type="hidden" name="line" value="">
-                                        <button type="submit" class="item-dismiss"><i class="bi bi-trash3"></i></button>
+                                        <button type="submit" class="item-dismiss" aria-label="<?= esc(lang('Business.cart.remove'), 'attr') ?>"><i class="bi bi-trash3" aria-hidden="true"></i></button>
                                     </form>
                                 </template>
                                 <div class="flyout-items">
@@ -156,7 +218,7 @@
                                             <?= csrf_field() ?>
                                             <input type="hidden" name="line" value="<?= esc($line['id'], 'attr') ?>">
                                             <button type="submit" class="item-dismiss" aria-label="<?= esc(lang('Business.cart.remove') . ' ' . $line['name'], 'attr') ?>">
-                                                <i class="bi bi-trash3"></i>
+                                                <i class="bi bi-trash3" aria-hidden="true"></i>
                                             </button>
                                         </form>
                                     </div>
@@ -179,8 +241,6 @@
                             </div>
                         </div>
                         <?php endif ?>
-                        <!-- Mobile Navigation Toggle -->
-                        <i class="mobile-nav-toggle d-xl-none bi bi-list me-0"></i>
                     </div>
                 </div>
             </div>
@@ -201,7 +261,9 @@
     </div>
     <?php endif ?>
 </header>
+<main id="main" tabindex="-1">
 <?= $this->renderSection('content') ?>
+</main>
 <?php if (isset($business_slug, $site['business'])): ?>
 <?php
 // the business's footer: who it is, its order pages, how to reach it, and its languages
@@ -256,13 +318,13 @@ $socialLinks  = socialLinksOf($site);
                             </nav>
                         <?php endif ?>
                         <?php if (count($languages) > 1): ?>
-                            <div class="footer-languages" aria-label="<?= esc(lang('Business.footer.language'), 'attr') ?>">
-                                <i class="bi bi-translate"></i>
+                            <nav class="footer-languages" aria-label="<?= esc(lang('Business.footer.language'), 'attr') ?>">
+                                <i class="bi bi-translate" aria-hidden="true"></i>
                                 <?php foreach ($languages as $langRow): ?>
                                     <?php $isCurrent = ($langRow['code'] ?? '') === $locale; ?>
-                                    <a href="?hl=<?= esc(rawurlencode((string) ($langRow['code'] ?? '')), 'attr') ?>" hreflang="<?= esc($langRow['code'] ?? '', 'attr') ?>"<?= $isCurrent ? ' class="active" aria-current="true"' : '' ?>><?= esc($langRow['name'] ?? $langRow['code'] ?? '') ?></a>
+                                    <a href="?hl=<?= esc(rawurlencode((string) ($langRow['code'] ?? '')), 'attr') ?>" lang="<?= esc($langRow['code'] ?? '', 'attr') ?>" hreflang="<?= esc($langRow['code'] ?? '', 'attr') ?>"<?= $isCurrent ? ' class="active" aria-current="true"' : '' ?>><?= esc($langRow['name'] ?? $langRow['code'] ?? '') ?></a>
                                 <?php endforeach ?>
-                            </div>
+                            </nav>
                         <?php endif ?>
                     </div>
                 </div>
@@ -340,7 +402,6 @@ $socialLinks  = socialLinksOf($site);
 <?php else: ?>
 <footer id="footer" class="footer">
     <?php if (! isset($business_name)): // the mart's own pages, not a shop that is not open yet ?>
-    <?php helper(['list', 'locale']); // listSupportedLanguages(), locale_switch_url() ?>
     <div class="footer-main py-4">
         <div class="container">
             <nav class="footer-languages justify-content-center" aria-label="<?= esc(lang('Business.footer.language'), 'attr') ?>">
@@ -366,7 +427,7 @@ $socialLinks  = socialLinksOf($site);
 </footer>
 <?php endif ?>
 <!-- Scroll Top -->
-<a href="#" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
+<a href="#" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center" aria-label="<?= esc(lang('System.a11y.scroll-top'), 'attr') ?>"><i class="bi bi-arrow-up-short" aria-hidden="true"></i></a>
 <!-- Ribbon -->
 <?php $env = getenv('CI_ENVIRONMENT'); ?>
 <?php if (in_array($env, ['beta', 'development'])): ?>

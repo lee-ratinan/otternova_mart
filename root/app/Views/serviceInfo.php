@@ -46,7 +46,7 @@ $stars = static function (float $average): string {
     </style>
     <div class="page-title light-background">
         <div class="container d-lg-flex justify-content-between align-items-center">
-            <h1 class="mb-2 mb-lg-0"><?= esc($artifact['name']) ?></h1>
+            <p class="page-heading mb-2 mb-lg-0"><?= esc($artifact['name']) ?></p><!-- the product-heading below is the h1 -->
             <?= view('section_parts/breadcrumbs', ['breadcrumbs' => $breadcrumbs]) ?>
         </div>
     </div>

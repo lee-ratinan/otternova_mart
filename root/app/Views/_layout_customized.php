@@ -19,6 +19,11 @@
  * @var string|null $preview          'page' (a preview link) or 'design' (a design with sample texts), else null
  */
 $faviconUrl = isset($logo['url']) && $logo['shape'] === 'S' ? $logo['url'] : assets_url('img/logo.webp');
+// one h1 a page: a hero section has its own headline, else the header's name is the page's h1
+$hasHero     = array_filter($sections ?? [], static fn (array $section): bool => str_starts_with((string) ($section['view'] ?? ''), 'sections/hero')) !== [];
+$siteNameTag = $hasHero ? 'span' : 'h1';
+$description = trim((string) ($meta_description ?? ''));
+$canonical   = current_url() . (is_string(service('request')->getGet('hl')) ? '?hl=' . rawurlencode($locale) : '');
 ?>
 <!DOCTYPE html>
 <html lang="<?= esc($locale, 'attr') ?>">
@@ -26,11 +31,25 @@ $faviconUrl = isset($logo['url']) && $logo['shape'] === 'S' ? $logo['url'] : ass
     <meta charset="utf-8">
     <meta content="width=device-width, initial-scale=1.0" name="viewport">
     <title><?= esc($page_title) ?><?= $page_title !== $business_name ? ' | ' . esc($business_name) : '' ?></title>
-    <meta name="description" content="<?= esc($meta_description ?? '', 'attr') ?>">
-    <meta name="keywords" content="<?= esc($meta_keywords ?? '', 'attr') ?>">
+    <?php if ($description !== ''): ?>
+    <meta name="description" content="<?= esc($description, 'attr') ?>">
+    <meta property="og:description" content="<?= esc($description, 'attr') ?>">
+    <?php endif ?>
+    <?php if (trim((string) ($meta_keywords ?? '')) !== ''): ?>
+    <meta name="keywords" content="<?= esc($meta_keywords, 'attr') ?>">
+    <?php endif ?>
     <?php if ($preview !== null): ?>
         <meta name="robots" content="noindex, nofollow">
+    <?php else: ?>
+        <link rel="canonical" href="<?= esc($canonical, 'attr') ?>">
     <?php endif ?>
+    <!-- Link previews (Open Graph) -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="<?= esc($business_name, 'attr') ?>">
+    <meta property="og:title" content="<?= esc($page_title, 'attr') ?>">
+    <meta property="og:url" content="<?= esc($canonical, 'attr') ?>">
+    <meta property="og:image" content="<?= esc($logo['url'] ?? assets_url('img/logo.webp'), 'attr') ?>">
+    <meta name="twitter:card" content="summary">
     <!-- Favicons -->
     <link href="<?= esc($faviconUrl, 'attr') ?>" rel="icon">
     <link href="<?= esc($faviconUrl, 'attr') ?>" rel="apple-touch-icon">
@@ -109,6 +128,10 @@ $faviconUrl = isset($logo['url']) && $logo['shape'] === 'S' ? $logo['url'] : ass
         .footer .footer-bottom .legal-links a {color: color-mix(in srgb, var(--default-color), transparent 40%); font-size: 13px; transition: color .3s ease;}
         .footer .footer-bottom .legal-links a:hover {color: var(--accent-color);}
         .footer .footer-bottom .legal-links .powered-by {font-weight: 600;}
+        /* the header's name when it is not the h1, styled as main.css styles .header .logo h1; the menu toggle as a button */
+        .header .logo span.sitename {font-size: 30px; margin: 0; padding: 0; font-weight: 600; color: var(--heading-color); font-family: var(--heading-font); line-height: 1.2;}
+        button.mobile-nav-toggle {background: none; border: 0; padding: 0;}
+        .skip-link:focus {position: fixed !important; top: 8px; left: 8px; z-index: 10000; padding: 8px 16px; background: var(--surface-color, #fff); color: var(--accent-color); border: 2px solid var(--accent-color); border-radius: 6px;}
     </style>
 
     <!-- =======================================================
@@ -120,6 +143,7 @@ $faviconUrl = isset($logo['url']) && $logo['shape'] === 'S' ? $logo['url'] : ass
     ======================================================== -->
 </head>
 <body>
+<a href="#main" class="skip-link visually-hidden-focusable"><?= esc(lang('System.a11y.skip-to-content')) ?></a>
 <?php if ($preview !== null): ?>
     <div class="alert alert-warning text-center rounded-0 mb-0 py-2 small" role="status"><?= esc(lang('Business.customized.preview-' . $preview)) ?></div>
 <?php endif ?>
@@ -130,22 +154,22 @@ $faviconUrl = isset($logo['url']) && $logo['shape'] === 'S' ? $logo['url'] : ass
     <div class="container d-flex align-items-center justify-content-between">
         <a href="<?= esc($menu[0]['url'] ?? $system_home_url, 'attr') ?>" class="logo d-flex align-items-center">
             <?php if (isset($logo['url'])): ?>
-                <img src="<?= esc($logo['url'], 'attr') ?>" alt="<?= esc($business_name, 'attr') ?>">
+                <img src="<?= esc($logo['url'], 'attr') ?>" alt=""><!-- the name beside it names the link -->
             <?php endif ?>
-            <h1 class="sitename"><?= esc($business_name) ?></h1>
+            <<?= $siteNameTag ?> class="sitename"><?= esc($business_name) ?></<?= $siteNameTag ?>>
         </a>
-        <nav id="navmenu" class="navmenu">
-            <ul>
+        <nav id="navmenu" class="navmenu" aria-label="<?= esc(lang('System.a11y.menu'), 'attr') ?>">
+            <ul id="navmenu-list">
                 <?php foreach ($menu as $item): ?>
                     <li><a href="<?= esc($item['url'], 'attr') ?>"<?= $item['current'] ? ' class="active" aria-current="page"' : '' ?>><?= esc($item['name']) ?></a></li>
                 <?php endforeach ?>
                 <li><a href="<?= esc($system_home_url, 'attr') ?>"><?= esc($system_home_name) ?></a></li>
             </ul>
-            <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
+            <button type="button" class="mobile-nav-toggle d-xl-none bi bi-list" aria-controls="navmenu-list" aria-label="<?= esc(lang('System.a11y.menu'), 'attr') ?>"></button>
         </nav>
     </div>
 </header>
-<main class="main">
+<main id="main" class="main" tabindex="-1">
     <?= $this->renderSection('content') ?>
 </main>
 <?php
@@ -202,13 +226,13 @@ $socialLinks  = socialLinksOf($site);
                             </nav>
                         <?php endif ?>
                         <?php if (count($languages) > 1): ?>
-                            <div class="footer-languages" aria-label="<?= esc(lang('Business.footer.language'), 'attr') ?>">
-                                <i class="bi bi-translate"></i>
+                            <nav class="footer-languages" aria-label="<?= esc(lang('Business.footer.language'), 'attr') ?>">
+                                <i class="bi bi-translate" aria-hidden="true"></i>
                                 <?php foreach ($languages as $langRow): ?>
                                     <?php $isCurrent = ($langRow['code'] ?? '') === $locale; ?>
-                                    <a href="?hl=<?= esc(rawurlencode((string) ($langRow['code'] ?? '')), 'attr') ?>" hreflang="<?= esc($langRow['code'] ?? '', 'attr') ?>"<?= $isCurrent ? ' class="active" aria-current="true"' : '' ?>><?= esc($langRow['name'] ?? $langRow['code'] ?? '') ?></a>
+                                    <a href="?hl=<?= esc(rawurlencode((string) ($langRow['code'] ?? '')), 'attr') ?>" lang="<?= esc($langRow['code'] ?? '', 'attr') ?>" hreflang="<?= esc($langRow['code'] ?? '', 'attr') ?>"<?= $isCurrent ? ' class="active" aria-current="true"' : '' ?>><?= esc($langRow['name'] ?? $langRow['code'] ?? '') ?></a>
                                 <?php endforeach ?>
-                            </div>
+                            </nav>
                         <?php endif ?>
                     </div>
                 </div>
@@ -286,7 +310,7 @@ $socialLinks  = socialLinksOf($site);
     </div>
 </footer>
 <!-- Scroll Top -->
-<a href="#" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
+<a href="#" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center" aria-label="<?= esc(lang('System.a11y.scroll-top'), 'attr') ?>"><i class="bi bi-arrow-up-short" aria-hidden="true"></i></a>
 <!-- Preloader -->
 <div id="preloader"></div>
 <!-- Vendor JS Files -->

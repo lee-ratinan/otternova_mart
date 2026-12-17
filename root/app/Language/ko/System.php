@@ -1,6 +1,12 @@
 <?php
 return [
     'site-title' => 'OtterNovaMart',
+    // the accessible names of the layout's own controls
+    'a11y'       => [
+        'skip-to-content' => '본문으로 건너뛰기',
+        'scroll-top'      => '맨 위로',
+        'menu'            => '메뉴',
+    ],
     'page'       => [
         'home'             => '홈',
         'search'           => '검색 결과',

@@ -37,7 +37,7 @@ class Business extends BaseController
 
         return view('systemHome', $this->layout($site, $businessSlug, $locale) + [
             'page_title'       => $site['meta']['title'],
-            'business_name'    => $site['meta']['title'] === $business['name'] ? null : $business['name'],
+            'business_name'    => $business['name'],
             'meta_description' => $site['meta']['description'] ?? $business['description'],
             'meta_keywords'    => $site['meta']['keywords'],
             'site'             => $site,
@@ -234,6 +234,7 @@ class Business extends BaseController
         $serviceUrl = base_url(rawurlencode($businessSlug) . '/service/' . rawurlencode($service['public_id']));
 
         return view('serviceSessions', $this->layout($site, $businessSlug, $locale) + [
+            'noindex'          => true, // a step of an order or a form, not a page for search engines
             'breadcrumbs'      => $this->breadcrumbs($businessSlug, $locale, [
                 ['name' => $service['name'], 'url' => $serviceUrl], ['name' => lang('Business.sessions.breadcrumb')],
             ]),
@@ -342,6 +343,7 @@ class Business extends BaseController
         $serviceUrl = base_url(rawurlencode($businessSlug) . '/service/' . rawurlencode($service['public_id']));
 
         return view('serviceSlots', $this->layout($site, $businessSlug, $locale) + [
+            'noindex'          => true, // a step of an order or a form, not a page for search engines
             'breadcrumbs'      => $this->breadcrumbs($businessSlug, $locale, [
                 ['name' => $service['name'], 'url' => $serviceUrl], ['name' => lang('Business.slots.breadcrumb')],
             ]),
@@ -390,6 +392,7 @@ class Business extends BaseController
         $base     = base_url(rawurlencode($businessSlug));
 
         return view('cart', $this->layout($site, $businessSlug, $locale) + [
+            'noindex'          => true, // a step of an order or a form, not a page for search engines
             'page_title'       => lang('Business.cart.title'),
             'breadcrumbs'      => $this->breadcrumbs($businessSlug, $locale, [['name' => lang('Business.cart.title')]]),
             'business_name'    => $site['business']['name'],
@@ -452,6 +455,7 @@ class Business extends BaseController
         }
 
         return view('checkout', $this->layout($site, $businessSlug, $locale) + [
+            'noindex'          => true, // a step of an order or a form, not a page for search engines
             'tracker_events'   => $events,
             'page_title'       => lang('Business.checkout.title'),
             'business_name'    => $site['business']['name'],
@@ -509,6 +513,7 @@ class Business extends BaseController
         $currency = (string) $order['currency'];
 
         return view('payment', $this->layout($site, $businessSlug, $locale) + [
+            'noindex'          => true, // a step of an order or a form, not a page for search engines
             'page_title'       => lang('Business.payment.title'),
             'business_name'    => $site['business']['name'],
             'meta_description' => $site['meta']['description'],
@@ -560,6 +565,7 @@ class Business extends BaseController
         $locale  = $this->request->getLocale();
         $site    = $this->site($businessSlug, $locale, true);
         $page    = $this->layout($site, $businessSlug, $locale) + [
+            'noindex'          => true, // an order of the customer's, not a page for search engines
             'business_name'    => $site['business']['name'],
             'meta_description' => $site['meta']['description'],
             'meta_keywords'    => $site['meta']['keywords'],
@@ -731,6 +737,7 @@ class Business extends BaseController
         $old       = session()->getFlashdata('report_old');
 
         return view('report', $this->layout($site, $businessSlug, $locale) + [
+            'noindex'          => true, // a step of an order or a form, not a page for search engines
             'page_title'       => lang('Business.report-page.title'),
             'breadcrumbs'      => $this->breadcrumbs($businessSlug, $locale, [['name' => lang('Business.report-page.title')]]),
             'business_name'    => $site['business']['name'],
@@ -1505,6 +1512,7 @@ class Business extends BaseController
     private function historyPage(array $site, string $businessSlug, string $locale): array
     {
         return $this->layout($site, $businessSlug, $locale) + [
+            'noindex'          => true, // the customer's own orders, not a page for search engines
             'page_title'       => lang('Business.order-history.title'),
             'breadcrumbs'      => $this->breadcrumbs($businessSlug, $locale, [['name' => lang('Business.order-history.title')]]),
             'business_name'    => $site['business']['name'],
@@ -2380,7 +2388,12 @@ class Business extends BaseController
             }
         }
         $fonts = (array) ($theme['fonts'] ?? []);
-        if (! isset($fonts['heading']['name'], $fonts['nav']['name'], $fonts['default']['name']) || ($theme['google_fonts_url'] ?? null) === null) {
+        // a stylesheet from Google Fonts only: the page loads it as it is
+        $fontsUrl = $theme['google_fonts_url'] ?? null;
+        if (! is_string($fontsUrl) || ! str_starts_with($fontsUrl, 'https://fonts.googleapis.com/')) {
+            $fontsUrl = null;
+        }
+        if (! isset($fonts['heading']['name'], $fonts['nav']['name'], $fonts['default']['name']) || $fontsUrl === null) {
             return [$css, null];
         }
         foreach (['heading', 'nav', 'default'] as $role) {
@@ -2389,7 +2402,7 @@ class Business extends BaseController
             $css['fonts']['--' . $role . '-font'] = '"' . $name . '", system-ui, -apple-system, sans-serif';
         }
 
-        return [$css, $theme['google_fonts_url']];
+        return [$css, $fontsUrl];
     }
 
     /** A store's address on one line, or null when it has none */

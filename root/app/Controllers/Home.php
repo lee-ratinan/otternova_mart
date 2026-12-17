@@ -58,6 +58,7 @@ class Home extends BaseController
             'css'              => listDefaultThemeVariables($locale),
             'page_title'       => $q === '' ? lang('System.page.search') : lang('System.search.title-for', [$q]),
             'meta_description' => lang('System.home.meta-description'),
+            'noindex'          => true, // search results are not pages for search engines
             'search_query'     => $q,
             'results'          => $results,
             'failed'           => $failed,

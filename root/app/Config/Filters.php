@@ -3,6 +3,7 @@
 namespace Config;
 
 use App\Filters\LocaleFilter;
+use App\Filters\SecurityHeaders as AppSecurityHeaders;
 use CodeIgniter\Config\Filters as BaseFilters;
 use CodeIgniter\Filters\Cors;
 use CodeIgniter\Filters\CSRF;
@@ -36,6 +37,7 @@ class Filters extends BaseFilters
         'pagecache'     => PageCache::class,
         'performance'   => PerformanceMetrics::class,
         'locale'        => LocaleFilter::class,
+        'appheaders'    => AppSecurityHeaders::class,
     ];
 
     /**
@@ -81,7 +83,7 @@ class Filters extends BaseFilters
         ],
         'after' => [
             // 'honeypot',
-            // 'secureheaders',
+            'appheaders', // X-Frame-Options, frame-ancestors, nosniff, Referrer-Policy (App\Filters\SecurityHeaders)
         ],
     ];
 

@@ -104,4 +104,14 @@ class Cookie extends BaseConfig
      * @see https://tools.ietf.org/html/rfc2616#section-2.2
      */
     public bool $raw = false;
+
+    public function __construct()
+    {
+        parent::__construct();
+        // beta and production are served over HTTPS only: the session, CSRF and language cookies are never sent over
+        // plain HTTP there (OWASP Session Management); development and testing run on http://localhost
+        if (! in_array(ENVIRONMENT, ['development', 'testing'], true)) {
+            $this->secure = true;
+        }
+    }
 }
