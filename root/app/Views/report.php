@@ -22,18 +22,6 @@ $feedback = static fn (string $field): string => isset($form['errors'][$field]) 
 $chosen   = $old('reason_code');
 ?>
 <?= $this->section('content') ?>
-    <style>
-        .report-page .report-card { background: var(--surface-color); border: 1px solid color-mix(in srgb, var(--default-color), transparent 90%); border-radius: 14px; padding: 28px; scroll-margin-top: 100px; }
-        .report-page .report-about { font-size: 15px; color: color-mix(in srgb, var(--default-color), transparent 25%); }
-        .report-page .reason-option { border: 1px solid color-mix(in srgb, var(--default-color), transparent 88%); border-radius: 10px; padding: 10px 14px 10px 40px; margin-bottom: 8px; }
-        .report-page .reason-option .form-check-input { margin-left: -26px; }
-        .report-page .reason-option .hint { display: block; font-size: 13px; color: color-mix(in srgb, var(--default-color), transparent 40%); }
-        .report-page .form-hint { font-size: 13px; color: color-mix(in srgb, var(--default-color), transparent 40%); }
-        .report-page .btn-send { background: var(--accent-color); color: var(--contrast-color); border: 0; border-radius: 999px; padding: 10px 28px; }
-        .report-page .btn-send:hover { filter: brightness(.92); }
-        /* the honeypot: out of sight and out of the tab order, so only a bot fills it in */
-        .report-page .report-website { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
-    </style>
     <div class="page-title light-background">
         <div class="container d-lg-flex justify-content-between align-items-center">
             <h1 class="mb-2 mb-lg-0"><?= lang('Business.report-page.title') ?></h1>

@@ -16,11 +16,6 @@ $this->extend('_layout_otternova');
 $business = $site['business'];
 ?>
 <?= $this->section('content') ?>
-    <style>
-        .order-status .lookup-card { background: var(--surface-color); border: 1px solid color-mix(in srgb, var(--default-color), transparent 90%); border-radius: 12px; padding: 28px; }
-        .order-status .note { font-size: 13px; color: color-mix(in srgb, var(--default-color), transparent 35%); }
-        .order-status #lookup-number { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: .04em; text-transform: uppercase; }
-    </style>
     <div class="page-title light-background">
         <div class="container d-lg-flex justify-content-between align-items-center">
             <h1 class="mb-2 mb-lg-0"><?= lang('Business.order-status.title') ?></h1>

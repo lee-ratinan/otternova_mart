@@ -27,59 +27,6 @@ $initial   = static fn (string $name): string => mb_strtoupper(mb_substr($name, 
 $filtered  = $store !== null || $chosen_staff !== null || $date_from !== null || $date_to !== null;
 ?>
 <?= $this->section('content') ?>
-    <style>
-        .session-search .service-summary { display: flex; gap: 14px; align-items: flex-start; }
-        .session-search .service-summary img { width: 84px; height: 84px; object-fit: cover; border-radius: 8px; flex: none; }
-        .session-search .service-summary .name { font-weight: 600; margin-bottom: 2px; }
-        .session-search .service-summary .meta { font-size: 14px; color: color-mix(in srgb, var(--default-color), transparent 30%); }
-        .session-search .service-summary .price { font-weight: 600; color: var(--accent-color); }
-        .session-search .service-summary del { font-weight: 400; font-size: 13px; color: color-mix(in srgb, var(--default-color), transparent 45%); margin-left: 4px; }
-        .session-search .policy-list { list-style: none; padding: 0; margin: 0; font-size: 14px; }
-        .session-search .policy-list li { margin-bottom: 6px; }
-        .session-search .policy-list i { color: var(--accent-color); margin-right: 6px; }
-        .session-search .filter-widget-3 .brand-list { max-height: none; }
-        .session-search .filter-widget-3 .option-label { justify-content: flex-start; align-items: flex-start; flex-direction: column; }
-        .session-search .filter-widget-3 .option-label.person { flex-direction: row; align-items: center; }
-        .session-search .option-label .sub { display: block; font-size: 12px; color: color-mix(in srgb, var(--default-color), transparent 40%); }
-        .session-search .avatar-initial { width: 26px; height: 26px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; background: color-mix(in srgb, var(--accent-color), transparent 85%); color: var(--accent-color); font-size: 12px; font-weight: 600; flex: none; margin-right: 6px; }
-        .session-search .note-icon { color: var(--accent-color); margin-left: 6px; font-size: 13px; }
-        .session-search .restriction-box { border-left: 3px solid var(--accent-color); background: color-mix(in srgb, var(--accent-color), transparent 93%); border-radius: 4px; padding: 10px 12px; font-size: 14px; margin-top: 12px; }
-        .session-search .restriction-box strong { display: block; margin-bottom: 4px; }
-        .session-search .restriction-box ul { margin: 0; padding-left: 18px; }
-        .session-search .date-range { display: flex; gap: 12px; align-items: flex-end; flex-wrap: wrap; }
-        .session-search .date-range label { font-size: 14px; margin-bottom: 4px; }
-        .session-search .date-range input { max-width: 200px; }
-        .session-search .results-heading { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
-        .session-search .results-heading h2 { font-size: 20px; margin: 0; }
-        .session-search .results-heading span { font-size: 14px; color: color-mix(in srgb, var(--default-color), transparent 35%); }
-        .session-search .session-btn { width: 100%; height: 100%; text-align: left; border: 1px solid color-mix(in srgb, var(--default-color), transparent 85%); background: var(--surface-color); color: var(--default-color); border-radius: 8px; padding: 12px 14px; }
-        .session-search .session-btn:hover { border-color: var(--accent-color); }
-        .session-search .session-btn.active { border-color: var(--accent-color); box-shadow: 0 0 0 1px var(--accent-color); background: color-mix(in srgb, var(--accent-color), transparent 92%); }
-        .session-search .session-btn .name { display: block; font-weight: 600; font-size: 16px; margin-bottom: 4px; }
-        .session-search .session-btn .dates { display: block; font-size: 13px; color: color-mix(in srgb, var(--default-color), transparent 25%); }
-        .session-search .session-btn .dates i { color: var(--accent-color); margin-right: 4px; }
-        .session-search .session-btn .seats { display: inline-block; margin-top: 8px; font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 999px; background: color-mix(in srgb, var(--accent-color), transparent 88%); color: var(--accent-color); }
-        .session-search .session-btn .seats.few { background: color-mix(in srgb, #d97706, transparent 85%); color: #b45309; }
-        .session-search .empty-state { text-align: center; padding: 40px 16px; border: 1px dashed color-mix(in srgb, var(--default-color), transparent 80%); border-radius: 8px; color: color-mix(in srgb, var(--default-color), transparent 25%); }
-        .session-search .empty-state i { font-size: 32px; color: var(--accent-color); display: block; margin-bottom: 8px; }
-        .session-search .selection-card { z-index: 5; background: var(--surface-color); border: 1px solid color-mix(in srgb, var(--default-color), transparent 85%); border-radius: 8px; padding: 14px 16px; margin-top: 24px; box-shadow: 0 -4px 16px color-mix(in srgb, var(--default-color), transparent 92%); }
-        /* not sticky as on the slots page: a session of many meetings would cover the list */
-        .session-search .selection-card.chosen { border-color: var(--accent-color); }
-        .session-search .selection-card .label { font-size: 12px; text-transform: uppercase; color: color-mix(in srgb, var(--default-color), transparent 40%); }
-        .session-search .selection-card .value { font-weight: 600; }
-        .session-search .selection-card .value small { display: block; font-weight: 400; color: color-mix(in srgb, var(--default-color), transparent 35%); }
-        .session-search .selection-card [hidden] { display: none !important; }
-        .session-search .slot-list { list-style: none; padding: 0; margin: 4px 0 0; font-size: 14px; max-height: 280px; overflow-y: auto; }
-        .session-search .slot-list li { display: flex; gap: 10px; padding: 6px 0; border-top: 1px solid color-mix(in srgb, var(--default-color), transparent 90%); }
-        .session-search .slot-list li:first-child { border-top: 0; }
-        .session-search .slot-list .number { flex: none; width: 24px; height: 24px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; background: color-mix(in srgb, var(--accent-color), transparent 85%); color: var(--accent-color); font-size: 12px; font-weight: 600; }
-        .session-search .slot-list .who { display: block; font-size: 12px; color: color-mix(in srgb, var(--default-color), transparent 35%); }
-        /* the theme styles .primary-action-btn on the product card only */
-        .session-search .primary-action-btn { display: flex; align-items: center; justify-content: center; gap: 8px; padding: 10px 24px; background: var(--accent-color); color: var(--contrast-color); border: none; border-radius: 6px; font-weight: 500; font-size: 14px; transition: background 0.2s ease; }
-        .session-search .primary-action-btn:hover { background: color-mix(in srgb, var(--accent-color), #000 15%); color: var(--contrast-color); }
-        .session-search .primary-action-btn:focus { outline: none; box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent-color), transparent 80%); }
-        .session-search .primary-action-btn:disabled { background: var(--accent-color); color: var(--contrast-color); opacity: .45; }
-    </style>
     <div class="page-title light-background">
         <div class="container d-lg-flex justify-content-between align-items-center">
             <h1 class="mb-2 mb-lg-0"><?= esc(lang('Business.slots.title', [$service['name']])) ?></h1>
@@ -283,7 +230,7 @@ $filtered  = $store !== null || $chosen_staff !== null || $date_from !== null ||
                                             </div>
                                             <div class="col-12" data-field="description-box">
                                                 <div class="label"><?= lang('Business.service.description') ?></div>
-                                                <div data-field="description" style="white-space: pre-line; font-size: 14px;"></div>
+                                                <div class="session-description" data-field="description"></div>
                                             </div>
                                             <div class="col-12">
                                                 <div class="label" data-field="slots-label"></div>

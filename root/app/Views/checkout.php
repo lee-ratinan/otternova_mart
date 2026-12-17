@@ -34,37 +34,6 @@ foreach (array_keys($errors) as $field) {
 }
 ?>
 <?= $this->section('content') ?>
-    <style>
-        .checkout .form-section[hidden] { display: none; }
-        .checkout .form-section + .form-section { margin-top: 0; }
-        .checkout .step-indicator .step-pill { cursor: default; }
-        .checkout .step-indicator .step-pill.done { cursor: pointer; }
-        .checkout .step-actions { display: flex; justify-content: space-between; gap: 12px; margin-top: 24px; }
-        .checkout .step-actions .btn-next { margin-left: auto; }
-        .checkout .option-list { display: grid; gap: 10px; }
-        .checkout .option { display: flex; gap: 12px; align-items: flex-start; padding: 14px 16px; border: 1px solid color-mix(in srgb, var(--default-color), transparent 85%); border-radius: 10px; cursor: pointer; margin: 0; }
-        .checkout .option:has(input:checked) { border-color: var(--accent-color); background: color-mix(in srgb, var(--accent-color), transparent 95%); }
-        .checkout .option.unavailable { opacity: .55; cursor: not-allowed; }
-        .checkout .option input { margin-top: 4px; accent-color: var(--accent-color); }
-        .checkout .option .option-body { flex: 1; min-width: 0; }
-        .checkout .option .option-name { font-weight: 600; }
-        .checkout .option .option-note { display: block; font-size: 13px; color: color-mix(in srgb, var(--default-color), transparent 35%); }
-        .checkout .option .option-fee { font-weight: 600; white-space: nowrap; }
-        .checkout .delivery-fields { margin-top: 18px; }
-        .checkout .delivery-fields[hidden] { display: none; }
-        .checkout .field-error { font-size: 13px; color: var(--bs-danger, #dc3545); margin-top: 8px; }
-        .checkout .field-error[hidden] { display: none; }
-        .checkout .discount-applied { font-size: 13px; color: #15803d; margin-top: 8px; }
-        .checkout .discount-applied[hidden] { display: none; }
-        .checkout .order-summary-card .product-row .when { display: block; font-size: 12px; color: color-mix(in srgb, var(--default-color), transparent 40%); }
-        .checkout .order-summary-card .cost-line[hidden] { display: none !important; }
-        .checkout .order-summary-card .tax-note { font-size: 13px; color: color-mix(in srgb, var(--default-color), transparent 35%); margin: 8px 0 0; text-align: right; }
-        .checkout .order-summary-card .tax-note[hidden] { display: none; }
-        .checkout .summary-busy { opacity: .6; transition: opacity .2s; }
-        .checkout .btn-accent { background: var(--accent-color); color: var(--contrast-color); border: 0; padding: 10px 22px; font-weight: 500; }
-        .checkout .btn-accent:hover, .checkout .btn-accent:focus { background: color-mix(in srgb, var(--accent-color), black 10%); color: var(--contrast-color); }
-        .checkout .btn-accent:disabled { opacity: .6; }
-    </style>
     <div class="page-title light-background">
         <div class="container d-lg-flex justify-content-between align-items-center">
             <h1 class="mb-2 mb-lg-0"><?= lang('Business.checkout.title') ?></h1>

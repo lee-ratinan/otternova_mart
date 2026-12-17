@@ -15,29 +15,6 @@ $this->extend('_layout_otternova');
 $business = $site['business'];
 ?>
 <?= $this->section('content') ?>
-    <style>
-        .staff-list .lead-in { max-width: 640px; margin: 0 auto 36px; text-align: center; color: color-mix(in srgb, var(--default-color), transparent 25%); }
-        .staff-list .person { background: var(--surface-color); border: 1px solid color-mix(in srgb, var(--default-color), transparent 90%); border-radius: 16px;
-            padding: 28px 24px 24px; height: 100%; display: flex; flex-direction: column; transition: box-shadow .2s ease, transform .2s ease; }
-        .staff-list .person:hover { box-shadow: 0 12px 30px color-mix(in srgb, var(--default-color), transparent 90%); transform: translateY(-2px); }
-        .staff-list .person-head { text-align: center; margin-bottom: 16px; }
-        .staff-list .avatar { width: 112px; height: 112px; border-radius: 50%; object-fit: cover; margin: 0 auto 14px; display: flex; align-items: center; justify-content: center;
-            border: 4px solid color-mix(in srgb, var(--accent-color), transparent 80%); }
-        .staff-list .avatar.initials { background: color-mix(in srgb, var(--accent-color), transparent 85%); color: var(--accent-color); font-size: 36px; font-weight: 600;
-            font-family: var(--heading-font); }
-        .staff-list .person h3 { font-size: 20px; margin-bottom: 6px; }
-        .staff-list .tags { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
-        .staff-list .tag { background: color-mix(in srgb, var(--accent-color), transparent 90%); color: var(--accent-color); border-radius: 999px; padding: 2px 12px; font-size: 13px; }
-        .staff-list .facts { margin: 0 0 14px; font-size: 14px; }
-        .staff-list .facts dt { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; font-weight: 600; color: color-mix(in srgb, var(--default-color), transparent 45%); margin-top: 10px; }
-        .staff-list .facts dd { margin: 2px 0 0; color: color-mix(in srgb, var(--default-color), transparent 15%); }
-        .staff-list .facts .level { color: color-mix(in srgb, var(--default-color), transparent 50%); }
-        .staff-list .bio { font-size: 15px; line-height: 1.7; color: color-mix(in srgb, var(--default-color), transparent 20%); white-space: pre-line; margin-bottom: 14px; }
-        .staff-list .note { margin-top: auto; border-radius: 10px; padding: 10px 14px; font-size: 13px;
-            background: color-mix(in srgb, #f0ad4e, transparent 88%); color: color-mix(in srgb, var(--default-color), transparent 10%); }
-        .staff-list .note strong { display: block; margin-bottom: 2px; }
-        .staff-list .note ul { margin: 0; padding-left: 18px; }
-    </style>
     <div class="page-title light-background">
         <div class="container d-lg-flex justify-content-between align-items-center">
             <h1 class="mb-2 mb-lg-0"><?= lang('Business.staff-page.title') ?></h1>

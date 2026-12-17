@@ -21,41 +21,6 @@ $invalid  = static fn (string ...$fields): string => array_intersect($fields, ar
 $feedback = static fn (string $field): string => isset($form['errors'][$field]) ? '<div class="invalid-feedback d-block">' . esc($form['errors'][$field]) . '</div>' : '';
 ?>
 <?= $this->section('content') ?>
-    <style>
-        .contact-us .reach-card { background: var(--surface-color); border: 1px solid color-mix(in srgb, var(--default-color), transparent 90%); border-radius: 14px; padding: 28px; height: 100%; }
-        .contact-us .reach-item { display: flex; gap: 14px; align-items: flex-start; padding: 12px 0; border-bottom: 1px dashed color-mix(in srgb, var(--default-color), transparent 88%); }
-        .contact-us .reach-item:last-child { border-bottom: 0; padding-bottom: 0; }
-        .contact-us .reach-item .icon { flex: 0 0 40px; height: 40px; border-radius: 10px; display: inline-flex; align-items: center; justify-content: center;
-            background: color-mix(in srgb, var(--accent-color), transparent 88%); color: var(--accent-color); font-size: 18px; }
-        .contact-us .reach-item .label { display: block; font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: color-mix(in srgb, var(--default-color), transparent 45%); }
-        .contact-us .reach-item a, .contact-us .reach-item address { color: var(--default-color); word-break: break-word; margin: 0; }
-        .contact-us .reach-item a:hover { color: var(--accent-color); }
-        .contact-us .social-list { list-style: none; padding: 0; margin: 4px 0 0; display: flex; flex-wrap: wrap; gap: 8px; }
-        .contact-us .social-list a { display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border-radius: 999px; font-size: 14px;
-            border: 1px solid color-mix(in srgb, var(--default-color), transparent 85%); }
-        .contact-us .social-list a:hover { background: var(--accent-color); border-color: var(--accent-color); color: var(--contrast-color); }
-        .contact-us .store-card { background: var(--surface-color); border: 1px solid color-mix(in srgb, var(--default-color), transparent 90%); border-radius: 14px; padding: 22px;
-            height: 100%; display: flex; flex-direction: column; transition: box-shadow .2s ease, transform .2s ease; }
-        .contact-us .store-card:hover { box-shadow: 0 10px 28px color-mix(in srgb, var(--default-color), transparent 90%); transform: translateY(-2px); }
-        .contact-us .store-card h5 { font-size: 18px; margin-bottom: 4px; }
-        .contact-us .store-card .store-type { font-size: 12px; color: color-mix(in srgb, var(--default-color), transparent 45%); margin-bottom: 14px; }
-        .contact-us .store-card .store-line { display: flex; gap: 10px; margin-bottom: 10px; color: color-mix(in srgb, var(--default-color), transparent 20%); }
-        .contact-us .store-card .store-line i { color: var(--accent-color); margin-top: 2px; }
-        .contact-us .store-card .store-line a { color: inherit; }
-        .contact-us .store-card .store-line a:hover { color: var(--accent-color); }
-        .contact-us .store-card .muted { color: color-mix(in srgb, var(--default-color), transparent 50%); font-style: italic; }
-        .contact-us .store-card .store-actions { margin-top: auto; padding-top: 12px; display: flex; flex-wrap: wrap; gap: 8px; }
-        .contact-us .store-card .btn-store { border: 1px solid var(--accent-color); color: var(--accent-color); border-radius: 999px; padding: 6px 16px; font-size: 14px; }
-        .contact-us .store-card .btn-store:hover, .contact-us .store-card .btn-store.primary { background: var(--accent-color); color: var(--contrast-color); }
-        .contact-us .store-card .btn-store.primary:hover { filter: brightness(.92); }
-        .contact-us .message-card { background: var(--surface-color); border: 1px solid color-mix(in srgb, var(--default-color), transparent 90%); border-radius: 14px; padding: 28px; margin-bottom: 32px; scroll-margin-top: 100px; }
-        .contact-us .message-card .form-hint { font-size: 13px; color: color-mix(in srgb, var(--default-color), transparent 40%); }
-        .contact-us .message-card .btn-send { background: var(--accent-color); color: var(--contrast-color); border: 0; border-radius: 999px; padding: 10px 28px; }
-        .contact-us .message-card .btn-send:hover { filter: brightness(.92); }
-        .contact-us .message-card .btn-send:disabled { opacity: .65; }
-        /* the honeypot: out of sight and out of the tab order, so only a bot fills it in */
-        .contact-us .message-card .contact-website { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
-    </style>
     <div class="page-title light-background">
         <div class="container d-lg-flex justify-content-between align-items-center">
             <h1 class="mb-2 mb-lg-0"><?= lang('Business.contact-page.title') ?></h1>

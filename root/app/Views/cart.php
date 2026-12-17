@@ -16,22 +16,6 @@ $noImage  = 'data:image/svg+xml,' . rawurlencode('<svg xmlns="http://www.w3.org/
 $json     = static fn ($value): string => json_encode($value, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
 ?>
 <?= $this->section('content') ?>
-    <style>
-        .cart .cart-item .remove-btn { top: 20px; transform: none; }
-        .cart .cart-item .product-title a { color: inherit; }
-        .cart .cart-item .when { display: block; font-size: 13px; color: color-mix(in srgb, var(--default-color), transparent 30%); margin-top: 4px; }
-        .cart .cart-item .fixed-qty { font-size: 14px; color: color-mix(in srgb, var(--default-color), transparent 30%); }
-        .cart .participants { margin-top: 14px; padding-top: 12px; border-top: 1px dashed color-mix(in srgb, var(--default-color), transparent 88%); }
-        .cart .participants .participants-label { font-size: 13px; font-weight: 600; margin-bottom: 8px; display: block; }
-        .cart .participants .form-control.missing { border-color: color-mix(in srgb, #d97706, transparent 40%); }
-        .cart .line-error { font-size: 13px; margin-top: 8px; }
-        .cart .line-error[hidden], .cart .names-needed[hidden] { display: none; }
-        .cart .summary-card .proceed-btn.disabled { opacity: .55; cursor: not-allowed; }
-        .cart .summary-card .names-needed { font-size: 13px; color: #b45309; margin-top: 10px; }
-        .cart .charges-note { font-size: 13px; color: color-mix(in srgb, var(--default-color), transparent 35%); margin: 10px 0 0; }
-        .cart .empty-cart { text-align: center; padding: 48px 16px; }
-        .cart .empty-cart i.bi-bag { font-size: 48px; color: color-mix(in srgb, var(--default-color), transparent 70%); }
-    </style>
     <div class="page-title light-background">
         <div class="container d-lg-flex justify-content-between align-items-center">
             <h1 class="mb-2 mb-lg-0"><?= lang('Business.cart.title') ?></h1>

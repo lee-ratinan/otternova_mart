@@ -29,65 +29,6 @@ $initial  = static fn (string $name): string => mb_strtoupper(mb_substr($name, 0
 $names    = static fn (array $people): string => implode(', ', array_column($people, 'name'));
 ?>
 <?= $this->section('content') ?>
-    <style>
-        .slot-search .service-summary { display: flex; gap: 14px; align-items: flex-start; }
-        .slot-search .service-summary img { width: 84px; height: 84px; object-fit: cover; border-radius: 8px; flex: none; }
-        .slot-search .service-summary .name { font-weight: 600; margin-bottom: 2px; }
-        .slot-search .service-summary .meta { font-size: 14px; color: color-mix(in srgb, var(--default-color), transparent 30%); }
-        .slot-search .service-summary .price { font-weight: 600; color: var(--accent-color); }
-        .slot-search .service-summary del { font-weight: 400; font-size: 13px; color: color-mix(in srgb, var(--default-color), transparent 45%); margin-left: 4px; }
-        .slot-search .policy-list { list-style: none; padding: 0; margin: 0; font-size: 14px; }
-        .slot-search .policy-list li { margin-bottom: 6px; }
-        .slot-search .policy-list i { color: var(--accent-color); margin-right: 6px; }
-        .slot-search .filter-widget-3 .brand-list { max-height: none; }
-        .slot-search .filter-widget-3 .option-label { justify-content: flex-start; align-items: flex-start; flex-direction: column; }
-        .slot-search .filter-widget-3 .option-label.person { flex-direction: row; align-items: center; }
-        .slot-search .option-label .sub { display: block; font-size: 12px; color: color-mix(in srgb, var(--default-color), transparent 40%); }
-        .slot-search .avatar-initial { width: 26px; height: 26px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; background: color-mix(in srgb, var(--accent-color), transparent 85%); color: var(--accent-color); font-size: 12px; font-weight: 600; flex: none; margin-right: 6px; }
-        .slot-search .note-icon { color: var(--accent-color); margin-left: 6px; font-size: 13px; }
-        .slot-search .restriction-box { border-left: 3px solid var(--accent-color); background: color-mix(in srgb, var(--accent-color), transparent 93%); border-radius: 4px; padding: 10px 12px; font-size: 14px; margin-top: 12px; }
-        .slot-search .restriction-box strong { display: block; margin-bottom: 4px; }
-        .slot-search .restriction-box ul { margin: 0; padding-left: 18px; }
-        .slot-search .store-line { display: flex; gap: 10px; align-items: flex-start; font-size: 14px; margin-bottom: 14px; }
-        .slot-search .store-line i { color: var(--accent-color); font-size: 18px; }
-        .slot-search .day-strip { display: flex; align-items: stretch; gap: 8px; }
-        .slot-search .day-strip .days { display: flex; gap: 8px; flex: 1; overflow-x: auto; padding-bottom: 2px; }
-        .slot-search .day-chip { flex: 1 0 64px; text-align: center; border: 1px solid color-mix(in srgb, var(--default-color), transparent 85%); border-radius: 8px; padding: 8px 4px; color: var(--default-color); line-height: 1.2; }
-        .slot-search .day-chip:hover { border-color: var(--accent-color); color: var(--default-color); }
-        .slot-search .day-chip.active { background: var(--accent-color); border-color: var(--accent-color); color: var(--contrast-color); }
-        .slot-search .day-chip .weekday, .slot-search .day-chip .month { display: block; font-size: 12px; text-transform: uppercase; opacity: .8; }
-        .slot-search .day-chip .day { display: block; font-size: 20px; font-weight: 600; }
-        .slot-search .day-nav { display: inline-flex; align-items: center; justify-content: center; width: 36px; flex: none; border-radius: 8px; border: 1px solid color-mix(in srgb, var(--default-color), transparent 85%); color: var(--default-color); }
-        .slot-search .day-nav.disabled { opacity: .35; pointer-events: none; }
-        .slot-search .date-picker { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin-top: 14px; }
-        .slot-search .date-picker label { font-size: 14px; margin: 0; }
-        .slot-search .date-picker input { max-width: 200px; }
-        .slot-search .date-heading { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
-        .slot-search .date-heading h2 { font-size: 20px; margin: 0; }
-        .slot-search .date-heading span { font-size: 14px; color: color-mix(in srgb, var(--default-color), transparent 35%); }
-        .slot-search .period-title { font-size: 15px; font-weight: 600; margin: 18px 0 10px; }
-        .slot-search .period-title i { color: var(--accent-color); margin-right: 6px; }
-        .slot-search .slot-btn { width: 100%; text-align: left; border: 1px solid color-mix(in srgb, var(--default-color), transparent 85%); background: var(--surface-color); color: var(--default-color); border-radius: 8px; padding: 10px 12px; }
-        .slot-search .slot-btn:hover { border-color: var(--accent-color); }
-        .slot-search .slot-btn.active { border-color: var(--accent-color); box-shadow: 0 0 0 1px var(--accent-color); background: color-mix(in srgb, var(--accent-color), transparent 92%); }
-        .slot-search .slot-btn .time { display: block; font-weight: 600; font-size: 16px; }
-        .slot-search .slot-btn .where { display: block; font-size: 12px; color: color-mix(in srgb, var(--default-color), transparent 35%); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-        .slot-search .slot-btn .who { display: flex; align-items: center; margin-top: 6px; font-size: 13px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-        .slot-search .slot-btn .who .avatar-initial { width: 22px; height: 22px; font-size: 11px; }
-        .slot-search .empty-state { text-align: center; padding: 40px 16px; border: 1px dashed color-mix(in srgb, var(--default-color), transparent 80%); border-radius: 8px; color: color-mix(in srgb, var(--default-color), transparent 25%); }
-        .slot-search .empty-state i { font-size: 32px; color: var(--accent-color); display: block; margin-bottom: 8px; }
-        .slot-search .selection-card { z-index: 5; background: var(--surface-color); border: 1px solid color-mix(in srgb, var(--default-color), transparent 85%); border-radius: 8px; padding: 14px 16px; margin-top: 24px; box-shadow: 0 -4px 16px color-mix(in srgb, var(--default-color), transparent 92%); }
-        .slot-search .selection-card.chosen { position: sticky; bottom: 0; }
-        .slot-search .selection-card .label { font-size: 12px; text-transform: uppercase; color: color-mix(in srgb, var(--default-color), transparent 40%); }
-        .slot-search .selection-card .value { font-weight: 600; }
-        .slot-search .selection-card .value small { display: block; font-weight: 400; color: color-mix(in srgb, var(--default-color), transparent 35%); }
-        .slot-search .selection-card [hidden] { display: none !important; }
-        /* the theme styles .primary-action-btn on the product card only */
-        .slot-search .primary-action-btn { display: flex; align-items: center; justify-content: center; gap: 8px; padding: 10px 24px; background: var(--accent-color); color: var(--contrast-color); border: none; border-radius: 6px; font-weight: 500; font-size: 14px; transition: background 0.2s ease; }
-        .slot-search .primary-action-btn:hover { background: color-mix(in srgb, var(--accent-color), #000 15%); color: var(--contrast-color); }
-        .slot-search .primary-action-btn:focus { outline: none; box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent-color), transparent 80%); }
-        .slot-search .primary-action-btn:disabled { background: var(--accent-color); color: var(--contrast-color); opacity: .45; }
-    </style>
     <div class="page-title light-background">
         <div class="container d-lg-flex justify-content-between align-items-center">
             <h1 class="mb-2 mb-lg-0"><?= esc(lang('Business.slots.title', [$service['name']])) ?></h1>

@@ -25,23 +25,6 @@ $payTone   = ['pending' => 'warning', 'partially_paid' => 'warning', 'paid' => '
 $label     = static fn (string $key, string $fallback): string => ($text = lang($key)) === $key ? $fallback : $text;
 ?>
 <?= $this->section('content') ?>
-    <style>
-        .order-history .history-card { background: var(--surface-color); border: 1px solid color-mix(in srgb, var(--default-color), transparent 90%); border-radius: 12px; padding: 28px; }
-        .order-history .note { font-size: 13px; color: color-mix(in srgb, var(--default-color), transparent 35%); }
-        .order-history .order-number { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: .04em; white-space: nowrap; }
-        .order-history table { margin-bottom: 0; }
-        .order-history th { font-size: 13px; font-weight: 600; color: color-mix(in srgb, var(--default-color), transparent 30%); white-space: nowrap; }
-        .order-history td { vertical-align: middle; }
-        .order-history .amount { font-variant-numeric: tabular-nums; white-space: nowrap; }
-        /* a phone: each order a card of its own */
-        @media (max-width: 767.98px) {
-            .order-history table thead { display: none; }
-            .order-history table, .order-history tbody, .order-history tr, .order-history td { display: block; width: 100%; }
-            .order-history tr { padding: 12px 0; border-bottom: 1px solid color-mix(in srgb, var(--default-color), transparent 90%); }
-            .order-history td { border: 0; padding: 2px 0; display: flex; justify-content: space-between; gap: 12px; }
-            .order-history td::before { content: attr(data-label); font-size: 13px; color: color-mix(in srgb, var(--default-color), transparent 35%); }
-        }
-    </style>
     <div class="page-title light-background">
         <div class="container d-lg-flex justify-content-between align-items-center">
             <h1 class="mb-2 mb-lg-0"><?= lang('Business.order-history.title') ?></h1>

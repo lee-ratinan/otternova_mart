@@ -93,11 +93,6 @@ if ($indexable) {
     <style>
         :root {<?php foreach ($css['fonts'] as $key => $values) : ?><?= $key . ': ' . $values ?>;<?php endforeach; ?>}
         :root {<?php foreach ($css['colors'] as $key => $values) : ?><?= $key . ': ' . $values ?>;<?php endforeach; ?>}
-        /* the header's name and a page title shown beside the page's own h1: styled as main.css styles the h1s they were */
-        .header .main-bar .logo .sitename {font-size: 24px; margin: 0; font-weight: 600; color: var(--heading-color); font-family: var(--heading-font); letter-spacing: -0.01em; line-height: 1.2;}
-        @media (max-width: 768px) {.header .main-bar .logo .sitename {font-size: 18px;}}
-        .page-title .page-heading {font-size: 24px; font-weight: 700; color: var(--heading-color); font-family: var(--heading-font); line-height: 1.2;}
-        .skip-link:focus {position: fixed !important; top: 8px; left: 8px; z-index: 10000; padding: 8px 16px; background: var(--surface-color, #fff); color: var(--accent-color); border: 2px solid var(--accent-color); border-radius: 6px;}
     </style>
     <link href="<?= assets_url('themes/mart/css/main.css') ?>" rel="stylesheet">
     <!-- =======================================================

@@ -32,64 +32,6 @@ $column  = [1 => 'col-12', 2 => 'col-md-6'][count($businesses)] ?? 'col-md-6 col
 $maxTags = 4;
 ?>
 <?= $this->section('content') ?>
-    <style>
-        /* banner: the home page's hero, shorter */
-        .search-banner { position: relative; isolation: isolate; overflow: clip; padding: 44px 0 56px; background: #0a1828; color: rgba(255, 255, 255, .78); }
-        .search-banner .banner-bg { position: absolute; inset: 0; z-index: -1; }
-        .search-banner .banner-bg img { width: 100%; height: 100%; object-fit: cover; filter: saturate(.6); }
-        .search-banner .banner-bg::after { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse at 88% 90%, color-mix(in srgb, var(--accent-color), transparent 70%) 0%, transparent 50%), linear-gradient(100deg, rgba(10, 24, 40, .97) 0%, rgba(10, 24, 40, .88) 45%, rgba(10, 24, 40, .6) 100%); }
-        .search-banner ol { display: flex; flex-wrap: wrap; gap: 10px; list-style: none; margin: 0 0 18px; padding: 0; font-size: 14px; }
-        .search-banner li + li::before { content: "/"; padding-right: 10px; color: rgba(255, 255, 255, .4); }
-        .search-banner li a { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
-        .search-banner h1 { font-size: clamp(28px, 4vw, 44px); font-weight: 700; line-height: 1.2; margin: 0; color: #fff; overflow-wrap: anywhere; text-wrap: balance; }
-        .lang-th .search-banner h1 { line-height: 1.4; text-wrap: wrap; } /* balancing splits Thai words */
-        .search-banner .found { margin: 8px 0 0; font-size: 17px; }
-        .search-banner form { display: flex; align-items: center; max-width: 640px; margin-top: 26px; padding: 6px; border-radius: 999px; background: #fff; }
-        .search-banner form:focus-within { box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent-color), transparent 45%); }
-        .search-banner form > i { padding-left: 16px; color: var(--default-color); }
-        .search-banner input { flex: 1; min-width: 0; padding: 10px 12px; border: 0; background: transparent; color: var(--heading-color); outline: none; }
-        .search-banner button { flex: none; border: 0; border-radius: 999px; padding: 12px 26px; font-weight: 600; background: var(--accent-color); color: var(--contrast-color); }
-        .search-banner button:hover { background: color-mix(in srgb, var(--accent-color), #000 12%); }
-        .search-banner button:focus-visible { outline: 3px solid var(--heading-color); outline-offset: -5px; }
-        @media (max-width: 575px) {
-            .search-banner { padding: 32px 0 40px; }
-            .search-banner button { padding: 12px 18px; }
-        }
-
-        .search-results .result-card { display: flex; gap: 20px; height: 100%; padding: 24px; border-radius: 20px; background: var(--surface-color); border: 1px solid color-mix(in srgb, var(--default-color), transparent 86%); color: var(--default-color); transition: border-color .2s ease, box-shadow .2s ease; }
-        .search-results .result-card:hover { color: var(--default-color); border-color: color-mix(in srgb, var(--accent-color), transparent 45%); box-shadow: 0 20px 40px -28px var(--accent-color); }
-        .search-results .result-card:focus-visible { outline: 3px solid var(--accent-color); outline-offset: 3px; }
-        .search-results .result-logo { flex: 0 0 84px; height: 84px; border-radius: 18px; overflow: hidden; display: grid; place-items: center; font-family: var(--heading-font); font-size: 34px; font-weight: 600; background: color-mix(in srgb, var(--accent-color), transparent 88%); color: var(--accent-color); }
-        .search-results .result-logo img { width: 100%; height: 100%; object-fit: contain; }
-        .search-results .result-body { flex: 1; min-width: 0; }
-        .search-results .result-head { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 8px; }
-        .search-results .result-name { font-size: 20px; font-weight: 600; line-height: 1.35; margin: 0; overflow-wrap: anywhere; }
-        .search-results .badge-adults { flex: none; margin-top: 3px; padding: 1px 8px; border-radius: 999px; font-size: 13px; font-weight: 600; background: color-mix(in srgb, #dc3545, transparent 88%); color: #b02a37; }
-        .search-results .result-arrow { margin-left: auto; line-height: 1.35; font-size: 18px; color: var(--accent-color); }
-        .search-results .result-rating { display: block; font-size: 14px; margin-bottom: 8px; }
-        .search-results .result-rating i { color: #f5b301; }
-        .search-results .result-about { display: block; font-size: 15px; line-height: 1.6; margin-bottom: 12px; }
-        .search-results .result-tags { display: flex; flex-wrap: wrap; gap: 6px; }
-        .search-results .result-tags span { font-size: 13px; padding: 2px 11px; border-radius: 999px; border: 1px solid color-mix(in srgb, var(--default-color), transparent 80%); }
-        .search-results .result-tags .match { background: color-mix(in srgb, var(--accent-color), transparent 85%); border-color: transparent; color: var(--heading-color); }
-        .search-results .result-tags .more { border-color: transparent; padding-inline: 4px; }
-
-        .search-results .empty-state { max-width: 560px; margin: 0 auto; text-align: center; }
-        .search-results .empty-state img { width: 190px; height: 190px; border-radius: 50%; object-fit: cover; margin-bottom: 26px; border: 6px solid color-mix(in srgb, var(--accent-color), transparent 85%); }
-        .search-results .empty-state h2 { font-size: 28px; font-weight: 700; overflow-wrap: anywhere; }
-        .search-results .empty-state p { font-size: 17px; margin: 0; }
-
-        .search-results .pagination { gap: 8px; }
-        .search-results .pagination .page-item .page-link { display: grid; place-items: center; min-width: 44px; height: 44px; padding: 0 12px; border-radius: 999px; font-weight: 600; color: var(--heading-color); background: transparent; border: 1px solid color-mix(in srgb, var(--default-color), transparent 80%); }
-        .search-results .pagination .page-item .page-link:hover { border-color: var(--accent-color); color: var(--heading-color); }
-        .search-results .pagination .page-item .page-link:focus-visible { box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent-color), transparent 60%); }
-        .search-results .pagination .page-item.active .page-link { background: var(--accent-color); border-color: var(--accent-color); color: var(--contrast-color); }
-        .search-results .pagination .page-item.disabled .page-link { opacity: .4; }
-        @media (max-width: 575px) {
-            .search-results .result-card { gap: 16px; padding: 18px; }
-            .search-results .result-logo { flex-basis: 64px; height: 64px; border-radius: 14px; font-size: 26px; }
-        }
-    </style>
     <div class="search-banner">
         <div class="banner-bg" aria-hidden="true"><img src="<?= assets_url('img/website/hero-img.webp') ?>" alt="" width="1920" height="1080"></div>
         <div class="container">

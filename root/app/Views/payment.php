@@ -21,20 +21,6 @@ $title    = $looked_up ? lang('Business.order-status.title') : lang('Business.pa
 $status   = ['P' => ['warning', 'hourglass-split'], 'C' => ['success', 'check-circle'], 'X' => ['secondary', 'x-circle']][$order['status']] ?? ['secondary', 'info-circle'];
 ?>
 <?= $this->section('content') ?>
-    <style>
-        .payment .pay-card, .payment .order-card { background: var(--surface-color); border: 1px solid color-mix(in srgb, var(--default-color), transparent 90%); border-radius: 12px; padding: 24px; }
-        .payment .order-number { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 18px; letter-spacing: .04em; }
-        .payment .amount { font-size: 28px; font-weight: 700; color: var(--heading-color); }
-        .payment .qr-box { display: inline-block; padding: 14px; background: #fff; border-radius: 12px; border: 1px solid #e5e7eb; }
-        .payment .qr-box img, .payment .qr-box canvas { display: block; }
-        .payment .instruction { white-space: pre-line; }
-        .payment .line { display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-bottom: 1px solid color-mix(in srgb, var(--default-color), transparent 92%); }
-        .payment .line:last-child { border-bottom: 0; }
-        .payment .line .sub { display: block; font-size: 13px; color: color-mix(in srgb, var(--default-color), transparent 35%); }
-        .payment .totals .row-line { display: flex; justify-content: space-between; padding: 4px 0; }
-        .payment .totals .grand { font-weight: 700; font-size: 18px; border-top: 1px solid color-mix(in srgb, var(--default-color), transparent 88%); margin-top: 6px; padding-top: 10px; }
-        .payment .note { font-size: 13px; color: color-mix(in srgb, var(--default-color), transparent 35%); }
-    </style>
     <div class="page-title light-background">
         <div class="container d-lg-flex justify-content-between align-items-center">
             <h1 class="mb-2 mb-lg-0"><?= $title ?></h1>

@@ -10,8 +10,8 @@ $this->extend('_layout_otternova');
 ?>
 <?= $this->section('content') ?>
     <section class="section">
-        <div class="container text-center py-5" style="max-width: 640px">
-            <i class="bi bi-shop" style="font-size: 56px; color: var(--accent-color)" aria-hidden="true"></i>
+        <div class="container text-center py-5 shop-closed">
+            <i class="bi bi-shop shop-closed-icon" aria-hidden="true"></i>
             <h1 class="h2 mt-3"><?= esc(lang('Business.closed.heading', [$business_name])) ?></h1>
             <p class="mt-3"><?= lang('Business.closed.text') ?></p>
             <p class="small text-muted"><?= lang('Business.closed.orders') ?></p>

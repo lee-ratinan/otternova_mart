@@ -33,17 +33,6 @@ $stars = static function (float $average): string {
 };
 ?>
 <?= $this->section('content') ?>
-    <style>
-        .product-details .option-group { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
-        .product-details .option-btn { border: 1px solid color-mix(in srgb, var(--default-color), transparent 80%); background: var(--surface-color); color: var(--default-color); border-radius: 6px; padding: 6px 14px; font-size: 14px; }
-        .product-details .option-btn:hover { border-color: var(--accent-color); }
-        .product-details .option-btn.active { border-color: var(--accent-color); background: var(--accent-color); color: var(--contrast-color); }
-        .product-details .variant-details { font-size: 14px; color: color-mix(in srgb, var(--default-color), transparent 20%); margin-bottom: 20px; }
-        .product-details .variant-details i { color: var(--accent-color); margin-right: 4px; }
-        .product-details .avatar-initial { width: 44px; height: 44px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; background: color-mix(in srgb, var(--accent-color), transparent 85%); color: var(--accent-color); font-weight: 600; flex: none; }
-        .product-details .business-reply { border-left: 3px solid var(--accent-color); padding: 8px 12px; margin-top: 8px; background: color-mix(in srgb, var(--default-color), transparent 96%); }
-        .product-details .main-image-container .discount-badge[hidden] { display: none; }
-    </style>
     <div class="page-title light-background">
         <div class="container d-lg-flex justify-content-between align-items-center">
             <p class="page-heading mb-2 mb-lg-0"><?= esc($artifact['name']) ?></p><!-- the product-heading below is the h1 -->
