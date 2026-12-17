@@ -33,14 +33,14 @@ return [
     ],
     // OtterNovaMart's own home page (Home::index())
     'home'       => [
-        'meta-description' => 'OtterNovaMart is where independent shops on OtterNova take orders and bookings.',
+        'meta-description' => 'OtterNovaMart (OtterNova Marketplace) is where independent shops on OtterNova take orders and bookings.',
         // what each picture shows, for screen readers
         'alt'              => [
             'city'      => 'City street between tall glass buildings',
             'booked'    => 'Customer on a sofa at home, smiling at a phone that shows a confirmed yoga class booking',
             'arrival'   => 'Customer at a Thai spa’s front desk, showing a phone and saying, “Hi, I have a booking at 13:00!”',
             'reception' => 'Receptionist at a Japanese language school handing a document to a student with a backpack',
-            'friends'   => 'Two friends in colourful hoodies looking at a laptop together in a café',
+            'friends'   => 'Two friends in colorful hoodies looking at a laptop together in a café',
             'team'      => 'Colleagues giving each other a high five over a busy meeting table',
             'owners'    => 'Six smiling people standing side by side in a brick-walled office',
         ],
@@ -61,7 +61,7 @@ return [
             'lead'         => 'Every shop chooses what it offers. Most offer one or more of these.',
             'products'     => [
                 'title' => 'Buy products',
-                'text'  => 'Choose a size or colour, add it to your cart and check out. The shop tells you how it ships or where to pick up.',
+                'text'  => 'Choose a size or color, add it to your cart and check out. The shop tells you how it ships or where to pick up.',
             ],
             'appointments' => [
                 'title' => 'Book appointments',
@@ -81,15 +81,15 @@ return [
             ],
             'status'  => [
                 'title' => 'Check the order status',
-                'text'  => 'On the shop\'s page, choose “Check Order Status” at the bottom and enter your order number with your email address or telephone number.',
+                'text'  => 'On the shop’s page, choose “Check Order Status” at the bottom and enter your order number with your email address or telephone number.',
             ],
             'history' => [
                 'title' => 'See all your orders with that shop',
-                'text'  => 'Choose “My Order History” and enter your email address. We\'ll email you a link that opens every order you placed there.',
+                'text'  => 'Choose “My Order History” and enter your email address. We’ll email you a link that opens every order you placed there.',
             ],
             'help'    => [
-                'title' => 'Can\'t find the email?',
-                'text'  => 'Look in your spam or promotions folder first. If it isn\'t there, contact the shop: its phone number and email address are at the bottom of every one of its pages.',
+                'title' => 'Can’t find the email?',
+                'text'  => 'Look in your spam or promotions folder first. If it isn’t there, contact the shop: its phone number and email address are at the bottom of every one of its pages.',
             ],
         ],
         'owners'           => [

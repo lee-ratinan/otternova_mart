@@ -33,7 +33,7 @@ return [
     ],
     // OtterNovaMart's own home page (Home::index())
     'home'       => [
-        'meta-description' => 'OtterNovaMart는 OtterNova를 이용하는 개인 상점이 주문과 예약을 받는 곳입니다.',
+        'meta-description' => 'OtterNovaMart (OtterNova Marketplace) 는 OtterNova를 이용하는 개인 상점이 주문과 예약을 받는 곳입니다.',
         // what each picture shows, for screen readers
         'alt'              => [
             'city'      => '높은 유리 건물 사이로 난 도시 거리',

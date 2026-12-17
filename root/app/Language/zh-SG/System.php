@@ -33,7 +33,7 @@ return [
     ],
     // OtterNovaMart's own home page (Home::index())
     'home'       => [
-        'meta-description' => 'OtterNovaMart 是 OtterNova 上的独立商店接受订单和预约的地方。',
+        'meta-description' => 'OtterNovaMart (OtterNova Marketplace) 是 OtterNova 上的独立商店接受订单和预约的地方。',
         // what each picture shows, for screen readers
         'alt'              => [
             'city'      => '高耸玻璃大楼之间的城市街道',

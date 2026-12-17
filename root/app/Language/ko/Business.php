@@ -396,7 +396,7 @@ return [
         'report-service'   => '이 서비스 신고',
         'about-business'   => '{0}을(를) 신고합니다.',
         'about-item'       => '{1}의 {0}을(를) 신고합니다.',
-        'intro'            => '이곳에 OtterNovaMart 규칙을 위반하는 것이 있다면 OtterNova에 알려 주세요. 모든 신고는 저희 팀이 검토합니다. 신고자가 누구인지는 업체에 알리지 않습니다.',
+        'intro'            => '이곳에 OtterNovaMart (OtterNova Marketplace) 규칙을 위반하는 것이 있다면 OtterNova에 알려 주세요. 모든 신고는 저희 팀이 검토합니다. 신고자가 누구인지는 업체에 알리지 않습니다.',
         'audience-title'   => '이 업체는 다음과 같은 분을 환영한다고 밝히고 있습니다:',
         'audience'         => [
             'lgbt'     => 'LGBTQ+ 친화적이거나 LGBTQ+를 위한 곳입니다.',

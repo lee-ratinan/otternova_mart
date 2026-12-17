@@ -33,7 +33,7 @@ return [
     ],
     // OtterNovaMart's own home page (Home::index())
     'home'       => [
-        'meta-description' => 'OtterNovaMart adalah tempat toko-toko independen di OtterNova menerima pesanan dan reservasi.',
+        'meta-description' => 'OtterNovaMart (OtterNova Marketplace) adalah tempat toko-toko independen di OtterNova menerima pesanan dan reservasi.',
         // what each picture shows, for screen readers
         'alt'              => [
             'city'      => 'Jalan kota di antara gedung-gedung kaca yang tinggi',

@@ -411,7 +411,7 @@ $socialLinks  = socialLinksOf($site);
     <div class="footer-bottom">
         <div class="container">
             <div class="d-flex flex-column flex-md-row align-items-center justify-content-between gap-2">
-                <p class="copyright mb-0">© <?= date('Y') ?> <strong><?= esc(lang('System.site-title')) ?></strong>. <?= lang('Business.footer.rights') ?></p>
+                <p class="copyright mb-0">© <?= date('Y') ?> <strong><?= esc(lang('System.site-title')) ?> (OtterNova Marketplace)</strong>. <?= lang('Business.footer.rights') ?></p>
                 <div class="legal-links">
                     <a href="<?= esc(base_url('terms-of-service'), 'attr') ?>"><?= lang('Business.footer.terms') ?></a>
                     <a href="<?= esc(base_url('privacy-policy'), 'attr') ?>"><?= lang('Business.footer.privacy') ?></a>

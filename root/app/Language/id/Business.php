@@ -393,7 +393,7 @@ return [
         'report-service'   => 'Laporkan layanan ini',
         'about-business'   => 'Anda melaporkan {0}.',
         'about-item'       => 'Anda melaporkan {0} dari {1}.',
-        'intro'            => 'Beri tahu OtterNova jika ada sesuatu di sini yang melanggar aturan OtterNovaMart. Tim kami meninjau setiap laporan. Bisnis tidak diberi tahu siapa yang melapor.',
+        'intro'            => 'Beri tahu OtterNova jika ada sesuatu di sini yang melanggar aturan OtterNovaMart (OtterNova Marketplace). Tim kami meninjau setiap laporan. Bisnis tidak diberi tahu siapa yang melapor.',
         'audience-title'   => 'Bisnis ini menyatakan siapa yang disambutnya:',
         'audience'         => [
             'lgbt'     => 'Ramah LGBTQ+, atau untuk orang LGBTQ+.',

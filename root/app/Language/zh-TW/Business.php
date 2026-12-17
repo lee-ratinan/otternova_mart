@@ -393,7 +393,7 @@ return [
         'report-service'   => '檢舉此服務',
         'about-business'   => '您正在檢舉 {0}。',
         'about-item'       => '您正在檢舉 {1} 的 {0}。',
-        'intro'            => '如果這裡有違反 OtterNovaMart 規則的內容，請告訴 OtterNova。我們的團隊會審核每一份檢舉。業務不會得知檢舉人是誰。',
+        'intro'            => '如果這裡有違反 OtterNovaMart (OtterNova Marketplace) 規則的內容，請告訴 OtterNova。我們的團隊會審核每一份檢舉。業務不會得知檢舉人是誰。',
         'audience-title'   => '此業務已說明它歡迎的對象：',
         'audience'         => [
             'lgbt'     => '對 LGBTQ+ 友善，或以 LGBTQ+ 人士為對象。',

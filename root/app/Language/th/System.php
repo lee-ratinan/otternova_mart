@@ -33,7 +33,7 @@ return [
     ],
     // หน้าแรกของ OtterNovaMart เอง (Home::index())
     'home'       => [
-        'meta-description' => 'OtterNovaMart คือที่ที่ร้านค้าอิสระบน OtterNova รับคำสั่งซื้อและการจอง',
+        'meta-description' => 'OtterNovaMart (OtterNova Marketplace) คือที่ที่ร้านค้าอิสระบน OtterNova รับคำสั่งซื้อและการจอง',
         // what each picture shows, for screen readers
         'alt'              => [
             'city'      => 'ถนนในเมืองระหว่างตึกกระจกสูง',

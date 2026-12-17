@@ -33,7 +33,7 @@ return [
     ],
     // OtterNovaMart's own home page (Home::index())
     'home'       => [
-        'meta-description' => 'OtterNovaMart は、OtterNova の個人店が注文や予約を受け付ける場所です。',
+        'meta-description' => 'OtterNovaMart (OtterNova Marketplace) は、OtterNova の個人店が注文や予約を受け付ける場所です。',
         // what each picture shows, for screen readers
         'alt'              => [
             'city'      => '高層のガラス張りビルに挟まれた街の通り',

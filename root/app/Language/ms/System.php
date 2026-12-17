@@ -33,7 +33,7 @@ return [
     ],
     // OtterNovaMart's own home page (Home::index())
     'home'       => [
-        'meta-description' => 'OtterNovaMart ialah tempat kedai-kedai bebas di OtterNova menerima pesanan dan tempahan.',
+        'meta-description' => 'OtterNovaMart (OtterNova Marketplace) ialah tempat kedai-kedai bebas di OtterNova menerima pesanan dan tempahan.',
         // what each picture shows, for screen readers
         'alt'              => [
             'city'      => 'Jalan bandar di antara bangunan kaca yang tinggi',

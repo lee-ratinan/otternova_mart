@@ -393,7 +393,7 @@ return [
         'report-service'   => 'このサービスを報告',
         'about-business'   => '{0}を報告しています。',
         'about-item'       => '{1}の{0}を報告しています。',
-        'intro'            => 'ここにOtterNovaMartのルールに反するものがあれば、OtterNovaにお知らせください。すべての報告をチームが確認します。報告者が誰かは事業者に伝えられません。',
+        'intro'            => 'ここにOtterNovaMart (OtterNova Marketplace) のルールに反するものがあれば、OtterNovaにお知らせください。すべての報告をチームが確認します。報告者が誰かは事業者に伝えられません。',
         'audience-title'   => 'この事業は歓迎する人を明示しています：',
         'audience'         => [
             'lgbt'     => 'LGBTQ+フレンドリー、またはLGBTQ+の方向けです。',

@@ -393,7 +393,7 @@ return [
         'report-service'   => '举报此服务',
         'about-business'   => '您正在举报 {0}。',
         'about-item'       => '您正在举报 {1} 的 {0}。',
-        'intro'            => '如果这里有违反 OtterNovaMart 规则的内容，请告诉 OtterNova。我们的团队会审核每一份举报。业务不会得知举报人是谁。',
+        'intro'            => '如果这里有违反 OtterNovaMart (OtterNova Marketplace) 规则的内容，请告诉 OtterNova。我们的团队会审核每一份举报。业务不会得知举报人是谁。',
         'audience-title'   => '此业务已说明它欢迎的对象：',
         'audience'         => [
             'lgbt'     => '对 LGBTQ+ 友好，或面向 LGBTQ+ 人士。',
