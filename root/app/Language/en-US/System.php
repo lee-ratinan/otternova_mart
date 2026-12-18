@@ -55,7 +55,7 @@ return [
         'hero'             => [
             'eyebrow'    => 'Shops on OtterNova',
             'title'      => 'Book, reserve, and shop in one place.',
-            'lead'       => 'OtterNovaMart is where small businesses take bookings and sell their products. Each shop has its own page, its own prices and its own way of getting things to you.',
+            'lead'       => 'OtterNovaMart is where small businesses take bookings and sell their products. Each shop has its own page, its own prices, and its own way of getting things to you.',
             'find-order' => 'Find my order',
             'for-owners' => 'Run a business?',
         ],
@@ -69,7 +69,7 @@ return [
             'lead'         => 'Every shop chooses what it offers. Most offer one or more of these.',
             'products'     => [
                 'title' => 'Buy products',
-                'text'  => 'Choose a size or color, add it to your cart and check out. The shop tells you how it ships or where to pick up.',
+                'text'  => 'Choose a size or color, add it to your cart, and check out. The shop tells you how it ships or where to pick up.',
             ],
             'appointments' => [
                 'title' => 'Book appointments',
@@ -77,7 +77,7 @@ return [
             ],
             'sessions'     => [
                 'title' => 'Join sessions',
-                'text'  => 'Classes, tours and events run at set times. Pick a date and take a place before it fills up.',
+                'text'  => 'Classes, tours, and events run at set times. Pick a date and take a place before it fills up.',
             ],
         ],
         'orders'           => [
