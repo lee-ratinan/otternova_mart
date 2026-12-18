@@ -12,6 +12,14 @@ return [
         'search'           => '搜索结果',
         'terms-of-service' => '服务条款',
         'privacy-policy'   => '隐私政策',
+        'not-found'        => '找不到页面',
+    ],
+    // the "page not found" page (Home::notFound())
+    'not-found'  => [
+        'heading' => '找不到您要的页面',
+        'text'    => '网址可能输入有误，或该页面已被移动或删除。',
+        'home'    => '返回主页',
+        'search'  => '搜索商店',
     ],
     // the search for shops (Home::searchResults()) and the header's search box
     'search'     => [

@@ -29,6 +29,24 @@ class Home extends BaseController
     }
 
     /**
+     * The "page not found" page, for any page that is not there (a mistyped address, a business that does not
+     * exist): CodeIgniter sends it with 404 in place of its own error page (Config\Routing::$override404)
+     * @param string|null $message why it was not found, from the PageNotFoundException (not shown)
+     * @return string
+     */
+    public function notFound(?string $message = null): string
+    {
+        $this->response->setStatusCode(404);
+        $locale = $this->request->getLocale();
+        return view('notFound', [
+            'locale'  => $locale,
+            'slug'    => 'not-found',
+            'css'     => listDefaultThemeVariables($locale),
+            'noindex' => true,
+        ]);
+    }
+
+    /**
      * The businesses found for /search?q=...&page=..., by name (in any language it is named in) or by tag, from
      * LINK_INTERNAL_API v1/mart/search, best matches first, a page at a time. With no q the page asks for one; when
      * the API cannot be reached it says so, rather than that nothing was found.

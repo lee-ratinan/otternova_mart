@@ -12,6 +12,14 @@ return [
         'search'           => 'Search Results',
         'terms-of-service' => 'Terms of Service',
         'privacy-policy'   => 'Privacy Policy',
+        'not-found'        => 'Page Not Found',
+    ],
+    // the "page not found" page (Home::notFound())
+    'not-found'  => [
+        'heading' => 'We can’t find that page',
+        'text'    => 'The address may be mistyped, or the page may have moved or no longer exist.',
+        'home'    => 'Go to the home page',
+        'search'  => 'Search for a shop',
     ],
     // the search for shops (Home::searchResults()) and the header's search box
     'search'     => [

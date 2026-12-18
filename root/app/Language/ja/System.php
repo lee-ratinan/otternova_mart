@@ -12,6 +12,14 @@ return [
         'search'           => '検索結果',
         'terms-of-service' => '利用規約',
         'privacy-policy'   => 'プライバシーポリシー',
+        'not-found'        => 'ページが見つかりません',
+    ],
+    // the "page not found" page (Home::notFound())
+    'not-found'  => [
+        'heading' => 'お探しのページが見つかりません',
+        'text'    => 'アドレスが間違っているか、ページが移動または削除された可能性があります。',
+        'home'    => 'ホームへ戻る',
+        'search'  => 'ショップを探す',
     ],
     // the search for shops (Home::searchResults()) and the header's search box
     'search'     => [

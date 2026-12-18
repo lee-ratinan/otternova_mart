@@ -12,6 +12,14 @@ return [
         'search'           => 'Hasil Pencarian',
         'terms-of-service' => 'Ketentuan Layanan',
         'privacy-policy'   => 'Kebijakan Privasi',
+        'not-found'        => 'Halaman Tidak Ditemukan',
+    ],
+    // the "page not found" page (Home::notFound())
+    'not-found'  => [
+        'heading' => 'Kami tidak dapat menemukan halaman itu',
+        'text'    => 'Alamatnya mungkin salah ketik, atau halamannya sudah dipindahkan atau tidak ada lagi.',
+        'home'    => 'Ke beranda',
+        'search'  => 'Cari toko',
     ],
     // the search for shops (Home::searchResults()) and the header's search box
     'search'     => [

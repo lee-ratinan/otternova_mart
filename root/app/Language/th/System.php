@@ -12,6 +12,14 @@ return [
         'search'           => 'ผลการค้นหา',
         'terms-of-service' => 'ข้อกำหนดการใช้งาน',
         'privacy-policy'   => 'นโยบายความเป็นส่วนตัว',
+        'not-found'        => 'ไม่พบหน้านี้',
+    ],
+    // the "page not found" page (Home::notFound())
+    'not-found'  => [
+        'heading' => 'ไม่พบหน้าที่คุณต้องการ',
+        'text'    => 'ที่อยู่อาจพิมพ์ผิด หรือหน้านี้อาจถูกย้ายหรือไม่มีอยู่แล้ว',
+        'home'    => 'กลับไปหน้าแรก',
+        'search'  => 'ค้นหาร้านค้า',
     ],
     // the search for shops (Home::searchResults()) and the header's search box
     'search'     => [

@@ -12,6 +12,14 @@ return [
         'search'           => '검색 결과',
         'terms-of-service' => '이용약관',
         'privacy-policy'   => '개인정보 처리방침',
+        'not-found'        => '페이지를 찾을 수 없음',
+    ],
+    // the "page not found" page (Home::notFound())
+    'not-found'  => [
+        'heading' => '요청하신 페이지를 찾을 수 없습니다',
+        'text'    => '주소가 잘못 입력되었거나, 페이지가 이동 또는 삭제되었을 수 있습니다.',
+        'home'    => '홈으로 가기',
+        'search'  => '상점 검색',
     ],
     // the search for shops (Home::searchResults()) and the header's search box
     'search'     => [
