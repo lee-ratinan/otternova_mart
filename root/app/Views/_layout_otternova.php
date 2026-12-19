@@ -47,10 +47,7 @@ if ($indexable) {
     <?php endif ?>
     <!-- Favicons -->
     <?php
-    // OtterNova's own logo, or its festive one while FESTIVE_LOGO is set
-    $festiveLogo = (string) env('FESTIVE_LOGO', '');
-    $defaultLogo = $festiveLogo !== '' ? assets_url('img/festive-logos/' . $festiveLogo . '.webp') : assets_url('img/logo.webp');
-    $logoUrl     = isset($logo['url']) ? $logo['url'] : $defaultLogo;
+    $logoUrl     = $logo['url'] ?? assets_url('img/logo');
     // the business's logo, when it has one; a wide one is too narrow for a favicon, so that keeps OtterNova's
     $faviconUrl  = isset($logo['url']) && $logo['shape'] === 'S' ? $logo['url'] : assets_url('img/logo.webp');
     ?>
