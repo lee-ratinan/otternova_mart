@@ -41,7 +41,9 @@ return [
     ],
     // หน้าแรกของ OtterNovaMart เอง (Home::index())
     'home'       => [
-        'meta-description' => 'OtterNovaMart (OtterNova Marketplace) คือที่ที่ร้านค้าอิสระบน OtterNova รับคำสั่งซื้อและการจอง',
+        // the default <meta> description and keywords of the mart's own pages (Home::defaultMeta())
+        'meta-description' => 'OtterNovaMart (OtterNova Marketplace) ซื้อสินค้า จองนัดหมาย และเข้าร่วมคลาส ทัวร์ และอีเวนต์จากร้านค้าอิสระบน OtterNova ได้ในที่เดียว',
+        'meta-keywords'    => 'OtterNovaMart, OtterNova, มาร์เก็ตเพลส, ช้อปออนไลน์, จองออนไลน์, จองนัดหมาย, คลาส, ทัวร์, อีเวนต์, ร้านค้าอิสระ',
         // what each picture shows, for screen readers
         'alt'              => [
             'city'      => 'ถนนในเมืองระหว่างตึกกระจกสูง',

@@ -41,7 +41,9 @@ return [
     ],
     // OtterNovaMart's own home page (Home::index())
     'home'       => [
-        'meta-description' => 'OtterNovaMart (OtterNova Marketplace) 是 OtterNova 上的独立商店接受订单和预约的地方。',
+        // the default <meta> description and keywords of the mart's own pages (Home::defaultMeta())
+        'meta-description' => '在 OtterNovaMart (OtterNova Marketplace)，您可以向 OtterNova 上的独立商店购买产品、预约服务，以及报名课程、导览和活动。',
+        'meta-keywords'    => 'OtterNovaMart, OtterNova, 网上商城, 网上购物, 在线预约, 预约服务, 课程, 导览, 活动, 独立商店',
         // what each picture shows, for screen readers
         'alt'              => [
             'city'      => '高耸玻璃大楼之间的城市街道',

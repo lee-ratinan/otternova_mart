@@ -38,7 +38,7 @@ class Business extends BaseController
         return view('systemHome', $this->layout($site, $businessSlug, $locale) + [
             'page_title'       => $site['meta']['title'],
             'business_name'    => $business['name'],
-            'meta_description' => $site['meta']['description'] ?? $business['description'],
+            'meta_description' => $site['meta']['description'],
             'meta_keywords'    => $site['meta']['keywords'],
             'site'             => $site,
             'featured'         => $featured,
@@ -79,7 +79,7 @@ class Business extends BaseController
         return view('productInfo', $this->layout($site, $businessSlug, $locale) + [
             'page_title'       => $artifact['name'],
             'business_name'    => $site['business']['name'],
-            'meta_description' => $plain !== '' ? mb_strimwidth($plain, 0, 160, '…') : $site['meta']['description'],
+            'meta_description' => $plain !== '' ? mb_strimwidth($plain, 0, self::META_DESCRIPTION_LENGTH, '…') : $site['meta']['description'],
             'meta_keywords'    => $site['meta']['keywords'],
             'site'             => $site,
             'artifact'         => $artifact,
@@ -127,7 +127,7 @@ class Business extends BaseController
         return view('serviceInfo', $this->layout($site, $businessSlug, $locale) + [
             'page_title'       => $artifact['name'],
             'business_name'    => $site['business']['name'],
-            'meta_description' => $plain !== '' ? mb_strimwidth($plain, 0, 160, '…') : $site['meta']['description'],
+            'meta_description' => $plain !== '' ? mb_strimwidth($plain, 0, self::META_DESCRIPTION_LENGTH, '…') : $site['meta']['description'],
             'meta_keywords'    => $site['meta']['keywords'],
             'site'             => $site,
             'artifact'         => $artifact,
@@ -1540,6 +1540,9 @@ class Business extends BaseController
     /** Characters of the description shown beside the pictures before "Read more" */
     private const SUMMARY_LENGTH = 220;
 
+    /** The width a description is cut to for a page's <meta> description */
+    private const META_DESCRIPTION_LENGTH = 160;
+
     /**
      * v1/mart/site for the business, which every page needs for its layout. While the business is closed on the mart
      * (business.is_open false), a shop page gets the "not open yet" page instead; the pages of orders placed already
@@ -1561,6 +1564,12 @@ class Business extends BaseController
             throw new RuntimeException(lang('Business.load-failed'));
         }
         $site = $body['data'];
+        // the last resort of every page's <meta> description: what the business says of itself, when its website
+        // settings have no description
+        if (trim((string) ($site['meta']['description'] ?? '')) === '') {
+            $about = trim(preg_replace('/\s+/u', ' ', (string) ($site['business']['description'] ?? '')));
+            $site['meta']['description'] = $about !== '' ? mb_strimwidth($about, 0, self::META_DESCRIPTION_LENGTH, '…') : null;
+        }
         // an API from before the switch says nothing: taken as open, as every shop was then
         if (! $evenClosed && ($site['business']['is_open'] ?? true) === false) {
             [$css, $fontsUrl] = $this->theme((array) ($site['theme'] ?? []), $locale);
@@ -1569,6 +1578,7 @@ class Business extends BaseController
                 'slug'             => 'shop-closed',
                 'page_title'       => lang('Business.closed.title'),
                 'business_name'    => (string) ($site['business']['name'] ?? $businessSlug),
+                'meta_description' => $site['meta']['description'],
                 'css'              => $css,
                 'google_fonts_url' => $fontsUrl,
                 'logo'             => $this->logo($site['theme']['logo'] ?? null),

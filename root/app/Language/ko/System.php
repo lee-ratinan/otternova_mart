@@ -41,7 +41,9 @@ return [
     ],
     // OtterNovaMart's own home page (Home::index())
     'home'       => [
-        'meta-description' => 'OtterNovaMart (OtterNova Marketplace) 는 OtterNova를 이용하는 개인 상점이 주문과 예약을 받는 곳입니다.',
+        // the default <meta> description and keywords of the mart's own pages (Home::defaultMeta())
+        'meta-description' => 'OtterNovaMart (OtterNova Marketplace)에서 OtterNova 개인 상점의 상품을 구매하고, 예약하고, 클래스, 투어, 이벤트에 참여하세요.',
+        'meta-keywords'    => 'OtterNovaMart, OtterNova, 마켓플레이스, 온라인 쇼핑, 온라인 예약, 예약, 클래스, 투어, 이벤트, 개인 상점',
         // what each picture shows, for screen readers
         'alt'              => [
             'city'      => '높은 유리 건물 사이로 난 도시 거리',

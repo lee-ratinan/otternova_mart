@@ -41,7 +41,9 @@ return [
     ],
     // OtterNovaMart's own home page (Home::index())
     'home'       => [
-        'meta-description' => 'OtterNovaMart (OtterNova Marketplace) adalah tempat toko-toko independen di OtterNova menerima pesanan dan reservasi.',
+        // the default <meta> description and keywords of the mart's own pages (Home::defaultMeta())
+        'meta-description' => 'OtterNovaMart (OtterNova Marketplace): beli produk, buat janji temu, dan ikuti kelas, tur, serta acara dari toko-toko independen di OtterNova.',
+        'meta-keywords'    => 'OtterNovaMart, OtterNova, marketplace, belanja online, reservasi online, janji temu, kelas, tur, acara, toko independen',
         // what each picture shows, for screen readers
         'alt'              => [
             'city'      => 'Jalan kota di antara gedung-gedung kaca yang tinggi',

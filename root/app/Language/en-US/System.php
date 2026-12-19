@@ -41,7 +41,9 @@ return [
     ],
     // OtterNovaMart's own home page (Home::index())
     'home'       => [
-        'meta-description' => 'OtterNovaMart (OtterNova Marketplace) is where independent shops on OtterNova take orders and bookings.',
+        // the default <meta> description and keywords of the mart's own pages (Home::defaultMeta())
+        'meta-description' => 'OtterNovaMart (OtterNova Marketplace): buy products, book appointments, and join classes, tours, and events at independent shops on OtterNova.',
+        'meta-keywords'    => 'OtterNovaMart, OtterNova, marketplace, online shopping, online booking, appointments, classes, tours, events, independent shops',
         // what each picture shows, for screen readers
         'alt'              => [
             'city'      => 'City street between tall glass buildings',

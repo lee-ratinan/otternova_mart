@@ -41,7 +41,9 @@ return [
     ],
     // OtterNovaMart's own home page (Home::index())
     'home'       => [
-        'meta-description' => 'OtterNovaMart (OtterNova Marketplace) は、OtterNova の個人店が注文や予約を受け付ける場所です。',
+        // the default <meta> description and keywords of the mart's own pages (Home::defaultMeta())
+        'meta-description' => 'OtterNovaMart (OtterNova Marketplace) では、OtterNova の個人店での商品の購入、予約、クラス・ツアー・イベントへの参加申し込みができます。',
+        'meta-keywords'    => 'OtterNovaMart, OtterNova, マーケットプレイス, オンラインショッピング, オンライン予約, 予約, クラス, ツアー, イベント, 個人店',
         // what each picture shows, for screen readers
         'alt'              => [
             'city'      => '高層のガラス張りビルに挟まれた街の通り',

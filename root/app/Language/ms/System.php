@@ -41,7 +41,9 @@ return [
     ],
     // OtterNovaMart's own home page (Home::index())
     'home'       => [
-        'meta-description' => 'OtterNovaMart (OtterNova Marketplace) ialah tempat kedai-kedai bebas di OtterNova menerima pesanan dan tempahan.',
+        // the default <meta> description and keywords of the mart's own pages (Home::defaultMeta())
+        'meta-description' => 'OtterNovaMart (OtterNova Marketplace): beli produk, tempah janji temu dan sertai kelas, lawatan serta acara di kedai-kedai bebas di OtterNova.',
+        'meta-keywords'    => 'OtterNovaMart, OtterNova, marketplace, beli-belah dalam talian, tempahan dalam talian, janji temu, kelas, lawatan, acara, kedai bebas',
         // what each picture shows, for screen readers
         'alt'              => [
             'city'      => 'Jalan bandar di antara bangunan kaca yang tinggi',

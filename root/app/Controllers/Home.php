@@ -9,6 +9,18 @@ class Home extends BaseController
 {
 
     /**
+     * The <meta> description and keywords of the mart's own pages, the same on each, in the page's language
+     * @return array{meta_description: string, meta_keywords: string}
+     */
+    private function defaultMeta(): array
+    {
+        return [
+            'meta_description' => lang('System.home.meta-description'),
+            'meta_keywords'    => lang('System.home.meta-keywords'),
+        ];
+    }
+
+    /**
      * OtterNovaMart's own home page: what the mart is, what customers can do at a shop, how to get back to an
      * order, and a link to the OtterNova site for business owners
      * TODO: a list of featured shops, once the API can list the businesses
@@ -17,11 +29,10 @@ class Home extends BaseController
     public function index(): string
     {
         $locale = $this->request->getLocale();
-        $data   = [
+        $data   = $this->defaultMeta() + [
             'locale'           => $locale,
             'slug'             => 'home',
             'css'              => listDefaultThemeVariables($locale),
-            'meta_description' => lang('System.home.meta-description'),
             'www_url'          => getenv('LINK_WWW') ?: 'https://otternova.com/',
             'client_url'       => getenv('LINK_CLIENT') ?: 'https://client.otternova.com/',
         ];
@@ -38,7 +49,7 @@ class Home extends BaseController
     {
         $this->response->setStatusCode(404);
         $locale = $this->request->getLocale();
-        return view('notFound', [
+        return view('notFound', $this->defaultMeta() + [
             'locale'  => $locale,
             'slug'    => 'not-found',
             'css'     => listDefaultThemeVariables($locale),
@@ -70,12 +81,11 @@ class Home extends BaseController
             }
         }
 
-        return view('searchResults', [
+        return view('searchResults', $this->defaultMeta() + [
             'locale'           => $locale,
             'slug'             => 'search',
             'css'              => listDefaultThemeVariables($locale),
             'page_title'       => $q === '' ? lang('System.page.search') : lang('System.search.title-for', [$q]),
-            'meta_description' => lang('System.home.meta-description'),
             'noindex'          => true, // search results are not pages for search engines
             'search_query'     => $q,
             'results'          => $results,
@@ -174,7 +184,7 @@ class Home extends BaseController
             log_message('error', 'Legal document ' . $type . ' not loaded: HTTP ' . $code);
         }
 
-        return view('legalDocument', [
+        return view('legalDocument', $this->defaultMeta() + [
             'locale'   => $locale,
             'slug'     => $slug,
             'css'      => listDefaultThemeVariables($locale),

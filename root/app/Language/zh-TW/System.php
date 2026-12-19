@@ -41,7 +41,9 @@ return [
     ],
     // OtterNovaMart's own home page (Home::index())
     'home'       => [
-        'meta-description' => 'OtterNovaMart (OtterNova Marketplace) 是 OtterNova 上的獨立商店接受訂單與預約的地方。',
+        // the default <meta> description and keywords of the mart's own pages (Home::defaultMeta())
+        'meta-description' => '在 OtterNovaMart (OtterNova Marketplace)，您可以向 OtterNova 上的獨立商店購買商品、預約服務，以及報名課程、導覽和活動。',
+        'meta-keywords'    => 'OtterNovaMart, OtterNova, 線上商城, 線上購物, 線上預約, 預約服務, 課程, 導覽, 活動, 獨立商店',
         // what each picture shows, for screen readers
         'alt'              => [
             'city'      => '高聳玻璃大樓之間的城市街道',
