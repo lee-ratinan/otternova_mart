@@ -5,7 +5,7 @@
  *
  * @var array  $site
  * @var list<array> $breadcrumbs Business::breadcrumbs()
- * @var array  $business_contact {address: list<string>, phone: {label, tel}|null, email: string, website: {url, label}|null}
+ * @var array  $business_contact {phone: {label, tel}|null, email: string, website: {url, label}|null}
  * @var list<array{name: string, online: bool, address: list<string>, phone: array|null, maps_url: string|null}> $stores
  * @var array  $contact_form {token: string|null, action, sent: string|null, error: string|null, errors: array<string, string>, old: array<string, string>}
  *             The contact form (Business::contactForm()): to the business's messages, through Business::sendMessage()
@@ -53,13 +53,6 @@ $feedback = static fn (string $field): string => isset($form['errors'][$field]) 
                                 <span class="icon"><i class="bi bi-globe2"></i></span>
                                 <div><span class="label"><?= lang('Business.contact-page.website') ?></span>
                                     <a href="<?= esc($reach['website']['url'], 'attr') ?>" target="_blank" rel="noopener"><?= esc($reach['website']['label']) ?></a></div>
-                            </div>
-                        <?php endif ?>
-                        <?php if ($reach['address'] !== []): ?>
-                            <div class="reach-item">
-                                <span class="icon"><i class="bi bi-building"></i></span>
-                                <div><span class="label"><?= lang('Business.contact-page.address') ?></span>
-                                    <address><?= implode('<br>', array_map('esc', $reach['address'])) ?></address></div>
                             </div>
                         <?php endif ?>
                         <?php if ($social !== []): ?>

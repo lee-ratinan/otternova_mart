@@ -644,7 +644,6 @@ class Business extends BaseController
             'site'             => $site,
             'home_url'         => $this->businessUrl($businessSlug, ''),
             'business_contact' => [
-                'address' => $this->addressLines($contact, $country),
                 'phone'   => $this->phone($contact['phone_number'] ?? null),
                 'email'   => trim((string) ($contact['email_address'] ?? '')),
                 'website' => $website === '' ? null : ['url' => $website, 'label' => preg_replace('#^https?://(www\.)?#i', '', rtrim($website, '/'))],
