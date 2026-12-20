@@ -606,7 +606,7 @@ class Business extends BaseController
 
     /**
      * Contact us: how to reach the business, and each of its stores with its address, telephone number and place on
-     * Google Maps (the link the business set, else a search for the address)
+     * Google Maps (only with the link the business set)
      * @param string $businessSlug
      * @return string
      */
@@ -629,7 +629,7 @@ class Business extends BaseController
                 'online'   => $store['type'] === 'O',
                 'address'  => $lines,
                 'phone'    => $this->phone($store['phone_number'] ?? null),
-                'maps_url' => $store['type'] === 'O' ? null : $this->mapsUrl($store['google_maps_url'] ?? null, $store['name'], $lines),
+                'maps_url' => $store['type'] === 'O' ? null : $this->mapsUrl($store['google_maps_url'] ?? null),
             ];
         }, is_array($site['stores'] ?? null) ? $site['stores'] : []);
         // the stores people can visit first, each group by name as the API gives it
@@ -2463,24 +2463,15 @@ class Business extends BaseController
     }
 
     /**
-     * Where a store is on Google Maps: the link the business set, else a search for its name and address; null for a
-     * store with neither a link nor an address
-     * @param string|null  $link
-     * @param string       $name
-     * @param list<string> $addressLines
+     * Where a store is on Google Maps: the link the business set, null when it set none
+     * @param string|null $link
      * @return string|null
      */
-    private function mapsUrl(?string $link, string $name, array $addressLines): ?string
+    private function mapsUrl(?string $link): ?string
     {
         $link = trim((string) $link);
-        if (preg_match('#^https://#i', $link)) {
-            return $link;
-        }
-        if ($addressLines === []) {
-            return null;
-        }
 
-        return 'https://www.google.com/maps/search/?api=1&query=' . rawurlencode($name . ', ' . implode(', ', $addressLines));
+        return preg_match('#^https://#i', $link) ? $link : null;
     }
 
     /** The first letters of the first two words of a name ("Mai T." gives MT), for a person with no picture */
