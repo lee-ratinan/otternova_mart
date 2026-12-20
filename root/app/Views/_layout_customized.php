@@ -15,7 +15,7 @@
  * @var string      $system_home_url  /{business}/home, the system's home with the products and services
  * @var string      $system_home_name 'Catalog' beside the business's own home page, else 'Home'
  * @var string      $business_slug
- * @var array       $site             v1/mart/site: business {name, description, contact, country_code, shows_staff}, languages
+ * @var array       $site             v1/mart/site: business {name, slogan, description, contact, country_code, shows_staff}, languages
  * @var string|null $preview          'page' (a preview link) or 'design' (a design with sample texts), else null
  */
 $faviconUrl = isset($logo['url']) && $logo['shape'] === 'S' ? $logo['url'] : assets_url('img/logo.webp');
@@ -198,7 +198,7 @@ if ($website !== '' && ! preg_match('#^https?://#i', $website)) {
 }
 $websiteLabel = preg_replace('#^https?://(www\.)?#i', '', rtrim($website, '/'));
 $hasContact   = $email !== '' || $phone !== '' || $website !== '' || $addressLines !== [];
-$about        = trim((string) ($footerBusiness['description'] ?? $meta_description ?? ''));
+$slogan       = trim((string) ($footerBusiness['slogan'] ?? '')); // in the page's language; the description is not translated
 $languages    = is_array($site['languages'] ?? null) ? $site['languages'] : [];
 $socialLinks  = socialLinksOf($site);
 ?>
@@ -214,8 +214,8 @@ $socialLinks  = socialLinksOf($site);
                             <?php endif ?>
                             <span class="sitename"><?= esc($business_name) ?></span>
                         </a>
-                        <?php if ($about !== ''): ?>
-                            <p class="footer-about-text"><?= esc(mb_strimwidth($about, 0, 220, '…')) ?></p>
+                        <?php if ($slogan !== ''): ?>
+                            <p class="footer-about-text"><?= esc($slogan) ?></p>
                         <?php endif ?>
                         <?php if ($socialLinks !== []): ?>
                             <nav class="social-icons mb-3" aria-label="<?= esc(lang('Business.footer.follow-us'), 'attr') ?>">

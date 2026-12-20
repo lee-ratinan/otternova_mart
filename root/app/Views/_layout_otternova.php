@@ -282,7 +282,7 @@ if ($website !== '' && ! preg_match('#^https?://#i', $website)) {
 }
 $websiteLabel = preg_replace('#^https?://(www\.)?#i', '', rtrim($website, '/'));
 $hasContact   = $email !== '' || $phone !== '' || $website !== '' || $addressLines !== [];
-$about        = trim((string) ($footerBusiness['description'] ?? $site['meta']['description'] ?? ''));
+$slogan       = trim((string) ($footerBusiness['slogan'] ?? '')); // in the page's language; the description is not translated
 $languages    = is_array($site['languages'] ?? null) ? $site['languages'] : [];
 $socialLinks  = socialLinksOf($site);
 ?>
@@ -298,8 +298,8 @@ $socialLinks  = socialLinksOf($site);
                             <?php endif ?>
                             <span class="sitename"><?= esc($footerName) ?></span>
                         </a>
-                        <?php if ($about !== ''): ?>
-                            <p class="footer-about-text"><?= esc(mb_strimwidth($about, 0, 220, '…')) ?></p>
+                        <?php if ($slogan !== ''): ?>
+                            <p class="footer-about-text"><?= esc($slogan) ?></p>
                         <?php endif ?>
                         <?php if ($socialLinks !== []): ?>
                             <nav class="social-icons mb-3" aria-label="<?= esc(lang('Business.footer.follow-us'), 'attr') ?>">
