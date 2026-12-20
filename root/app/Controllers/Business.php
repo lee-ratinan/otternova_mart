@@ -817,6 +817,95 @@ class Business extends BaseController
     }
 
     /**
+     * The business's policies: whom it is for, tips and the service charge, and, when it has services to book, online
+     * booking, cancellation, and the late cancellation and no-show fees
+     * @param string $businessSlug
+     * @return string
+     */
+    public function policies(string $businessSlug): string
+    {
+        $locale = $this->request->getLocale();
+        $site   = $this->site($businessSlug, $locale);
+
+        return view('policies', $this->layout($site, $businessSlug, $locale) + [
+            'page_title'       => lang('Business.policies-page.title'),
+            'breadcrumbs'      => $this->breadcrumbs($businessSlug, $locale, [['name' => lang('Business.policies-page.title')]]),
+            'business_name'    => $site['business']['name'],
+            'meta_description' => $site['meta']['description'],
+            'meta_keywords'    => $site['meta']['keywords'],
+            'site'             => $site,
+            'home_url'         => $this->businessUrl($businessSlug, ''),
+            'contact_url'      => $this->businessUrl($businessSlug, 'contact-us'),
+            'policies'         => $this->policySections($site['business'], $locale),
+        ]);
+    }
+
+    /**
+     * The sections of the policies page, as a customer reads them
+     * @param array  $business v1/mart/site's business; an API from before it gave booking and cancellation has neither section
+     * @param string $locale
+     * @return list<array{id: string, icon: string, title: string, lines: list<string>, contact: bool}>
+     */
+    private function policySections(array $business, string $locale): array
+    {
+        $currency = (string) $business['currency_code'];
+        $text     = static fn (string $key, array $args = []): string => lang('Business.policies-page.' . $key, $args);
+        $sections = [];
+        $add      = static function (string $id, string $icon, array $lines, bool $contact = false) use (&$sections, $text): void {
+            $sections[] = ['id' => $id, 'icon' => $icon, 'title' => $text($id), 'lines' => $lines, 'contact' => $contact];
+        };
+
+        $add('audience', 'bi-people', array_column($this->audienceLabels($business['audience']), 1) ?: [$text('everyone')]);
+
+        $tip = $business['charges']['tip'];
+        $add('tip', 'bi-cash-coin', [$this->tipLine($tip, $currency, $locale) ?? match (true) {
+            $tip['policy'] !== 'OFF'   => $text('tip-none'),
+            (float) $tip['value'] > 0 => $text('tip-direct-suggested', [$this->chargeAmount($tip, $currency, $locale)]),
+            default                    => $text('tip-direct'),
+        }]);
+
+        $service = $business['charges']['service_charge'];
+        $add('service-charge', 'bi-receipt', (float) $service['value'] > 0
+            ? [$text($service['unit'] === 'F' ? 'service-charge-fixed' : 'service-charge-percent', [$this->chargeAmount($service, $currency, $locale)]), $text('services-only')]
+            : [$text('service-charge-none')]);
+
+        if (empty($business['offers_services']) || ! isset($business['booking'], $business['cancellation'])) {
+            return $sections;
+        }
+
+        $booking = $this->bookingPolicy($business['booking']);
+        if ($business['booking']['notice_unit'] === 'D') {
+            $booking[] = $text('local-time');
+        }
+        $add('booking', 'bi-calendar-check', [...$booking, $text('booking-exceptions')]);
+
+        $cancel = $business['cancellation'];
+        $value  = (int) $cancel['notice_value'];
+        $lines  = [match (true) {
+            $cancel['notice_unit'] === 'D'   => $text('cancel-days', [$value, (string) $cancel['notice_time']]),
+            $value === 0                     => $text('cancel-until-start'),
+            $value % 60 === 0                => $text('cancel-hours', [intdiv($value, 60)]),
+            default                          => $text('cancel-minutes', [$value]),
+        }];
+        if ($cancel['notice_unit'] === 'D') {
+            $lines[] = $text('local-time');
+        }
+        if ($cancel['notice_unit'] === 'D' || $value > 0) {
+            $lines[] = $text($cancel['late_allowed'] ? 'late-allowed' : 'late-not-allowed');
+        }
+        $add('cancellation', 'bi-calendar-x', $lines, true);
+
+        foreach (['late-fee' => ['late_fee', 'bi-hourglass-bottom'], 'no-show-fee' => ['no_show_fee', 'bi-person-x']] as $id => [$field, $icon]) {
+            $fee = $cancel[$field];
+            $add($id, $icon, [$text($id . '-when'), (float) $fee['value'] > 0
+                ? $text($fee['unit'] === 'F' ? 'fee-fixed' : 'fee-percent', [$this->chargeAmount($fee, $currency, $locale)])
+                : $text('fee-none')]);
+        }
+
+        return $sections;
+    }
+
+    /**
      * Our staff: the people the business shows on its pages (v1/mart/staff), each with their picture, name, what
      * they do, the languages they speak, their bio, where they work and the customers they do not serve. A business
      * that shows no one has no such page.
@@ -2635,37 +2724,62 @@ class Business extends BaseController
         if ((int) $business['rating']['count'] > 0) {
             $indicators[] = ['bi-star-fill', number_format((float) $business['rating']['average'], 1) . ' · ' . lang('Business.reviews', [(int) $business['rating']['count']])];
         }
-        if ($business['audience']['age_restricted']) {
-            $indicators[] = ['bi-person-exclamation', lang('Business.adults-only')];
-        }
-        $lgbt = (string) $business['audience']['lgbt'];
-        if ($lgbt !== 'GEN' && lang('Business.lgbt.' . $lgbt) !== 'Business.lgbt.' . $lgbt) {
-            $indicators[] = ['bi-heart', lang('Business.lgbt.' . $lgbt)];
-        }
-        $naturist = (string) $business['audience']['naturist'];
-        if ($naturist !== 'GEN' && lang('Business.naturist.' . $naturist) !== 'Business.naturist.' . $naturist) {
-            $indicators[] = ['bi-sun', lang('Business.naturist.' . $naturist)];
-        }
+        array_push($indicators, ...$this->audienceLabels($business['audience']));
 
         $currency = (string) $business['currency_code'];
-        $amount   = fn (array $charge): string => $charge['unit'] === 'F'
-            ? $this->money((float) $charge['value'], $currency, $locale)
-            : rtrim(rtrim(number_format((float) $charge['value'], 2, '.', ''), '0'), '.') . '%';
-        // tips the customer pays at checkout; off-system and disabled ones are not the page's to tell
-        $tip = $business['charges']['tip'];
-        if (in_array($tip['policy'], ['O', 'M'], true)) {
-            $key  = 'Business.tip.' . ($tip['policy'] === 'M' ? 'required' : 'optional');
-            $text = (float) $tip['value'] > 0
-                ? lang($key . '-' . ($tip['kind'] === 'M' ? 'minimum' : 'suggested'), [$amount($tip)])
-                : lang($key);
-            $indicators[] = ['bi-cash-coin', $text];
+        // off-system and disabled tips are not the hero's to tell; the policies page does
+        $tip = $this->tipLine($business['charges']['tip'], $currency, $locale);
+        if ($tip !== null) {
+            $indicators[] = ['bi-cash-coin', $tip];
         }
         $service = $business['charges']['service_charge'];
         if ((float) $service['value'] > 0) {
-            $indicators[] = ['bi-receipt', lang($service['unit'] === 'F' ? 'Business.service-charge-fixed' : 'Business.service-charge', [$amount($service)])];
+            $indicators[] = ['bi-receipt', lang($service['unit'] === 'F' ? 'Business.service-charge-fixed' : 'Business.service-charge', [$this->chargeAmount($service, $currency, $locale)])];
         }
 
         return $indicators;
+    }
+
+    /**
+     * Whom the business is for, when not the general public: its age restriction, LGBT and naturist audiences
+     * @param array $audience v1/mart/site's business.audience
+     * @return list<array{0: string, 1: string}> [Bootstrap icon, text]
+     */
+    private function audienceLabels(array $audience): array
+    {
+        $labels = [];
+        if ($audience['age_restricted']) {
+            $labels[] = ['bi-person-exclamation', lang('Business.adults-only')];
+        }
+        foreach (['lgbt' => 'bi-heart', 'naturist' => 'bi-sun'] as $kind => $icon) {
+            $key = 'Business.' . $kind . '.' . $audience[$kind];
+            if ($audience[$kind] !== 'GEN' && lang($key) !== $key) {
+                $labels[] = [$icon, lang($key)];
+            }
+        }
+
+        return $labels;
+    }
+
+    /** The tip the customer may or must pay at checkout, in words; null when tips are off-system or disabled */
+    private function tipLine(array $tip, string $currency, string $locale): ?string
+    {
+        if (! in_array($tip['policy'], ['O', 'M'], true)) {
+            return null;
+        }
+        $key = 'Business.tip.' . ($tip['policy'] === 'M' ? 'required' : 'optional');
+
+        return (float) $tip['value'] > 0
+            ? lang($key . '-' . ($tip['kind'] === 'M' ? 'minimum' : 'suggested'), [$this->chargeAmount($tip, $currency, $locale)])
+            : lang($key);
+    }
+
+    /** A tip, charge or fee {value, unit}: an amount of money (unit F) or a percentage (P), "12.5%" */
+    private function chargeAmount(array $charge, string $currency, string $locale): string
+    {
+        return $charge['unit'] === 'F'
+            ? $this->money((float) $charge['value'], $currency, $locale)
+            : rtrim(rtrim(number_format((float) $charge['value'], 2, '.', ''), '0'), '.') . '%';
     }
 
     private function money(float $amount, string $currency, string $locale): string

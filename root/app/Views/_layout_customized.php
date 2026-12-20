@@ -257,6 +257,7 @@ $socialLinks  = socialLinksOf($site);
                             <?php if (! empty($footerBusiness['shows_staff'])): ?>
                                 <li><a href="<?= esc($footerSlugUrl('staff'), 'attr') ?>"><?= lang('Business.staff-page.title') ?></a></li>
                             <?php endif ?>
+                            <li><a href="<?= esc($footerSlugUrl('policies'), 'attr') ?>"><?= lang('Business.policies-page.title') ?></a></li>
                             <li><a href="<?= esc($footerSlugUrl('check-order-status'), 'attr') ?>"><?= lang('Business.order-status.title') ?></a></li>
                             <li><a href="<?= esc($footerSlugUrl('my-order-history'), 'attr') ?>"><?= lang('Business.order-history.title') ?></a></li>
                         </ul>
