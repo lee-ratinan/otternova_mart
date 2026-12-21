@@ -1523,6 +1523,11 @@ class Business extends BaseController
             return redirect()->to($back)->with('checkout_errors', $this->apiErrors($body['errors'] ?? [], $state['delivery']['subdivision_code']));
         }
 
+        // too many orders from this address or email address lately: the API says so, in the customer's language
+        if ($code === 429 && is_string($body['message'] ?? null) && $body['message'] !== '') {
+            return redirect()->to($back)->with('checkout_error', $body['message']);
+        }
+
         return redirect()->to($back)->with('checkout_error', lang('Business.cart.try-again'));
     }
 
