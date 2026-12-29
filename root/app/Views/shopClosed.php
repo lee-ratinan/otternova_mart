@@ -15,7 +15,7 @@ $this->extend('_layout_otternova');
             <h1 class="h2 mt-3"><?= esc(lang('Business.closed.heading', [$business_name])) ?></h1>
             <p class="mt-3"><?= lang('Business.closed.text') ?></p>
             <p class="small text-muted"><?= lang('Business.closed.orders') ?></p>
-            <a class="btn btn-primary mt-3" href="<?= esc(base_url(), 'attr') ?>"><i class="bi bi-search"></i> <?= lang('Business.closed.browse') ?></a>
+            <a class="btn btn-primary mt-3" href="<?= esc(locale_url(), 'attr') ?>"><i class="bi bi-search"></i> <?= lang('Business.closed.browse') ?></a>
         </div>
     </section>
 <?= $this->endSection() ?>

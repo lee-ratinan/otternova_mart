@@ -10,7 +10,7 @@
  */
 $this->extend('_layout_otternova');
 $title    = lang('System.page.' . $slug);
-$pageUrl  = base_url($slug);
+$pageUrl  = locale_url($slug);
 $isLatest = $document === null || $document['version_label'] === ($versions[0]['version_label'] ?? null);
 $json     = static fn (string $text): string => json_encode($text, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_UNESCAPED_UNICODE);
 $number   = 0;
@@ -22,7 +22,7 @@ $number   = 0;
             <h1 class="mb-2 mb-lg-0"><?= esc($title) ?></h1>
             <nav class="breadcrumbs">
                 <ol>
-                    <li><a href="<?= esc(base_url(), 'attr') ?>"><?= lang('System.page.home') ?></a></li>
+                    <li><a href="<?= esc(locale_url(), 'attr') ?>"><?= lang('System.page.home') ?></a></li>
                     <li class="current"><?= esc($title) ?></li>
                 </ol>
             </nav>

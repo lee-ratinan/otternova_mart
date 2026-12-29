@@ -41,12 +41,12 @@ foreach ($icons as $n => $icon) {
                     <?php if ($text('button_label') !== '' || $text('button_2_label') !== ''): ?>
                         <div class="hero-buttons<?= $picture === null ? ' justify-content-center' : '' ?>">
                             <?php if ($text('button_label') !== ''): ?>
-                                <a href="<?= esc(base_url($business_slug . '/home'), 'attr') ?>" class="btn btn-primary">
+                                <a href="<?= esc(locale_url($business_slug . '/home'), 'attr') ?>" class="btn btn-primary">
                                     <span><?= esc($text('button_label')) ?></span><i class="bi bi-arrow-right ms-2"></i>
                                 </a>
                             <?php endif ?>
                             <?php if ($text('button_2_label') !== ''): ?>
-                                <a href="<?= esc(base_url($business_slug . '/contact-us'), 'attr') ?>" class="btn btn-outline">
+                                <a href="<?= esc(locale_url($business_slug . '/contact-us'), 'attr') ?>" class="btn btn-outline">
                                     <i class="bi bi-chat-dots me-2"></i><span><?= esc($text('button_2_label')) ?></span>
                                 </a>
                             <?php endif ?>

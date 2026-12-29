@@ -1,6 +1,5 @@
 <!DOCTYPE html>
 <?php
-helper(['list', 'locale']); // listSupportedLanguages(), locale_switch_url()
 // the title: the page, the business (unless the page is named after it), then the mart
 $pageTitle  = (string) ($page_title ?? lang('System.page.' . $slug));
 $titleParts = [$pageTitle];
@@ -10,12 +9,10 @@ if (! empty($business_name) && $business_name !== $pageTitle) {
 $titleParts[] = lang('System.site-title');
 $fullTitle    = implode(' | ', $titleParts);
 $description  = trim((string) ($meta_description ?? ''));
-// a page in the language picked with ?hl= is its own page for search engines; with no ?hl= it is the one for any
-// language (x-default). The steps of an order, a customer's own orders and the search results are not indexed.
+// each language of a page is its own page for search engines; the address without a language, which sends the visitor
+// on to theirs (Home::toLocale()), is the one for any language (x-default). The steps of an order, a customer's own orders and the search results are not indexed.
 $indexable  = empty($noindex) && empty($preview);
-$hlChosen   = is_string(service('request')->getGet('hl'));
-$plainUrl   = current_url();
-$canonical  = $plainUrl . ($hlChosen ? '?hl=' . rawurlencode($locale) : '');
+$canonical  = current_url();
 $altLocales = [];
 if ($indexable) {
     $altLocales = isset($business_slug)
@@ -38,9 +35,9 @@ if ($indexable) {
     <link rel="canonical" href="<?= esc($canonical, 'attr') ?>">
     <?php if (count($altLocales) > 1): ?>
     <?php foreach ($altLocales as $altLocale): ?>
-    <link rel="alternate" hreflang="<?= esc($altLocale, 'attr') ?>" href="<?= esc($plainUrl . '?hl=' . rawurlencode($altLocale), 'attr') ?>">
+    <link rel="alternate" hreflang="<?= esc($altLocale, 'attr') ?>" href="<?= esc(locale_url(page_path(), $altLocale), 'attr') ?>">
     <?php endforeach ?>
-    <link rel="alternate" hreflang="x-default" href="<?= esc($plainUrl, 'attr') ?>">
+    <link rel="alternate" hreflang="x-default" href="<?= esc(base_url(page_path()), 'attr') ?>">
     <?php endif ?>
     <?php else: ?>
     <meta name="robots" content="noindex, follow">
@@ -108,9 +105,9 @@ if ($indexable) {
         <?php endforeach ?>
     </script>
     <?php
-    $homeUrl = base_url();
+    $homeUrl = locale_url();
     if (isset($site['business'])) {
-        $homeUrl = base_url(rawurlencode($site['business']['slug']));
+        $homeUrl = locale_url(rawurlencode($site['business']['slug']));
     }
     // the search for businesses (Home::searchResults()): on the mart's own home page, not a shop's pages; the results
     // page has its own, larger one
@@ -145,7 +142,7 @@ if ($indexable) {
                 <!-- Search -->
                 <div class="col d-none d-lg-block">
                     <?php if ($showSearch): ?>
-                    <form class="search-bar" action="<?= esc(base_url('search'), 'attr') ?>" method="get" role="search">
+                    <form class="search-bar" action="<?= esc(locale_url('search'), 'attr') ?>" method="get" role="search">
                         <i class="bi bi-search search-icon" aria-hidden="true"></i>
                         <input type="search" class="search-field" name="q" value="<?= esc($searchQuery, 'attr') ?>" maxlength="100" required
                                placeholder="<?= esc(lang('System.search.placeholder'), 'attr') ?>" aria-label="<?= esc(lang('System.search.label'), 'attr') ?>">
@@ -242,7 +239,7 @@ if ($indexable) {
     <!-- Mobile Search Form -->
     <div class="collapse" id="mobileSearch">
         <div class="container-fluid container-xl">
-            <form class="mobile-search" action="<?= esc(base_url('search'), 'attr') ?>" method="get" role="search">
+            <form class="mobile-search" action="<?= esc(locale_url('search'), 'attr') ?>" method="get" role="search">
                 <div class="mobile-search-inner">
                     <i class="bi bi-search" aria-hidden="true"></i>
                     <input type="search" class="form-control" name="q" value="<?= esc($searchQuery, 'attr') ?>" maxlength="100" required
@@ -262,7 +259,7 @@ if ($indexable) {
 helper('html'); // formatPhoneNumber()
 $footerBusiness = $site['business'];
 $footerName     = (string) ($footerBusiness['name'] ?? $business_name ?? lang('System.site-title'));
-$footerSlugUrl  = static fn (string $path = ''): string => base_url(rawurlencode($business_slug) . ($path === '' ? '' : '/' . $path));
+$footerSlugUrl  = static fn (string $path = ''): string => locale_url(rawurlencode($business_slug) . ($path === '' ? '' : '/' . $path));
 $contact        = is_array($footerBusiness['contact'] ?? null) ? $footerBusiness['contact'] : [];
 $contactValue   = static fn (string $key): string => trim((string) ($contact[$key] ?? ''));
 $subdivision    = $contactValue('subdivision_code');
@@ -314,7 +311,7 @@ $socialLinks  = socialLinksOf($site);
                                 <i class="bi bi-translate" aria-hidden="true"></i>
                                 <?php foreach ($languages as $langRow): ?>
                                     <?php $isCurrent = ($langRow['code'] ?? '') === $locale; ?>
-                                    <a href="?hl=<?= esc(rawurlencode((string) ($langRow['code'] ?? '')), 'attr') ?>" lang="<?= esc($langRow['code'] ?? '', 'attr') ?>" hreflang="<?= esc($langRow['code'] ?? '', 'attr') ?>"<?= $isCurrent ? ' class="active" aria-current="true"' : '' ?>><?= esc($langRow['name'] ?? $langRow['code'] ?? '') ?></a>
+                                    <a href="<?= esc(locale_switch_url((string) ($langRow['code'] ?? '')), 'attr') ?>" lang="<?= esc($langRow['code'] ?? '', 'attr') ?>" hreflang="<?= esc($langRow['code'] ?? '', 'attr') ?>"<?= $isCurrent ? ' class="active" aria-current="true"' : '' ?>><?= esc($langRow['name'] ?? $langRow['code'] ?? '') ?></a>
                                 <?php endforeach ?>
                             </nav>
                         <?php endif ?>
@@ -383,10 +380,10 @@ $socialLinks  = socialLinksOf($site);
             <div class="d-flex flex-column flex-md-row align-items-center justify-content-between gap-2">
                 <p class="copyright mb-0">© <?= date('Y') ?> <strong><?= esc($footerName) ?></strong>. <?= lang('Business.footer.rights') ?></p>
                 <div class="legal-links">
-                    <a href="<?= esc(base_url('terms-of-service'), 'attr') ?>"><?= lang('Business.footer.terms') ?></a>
-                    <a href="<?= esc(base_url('privacy-policy'), 'attr') ?>"><?= lang('Business.footer.privacy') ?></a>
+                    <a href="<?= esc(locale_url('terms-of-service'), 'attr') ?>"><?= lang('Business.footer.terms') ?></a>
+                    <a href="<?= esc(locale_url('privacy-policy'), 'attr') ?>"><?= lang('Business.footer.privacy') ?></a>
                     <a href="<?= esc($footerSlugUrl('report'), 'attr') ?>" rel="nofollow"><?= lang('Business.report-page.report-business') ?></a>
-                    <a href="<?= esc(base_url(), 'attr') ?>" class="powered-by"><?= lang('Business.footer.powered-by', [lang('System.site-title')]) ?></a>
+                    <a href="<?= esc(locale_url(), 'attr') ?>" class="powered-by"><?= lang('Business.footer.powered-by', [lang('System.site-title')]) ?></a>
                 </div>
             </div>
         </div>
@@ -411,8 +408,8 @@ $socialLinks  = socialLinksOf($site);
             <div class="d-flex flex-column flex-md-row align-items-center justify-content-between gap-2">
                 <p class="copyright mb-0">© <?= date('Y') ?> <strong><?= esc(lang('System.site-title')) ?> (OtterNova Marketplace)</strong>. <?= lang('Business.footer.rights') ?></p>
                 <div class="legal-links">
-                    <a href="<?= esc(base_url('terms-of-service'), 'attr') ?>"><?= lang('Business.footer.terms') ?></a>
-                    <a href="<?= esc(base_url('privacy-policy'), 'attr') ?>"><?= lang('Business.footer.privacy') ?></a>
+                    <a href="<?= esc(locale_url('terms-of-service'), 'attr') ?>"><?= lang('Business.footer.terms') ?></a>
+                    <a href="<?= esc(locale_url('privacy-policy'), 'attr') ?>"><?= lang('Business.footer.privacy') ?></a>
                 </div>
             </div>
         </div>
@@ -527,10 +524,10 @@ $socialLinks  = socialLinksOf($site);
 <?php endif ?>
 <script>AOS.init();</script>
 <?php if (! isset($business_slug)): ?>
-<script><?= view('scripts/announcement_line', ['url' => base_url('_/announcements')]) ?></script>
+<script><?= view('scripts/announcement_line', ['url' => locale_url('_/announcements')]) ?></script>
 <?php endif ?>
 <?php if (isset($business_slug) && empty($preview)): ?>
-<script><?= view('scripts/promotion', ['url' => base_url('_/promotion/' . rawurlencode($business_slug))]) ?></script>
+<script><?= view('scripts/promotion', ['url' => locale_url('_/promotion/' . rawurlencode($business_slug))]) ?></script>
 <?php endif ?>
 </body>
 </html>

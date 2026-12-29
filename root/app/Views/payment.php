@@ -72,7 +72,7 @@ $status   = ['P' => ['warning', 'hourglass-split'], 'C' => ['success', 'check-ci
                             <p class="mt-3 mb-0"><i class="bi bi-hourglass-split"></i> <?= lang('Business.payment.reported') ?></p>
                         <?php elseif ($order['status'] === 'P' && $payment['method_code'] !== 'cash' && ! $looked_up): ?>
                             <!-- the customer says they paid: the shop checks it and marks it received -->
-                            <form class="mt-4" method="post" action="<?= esc(base_url(rawurlencode($business_slug) . '/payment/' . rawurlencode($order['number']) . '/report'), 'attr') ?>" enctype="multipart/form-data">
+                            <form class="mt-4" method="post" action="<?= esc(locale_url(rawurlencode($business_slug) . '/payment/' . rawurlencode($order['number']) . '/report'), 'attr') ?>" enctype="multipart/form-data">
                                 <?= csrf_field() ?>
                                 <h5><?= lang('Business.payment.paid-title') ?></h5>
                                 <p class="note"><?= lang('Business.payment.paid-help') ?></p>
@@ -140,7 +140,7 @@ $status   = ['P' => ['warning', 'hourglass-split'], 'C' => ['success', 'check-ci
                     </div>
                     <a href="<?= esc($home_url, 'attr') ?>" class="btn btn-outline-secondary mt-3"><i class="bi bi-arrow-left"></i> <?= lang('Business.payment.continue') ?></a>
                     <?php if ($looked_up): ?>
-                        <a href="<?= esc(base_url(rawurlencode($business_slug) . '/check-order-status'), 'attr') ?>" class="btn btn-outline-secondary mt-3 ms-2"><i class="bi bi-search"></i> <?= lang('Business.order-status.another') ?></a>
+                        <a href="<?= esc(locale_url(rawurlencode($business_slug) . '/check-order-status'), 'attr') ?>" class="btn btn-outline-secondary mt-3 ms-2"><i class="bi bi-search"></i> <?= lang('Business.order-status.another') ?></a>
                     <?php endif ?>
                 </div>
             </div>

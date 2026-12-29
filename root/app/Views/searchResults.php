@@ -37,7 +37,7 @@ $maxTags = 4;
         <div class="container">
             <nav class="breadcrumbs">
                 <ol>
-                    <li><a href="<?= esc(base_url(), 'attr') ?>"><?= lang('System.page.home') ?></a></li>
+                    <li><a href="<?= esc(locale_url(), 'attr') ?>"><?= lang('System.page.home') ?></a></li>
                     <li class="current"><?= lang('System.page.search') ?></li>
                 </ol>
             </nav>
@@ -45,7 +45,7 @@ $maxTags = 4;
             <?php if ($businesses !== []): ?>
                 <p class="found"><?= esc(lang('System.search.count', [(int) $results['total']])) ?></p>
             <?php endif ?>
-            <form action="<?= esc(base_url('search'), 'attr') ?>" method="get" role="search">
+            <form action="<?= esc(locale_url('search'), 'attr') ?>" method="get" role="search">
                 <i class="bi bi-search" aria-hidden="true"></i>
                 <input type="search" name="q" value="<?= esc($search_query, 'attr') ?>" maxlength="100" required
                        placeholder="<?= esc(lang('System.search.placeholder'), 'attr') ?>" aria-label="<?= esc(lang('System.search.label'), 'attr') ?>">
@@ -79,7 +79,7 @@ $maxTags = 4;
                         $count   = (int) ($business['rating']['count'] ?? 0);
                         ?>
                         <div class="<?= $column ?>">
-                            <a class="result-card" href="<?= esc(base_url(rawurlencode((string) $business['slug'])), 'attr') ?>">
+                            <a class="result-card" href="<?= esc(locale_url(rawurlencode((string) $business['slug'])), 'attr') ?>">
                                 <span class="result-logo" aria-hidden="true">
                                     <?php if (preg_match('#^https?://#i', $logoUrl)): ?>
                                         <img src="<?= esc($logoUrl, 'attr') ?>" alt="" loading="lazy">

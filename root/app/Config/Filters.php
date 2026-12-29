@@ -2,7 +2,6 @@
 
 namespace Config;
 
-use App\Filters\LocaleFilter;
 use App\Filters\SecurityHeaders as AppSecurityHeaders;
 use CodeIgniter\Config\Filters as BaseFilters;
 use CodeIgniter\Filters\Cors;
@@ -36,7 +35,6 @@ class Filters extends BaseFilters
         'forcehttps'    => ForceHTTPS::class,
         'pagecache'     => PageCache::class,
         'performance'   => PerformanceMetrics::class,
-        'locale'        => LocaleFilter::class,
         'appheaders'    => AppSecurityHeaders::class,
     ];
 
@@ -76,7 +74,6 @@ class Filters extends BaseFilters
      */
     public array $globals = [
         'before' => [
-            'locale',
             // 'honeypot',
             'csrf',
             // 'invalidchars',

@@ -31,7 +31,7 @@ $text       = static fn (string $slot): string => (string) ($texts[$slot] ?? '')
                 <p class="hero-paragraph"><?= nl2br(esc($text('paragraph'))) ?></p>
             <?php endif ?>
             <?php if ($text('button_label') !== ''): ?>
-                <a href="<?= esc(base_url($business_slug . '/home'), 'attr') ?>" class="hero-button"><?= esc($text('button_label')) ?></a>
+                <a href="<?= esc(locale_url($business_slug . '/home'), 'attr') ?>" class="hero-button"><?= esc($text('button_label')) ?></a>
             <?php endif ?>
         </div>
     </div>

@@ -100,7 +100,7 @@ $gallery = 'portfolio-' . $section['public_id'];
                     </div>
                     <?php if ($text('cta_button_label') !== ''): ?>
                         <div class="col-lg-4 text-lg-end">
-                            <a href="<?= esc(base_url($business_slug . '/contact-us'), 'attr') ?>" class="btn-primary"><?= esc($text('cta_button_label')) ?></a>
+                            <a href="<?= esc(locale_url($business_slug . '/contact-us'), 'attr') ?>" class="btn-primary"><?= esc($text('cta_button_label')) ?></a>
                         </div>
                     <?php endif ?>
                 </div>

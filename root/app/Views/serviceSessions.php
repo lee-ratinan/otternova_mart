@@ -21,8 +21,8 @@
 $this->extend('_layout_otternova');
 
 $business  = $site['business'];
-$cartUrl   = base_url(rawurlencode($business['slug']) . '/add-to-cart');
-$searchUrl = base_url(rawurlencode($business['slug']) . '/search-sessions');
+$cartUrl   = locale_url(rawurlencode($business['slug']) . '/add-to-cart');
+$searchUrl = locale_url(rawurlencode($business['slug']) . '/search-sessions');
 $initial   = static fn (string $name): string => mb_strtoupper(mb_substr($name, 0, 1));
 $filtered  = $store !== null || $chosen_staff !== null || $date_from !== null || $date_to !== null;
 ?>
