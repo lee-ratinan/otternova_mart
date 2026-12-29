@@ -23,7 +23,7 @@ $faviconUrl = isset($logo['url']) && $logo['shape'] === 'S' ? $logo['url'] : ass
 $hasHero     = array_filter($sections ?? [], static fn (array $section): bool => str_starts_with((string) ($section['view'] ?? ''), 'sections/hero')) !== [];
 $siteNameTag = $hasHero ? 'span' : 'h1';
 $description = trim((string) ($meta_description ?? ''));
-$canonical   = current_url() . (is_string(service('request')->getGet('hl')) ? '?hl=' . rawurlencode($locale) : '');
+$canonical   = current_url();
 ?>
 <!DOCTYPE html>
 <html lang="<?= esc($locale, 'attr') ?>">
@@ -178,7 +178,7 @@ $canonical   = current_url() . (is_string(service('request')->getGet('hl')) ? '?
 helper(['html', 'list']); // formatPhoneNumber(), socialLinksOf(), listSupportedSubdivisions()
 $footerBusiness = is_array($site['business'] ?? null) ? $site['business'] : [];
 $footerHomeUrl  = $menu[0]['url'] ?? $system_home_url;
-$footerSlugUrl  = static fn (string $path): string => base_url(rawurlencode($business_slug) . '/' . $path);
+$footerSlugUrl  = static fn (string $path): string => locale_url(rawurlencode($business_slug) . '/' . $path);
 $contact        = is_array($footerBusiness['contact'] ?? null) ? $footerBusiness['contact'] : [];
 $contactValue   = static fn (string $key): string => trim((string) ($contact[$key] ?? ''));
 $subdivision    = $contactValue('subdivision_code');
@@ -230,7 +230,7 @@ $socialLinks  = socialLinksOf($site);
                                 <i class="bi bi-translate" aria-hidden="true"></i>
                                 <?php foreach ($languages as $langRow): ?>
                                     <?php $isCurrent = ($langRow['code'] ?? '') === $locale; ?>
-                                    <a href="?hl=<?= esc(rawurlencode((string) ($langRow['code'] ?? '')), 'attr') ?>" lang="<?= esc($langRow['code'] ?? '', 'attr') ?>" hreflang="<?= esc($langRow['code'] ?? '', 'attr') ?>"<?= $isCurrent ? ' class="active" aria-current="true"' : '' ?>><?= esc($langRow['name'] ?? $langRow['code'] ?? '') ?></a>
+                                    <a href="<?= esc(locale_switch_url((string) ($langRow['code'] ?? '')), 'attr') ?>" lang="<?= esc($langRow['code'] ?? '', 'attr') ?>" hreflang="<?= esc($langRow['code'] ?? '', 'attr') ?>"<?= $isCurrent ? ' class="active" aria-current="true"' : '' ?>><?= esc($langRow['name'] ?? $langRow['code'] ?? '') ?></a>
                                 <?php endforeach ?>
                             </nav>
                         <?php endif ?>
@@ -304,7 +304,7 @@ $socialLinks  = socialLinksOf($site);
                 <p class="copyright mb-0">© <?= date('Y') ?> <strong><?= esc($business_name) ?></strong>. <?= lang('Business.footer.rights') ?></p>
                 <div class="legal-links">
                     <a href="<?= esc($footerSlugUrl('report'), 'attr') ?>" rel="nofollow"><?= lang('Business.report-page.report-business') ?></a>
-                    <a href="<?= esc(base_url(), 'attr') ?>" class="powered-by"><?= lang('Business.footer.powered-by', [lang('System.site-title')]) ?></a>
+                    <a href="<?= esc(locale_url(), 'attr') ?>" class="powered-by"><?= lang('Business.footer.powered-by', [lang('System.site-title')]) ?></a>
                 </div>
             </div>
         </div>
@@ -326,7 +326,7 @@ $socialLinks  = socialLinksOf($site);
 <!-- Main JS File -->
 <script src="<?= assets_url('themes/mart-sites/js/main.js') ?>"></script>
 <?php if ($preview === null): ?>
-<script><?= view('scripts/promotion', ['url' => base_url('_/promotion/' . rawurlencode($business_slug))]) ?></script>
+<script><?= view('scripts/promotion', ['url' => locale_url('_/promotion/' . rawurlencode($business_slug))]) ?></script>
 <?php endif ?>
 </body>
 </html>

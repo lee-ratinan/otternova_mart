@@ -3,10 +3,35 @@
 namespace App\Controllers;
 
 use CodeIgniter\Exceptions\PageNotFoundException;
+use CodeIgniter\HTTP\RedirectResponse;
 use CodeIgniter\HTTP\ResponseInterface;
 
 class Home extends BaseController
 {
+
+    /**
+     * An address without a language: on to the same page under one, the ?hl= of an old link, else the browser's
+     * (Accept-Language, else the default). A locale in the wrong case (/en-us/...) is put right.
+     * @return RedirectResponse
+     */
+    public function toLocale(): RedirectResponse
+    {
+        $supported = config('App')->supportedLocales;
+        $supported = array_combine(array_map('strtolower', $supported), $supported);
+        $path      = uri_string();
+        $query     = $this->request->getGet() ?? [];
+        $picked    = is_string($query['hl'] ?? null) ? $supported[strtolower($query['hl'])] ?? null : null;
+        unset($query['hl']);
+
+        $parts = explode('/', $path, 2);
+        if (isset($supported[strtolower($parts[0])])) {
+            $picked = $supported[strtolower($parts[0])];
+            $path   = $parts[1] ?? '';
+        }
+
+        // a 302, and no-store as the framework's responses are: where it goes depends on the visitor
+        return redirect()->to(locale_url($path, $picked) . ($query === [] ? '' : '?' . http_build_query($query)));
+    }
 
     /**
      * The <meta> description and keywords of the mart's own pages, the same on each, in the page's language
@@ -90,7 +115,7 @@ class Home extends BaseController
             'search_query'     => $q,
             'results'          => $results,
             'failed'           => $failed,
-            'page_url'         => static fn (int $n): string => base_url('search') . '?' . http_build_query(['q' => $q] + ($n > 1 ? ['page' => $n] : [])),
+            'page_url'         => static fn (int $n): string => locale_url('search') . '?' . http_build_query(['q' => $q] + ($n > 1 ? ['page' => $n] : [])),
         ]);
     }
 

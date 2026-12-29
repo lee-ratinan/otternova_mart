@@ -5,6 +5,7 @@ namespace App\Controllers;
 use App\Libraries\Terms;
 use App\Exceptions\ShopClosedException;
 use CodeIgniter\Exceptions\PageNotFoundException;
+use CodeIgniter\HTTP\Exceptions\RedirectException;
 use CodeIgniter\HTTP\RedirectResponse;
 use CodeIgniter\HTTP\ResponseInterface;
 use NumberFormatter;
@@ -70,7 +71,7 @@ class Business extends BaseController
         $data     = $body['data'];
         $artifact = $data['artifact'];
         if ($artifact['type'] === 'S') {
-            return redirect()->to(base_url(rawurlencode($businessSlug) . '/service/' . rawurlencode($artifact['public_id'])), 301);
+            return redirect()->to(locale_url(rawurlencode($businessSlug) . '/service/' . rawurlencode($artifact['public_id'])), 301);
         }
         $currency = (string) $site['business']['currency_code'];
         $variants = $this->productVariants($data, $currency, $locale);
@@ -90,8 +91,8 @@ class Business extends BaseController
             'options'          => $data['options'],
             'variants'         => $variants,
             'reviews'          => array_map(fn (array $review): array => $review + ['date' => $this->date((string) $review['created_at'], $locale)], $data['reviews']),
-            'add_to_cart_url'  => base_url(rawurlencode($businessSlug) . '/add-to-cart'),
-            'checkout_url'     => base_url(rawurlencode($businessSlug) . '/checkout'),
+            'add_to_cart_url'  => locale_url(rawurlencode($businessSlug) . '/add-to-cart'),
+            'checkout_url'     => locale_url(rawurlencode($businessSlug) . '/checkout'),
         ]);
     }
 
@@ -118,7 +119,7 @@ class Business extends BaseController
         $data     = $body['data'];
         $artifact = $data['artifact'];
         if ($artifact['type'] !== 'S') {
-            return redirect()->to(base_url(rawurlencode($businessSlug) . '/product/' . rawurlencode($artifact['public_id'])), 301);
+            return redirect()->to(locale_url(rawurlencode($businessSlug) . '/product/' . rawurlencode($artifact['public_id'])), 301);
         }
         $currency = (string) $site['business']['currency_code'];
         $variants = $this->serviceVariants($businessSlug, $data, $currency, $locale);
@@ -197,7 +198,7 @@ class Business extends BaseController
         $chosen  = isset($query['staff'], $staff[$query['staff']]) ? $staff[$query['staff']] : null;
         $filters = ['variant' => $variant['public_id'], 'store' => $store['public_id'] ?? null, 'staff' => $chosen['public_id'] ?? null,
             'date_from' => $query['date_from'] ?? null, 'date_to' => $query['date_to'] ?? null];
-        $url     = static fn (array $change): string => base_url(rawurlencode($businessSlug) . '/search-sessions') . '?'
+        $url     = static fn (array $change): string => locale_url(rawurlencode($businessSlug) . '/search-sessions') . '?'
             . http_build_query(array_filter(array_merge($filters, $change), static fn ($value): bool => $value !== null && $value !== ''));
         $price   = $variant['price'] ?? null;
         $details = [];
@@ -231,7 +232,7 @@ class Business extends BaseController
             ];
         }
 
-        $serviceUrl = base_url(rawurlencode($businessSlug) . '/service/' . rawurlencode($service['public_id']));
+        $serviceUrl = locale_url(rawurlencode($businessSlug) . '/service/' . rawurlencode($service['public_id']));
 
         return view('serviceSessions', $this->layout($site, $businessSlug, $locale) + [
             'noindex'          => true, // a step of an order or a form, not a page for search engines
@@ -320,7 +321,7 @@ class Business extends BaseController
         $store   = $stores[$data['store']] ?? null;
         $chosen  = isset($query['staff'], $staff[$query['staff']]) ? $staff[$query['staff']] : null;
         $filters = ['variant' => $variant['public_id'], 'store' => $data['store'], 'date' => $data['date'], 'staff' => $chosen['public_id'] ?? null];
-        $url     = static fn (array $change): string => base_url(rawurlencode($businessSlug) . '/search-slots') . '?'
+        $url     = static fn (array $change): string => locale_url(rawurlencode($businessSlug) . '/search-slots') . '?'
             . http_build_query(array_filter(array_merge($filters, $change), static fn ($value): bool => $value !== null && $value !== ''));
         $price   = $variant['price'] ?? null;
         $details = [lang('Business.service.minutes', [(int) $variant['duration_minutes']])];
@@ -340,7 +341,7 @@ class Business extends BaseController
             ];
         }
 
-        $serviceUrl = base_url(rawurlencode($businessSlug) . '/service/' . rawurlencode($service['public_id']));
+        $serviceUrl = locale_url(rawurlencode($businessSlug) . '/service/' . rawurlencode($service['public_id']));
 
         return view('serviceSlots', $this->layout($site, $businessSlug, $locale) + [
             'noindex'          => true, // a step of an order or a form, not a page for search engines
@@ -389,7 +390,7 @@ class Business extends BaseController
         $locale   = $this->request->getLocale();
         $site     = $this->site($businessSlug, $locale);
         $currency = (string) $site['business']['currency_code'];
-        $base     = base_url(rawurlencode($businessSlug));
+        $base     = locale_url(rawurlencode($businessSlug));
 
         return view('cart', $this->layout($site, $businessSlug, $locale) + [
             'noindex'          => true, // a step of an order or a form, not a page for search engines
@@ -1332,7 +1333,7 @@ class Business extends BaseController
         ]];
 
         return $this->cartAnswer($businessSlug, $site, lang('Business.cart.added'), $lines[$index],
-            $buy ? base_url(rawurlencode($businessSlug) . '/checkout') : null, [$event]);
+            $buy ? locale_url(rawurlencode($businessSlug) . '/checkout') : null, [$event]);
     }
 
     /**
@@ -1640,11 +1641,13 @@ class Business extends BaseController
      * v1/mart/site for the business, which every page needs for its layout. While the business is closed on the mart
      * (business.is_open false), a shop page gets the "not open yet" page instead; the pages of orders placed already
      * (their payment, status and history) and the Client app's design preview pass $evenClosed, and still work.
+     * A page asked for in a language the business does not have is sent on to the same page in its first one.
      * @param string $businessSlug
      * @param string $locale
      * @param bool   $evenClosed  the page is shown while the business is closed too
      * @return array
      * @throws PageNotFoundException When there is no such business
+     * @throws RedirectException     When it does not have the language $locale
      * @throws ShopClosedException   When it is closed and the page is not one of $evenClosed
      */
     private function site(string $businessSlug, string $locale, bool $evenClosed = false): array
@@ -1657,6 +1660,11 @@ class Business extends BaseController
             throw new RuntimeException(lang('Business.load-failed'));
         }
         $site = $body['data'];
+        // only the ones the mart has too: another could not be in an address. A form sent (POST) is never sent on.
+        $languages = array_values(array_intersect(array_column((array) ($site['languages'] ?? []), 'code'), config('App')->supportedLocales));
+        if ($languages !== [] && ! in_array($locale, $languages, true) && $this->request->is('get')) {
+            throw new RedirectException(redirect()->to(locale_switch_url($languages[0])));
+        }
         // the last resort of every page's <meta> description: what the business says of itself, when its website
         // settings have no description
         if (trim((string) ($site['meta']['description'] ?? '')) === '') {
@@ -1725,7 +1733,7 @@ class Business extends BaseController
      */
     private function cartFlyout(string $businessSlug, string $currency, string $locale): array
     {
-        $base = base_url(rawurlencode($businessSlug));
+        $base = locale_url(rawurlencode($businessSlug));
 
         return [
             'lines'   => $this->cartViews($businessSlug, $currency, $locale),
@@ -1793,7 +1801,7 @@ class Business extends BaseController
                 'save'         => $onSale ? lang('Business.service.save', [$this->money($compare - $active, $currency, $locale)]) : null,
                 'discount'     => $onSale ? (int) round(100 * ($compare - $active) / $compare) : null,
                 'details'      => $details,
-                'search_url'   => base_url(rawurlencode($businessSlug) . '/' . ($group ? 'search-sessions' : 'search-slots')) . '?variant=' . rawurlencode($variant['public_id']),
+                'search_url'   => locale_url(rawurlencode($businessSlug) . '/' . ($group ? 'search-sessions' : 'search-slots')) . '?variant=' . rawurlencode($variant['public_id']),
                 'search_label' => lang($group ? 'Business.service.search-sessions' : 'Business.service.search-slots'),
                 'image'        => $images[$variant['public_id']] ?? null,
             ];
@@ -1950,7 +1958,7 @@ class Business extends BaseController
             'variant'  => $variantId,
             'name'     => $data['artifact']['name'],
             'image'    => $image ?? $data['images'][0]['url'] ?? $data['artifact']['cover_url'] ?? null,
-            'url'      => base_url(rawurlencode($businessSlug) . '/product/' . rawurlencode($data['artifact']['public_id'])),
+            'url'      => locale_url(rawurlencode($businessSlug) . '/product/' . rawurlencode($data['artifact']['public_id'])),
             'tags'     => $tags,
             'price'    => $variant['price']['active'],
             'compare'  => $variant['price']['compare'],
@@ -2019,7 +2027,7 @@ class Business extends BaseController
             'variant'      => $variantId,
             'name'         => $service['name'],
             'image'        => $service['cover_url'] ?? null,
-            'url'          => base_url(rawurlencode($businessSlug) . '/service/' . rawurlencode($service['public_id'])),
+            'url'          => locale_url(rawurlencode($businessSlug) . '/service/' . rawurlencode($service['public_id'])),
             'tags'         => array_values(array_filter([
                 $service['variant']['label'] ?? '',
                 $store === null ? '' : $store['name'],
@@ -2070,7 +2078,7 @@ class Business extends BaseController
             'variant'      => $variantId,
             'name'         => $service['name'],
             'image'        => $service['cover_url'] ?? null,
-            'url'          => base_url(rawurlencode($businessSlug) . '/service/' . rawurlencode($service['public_id'])),
+            'url'          => locale_url(rawurlencode($businessSlug) . '/service/' . rawurlencode($service['public_id'])),
             'tags'         => array_values(array_filter([
                 $service['variant']['label'] ?? '',
                 (string) $session['name'],
@@ -2357,7 +2365,7 @@ class Business extends BaseController
             ]);
         }
 
-        return redirect()->to($redirect ?? base_url(rawurlencode($businessSlug) . '/cart'))->with('cart_message', $message)->with('tracker_events', $events);
+        return redirect()->to($redirect ?? locale_url(rawurlencode($businessSlug) . '/cart'))->with('cart_message', $message)->with('tracker_events', $events);
     }
 
     /**
@@ -2382,7 +2390,7 @@ class Business extends BaseController
 
         // back to the page the form was on, when it is one of this site's
         $referrer = $this->request->getServer('HTTP_REFERER');
-        $back     = is_string($referrer) && str_starts_with($referrer, base_url()) ? $referrer : base_url(rawurlencode($businessSlug) . '/cart');
+        $back     = is_string($referrer) && str_starts_with($referrer, base_url()) ? $referrer : locale_url(rawurlencode($businessSlug) . '/cart');
 
         return redirect()->to($back)->with('cart_error', $message);
     }
@@ -2420,7 +2428,7 @@ class Business extends BaseController
 
         return [
             'public_id'    => $card['public_id'],
-            'url'          => base_url(rawurlencode($businessSlug) . '/' . ($card['type'] === 'S' ? 'service' : 'product') . '/' . rawurlencode($card['public_id'])),
+            'url'          => locale_url(rawurlencode($businessSlug) . '/' . ($card['type'] === 'S' ? 'service' : 'product') . '/' . rawurlencode($card['public_id'])),
             'name'         => $card['name'],
             'category'     => $card['category']['name'] ?? null,
             'image'        => $card['cover_url'],
@@ -2807,7 +2815,7 @@ class Business extends BaseController
     /** A page of the business */
     private function businessUrl(string $businessSlug, string $path): string
     {
-        return base_url(rawurlencode($businessSlug) . ($path === '' ? '' : '/' . $path));
+        return locale_url(rawurlencode($businessSlug) . ($path === '' ? '' : '/' . $path));
     }
 
     /**

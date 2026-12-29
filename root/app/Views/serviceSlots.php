@@ -24,7 +24,7 @@ $this->extend('_layout_otternova');
 helper('html'); // formatPhoneNumber()
 
 $business = $site['business'];
-$cartUrl  = base_url(rawurlencode($business['slug']) . '/add-to-cart');
+$cartUrl  = locale_url(rawurlencode($business['slug']) . '/add-to-cart');
 $initial  = static fn (string $name): string => mb_strtoupper(mb_substr($name, 0, 1));
 $names    = static fn (array $people): string => implode(', ', array_column($people, 'name'));
 ?>
@@ -80,7 +80,7 @@ $names    = static fn (array $people): string => implode(', ', array_column($peo
 
                         <?php if ($store !== null): ?>
                             <!-- Where, who and when -->
-                            <form method="get" action="<?= esc(base_url(rawurlencode($business['slug']) . '/search-slots'), 'attr') ?>" id="slot-filters" class="row g-3 mb-3">
+                            <form method="get" action="<?= esc(locale_url(rawurlencode($business['slug']) . '/search-slots'), 'attr') ?>" id="slot-filters" class="row g-3 mb-3">
                                 <input type="hidden" name="variant" value="<?= esc($variant['public_id'], 'attr') ?>">
                                 <input type="hidden" name="date" value="<?= esc((string) $date, 'attr') ?>">
 

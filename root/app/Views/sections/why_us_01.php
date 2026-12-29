@@ -131,10 +131,10 @@ $hasCapable   = $text('capabilities_title') !== '' || $text('capabilities_text')
                             <?php if ($hasButtons): ?>
                                 <div class="cta-buttons">
                                     <?php if ($text('button_label') !== ''): ?>
-                                        <a href="<?= esc(base_url($business_slug . '/home'), 'attr') ?>" class="btn btn-primary"><?= esc($text('button_label')) ?></a>
+                                        <a href="<?= esc(locale_url($business_slug . '/home'), 'attr') ?>" class="btn btn-primary"><?= esc($text('button_label')) ?></a>
                                     <?php endif ?>
                                     <?php if ($text('button_2_label') !== ''): ?>
-                                        <a href="<?= esc(base_url($business_slug . '/contact-us'), 'attr') ?>" class="btn btn-secondary"><?= esc($text('button_2_label')) ?></a>
+                                        <a href="<?= esc(locale_url($business_slug . '/contact-us'), 'attr') ?>" class="btn btn-secondary"><?= esc($text('button_2_label')) ?></a>
                                     <?php endif ?>
                                 </div>
                             <?php endif ?>

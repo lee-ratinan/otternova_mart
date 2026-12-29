@@ -19,7 +19,7 @@
 $texts    = $section['texts'] ?? [];
 $text     = static fn (string $slot): string => (string) ($texts[$slot] ?? '');
 $lines    = static fn (string $slot): array => array_values(array_filter(array_map('trim', preg_split('/\R/u', $text($slot))), static fn (string $line): bool => $line !== ''));
-$shopUrl  = base_url($business_slug . '/home');
+$shopUrl  = locale_url($business_slug . '/home');
 $icons    = [1 => 'bi-star', 2 => 'bi-heart', 3 => 'bi-gem', 4 => 'bi-bag-check', 5 => 'bi-lightning-charge', 6 => 'bi-shield-check'];
 $services = [];
 foreach ($icons as $n => $icon) {
@@ -105,7 +105,7 @@ $hasCta = $text('cta_title') !== '' || $text('cta_text') !== '' || $text('cta_bu
                             <a href="<?= esc($shopUrl, 'attr') ?>" class="btn-primary"><?= esc($text('cta_button_label')) ?> <i class="bi bi-arrow-right"></i></a>
                         <?php endif ?>
                         <?php if ($text('cta_button_2_label') !== ''): ?>
-                            <a href="<?= esc(base_url($business_slug . '/contact-us'), 'attr') ?>" class="btn-secondary"><?= esc($text('cta_button_2_label')) ?></a>
+                            <a href="<?= esc(locale_url($business_slug . '/contact-us'), 'attr') ?>" class="btn-secondary"><?= esc($text('cta_button_2_label')) ?></a>
                         <?php endif ?>
                     </div>
                 </div>

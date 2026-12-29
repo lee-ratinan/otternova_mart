@@ -20,7 +20,7 @@ $inStock  = array_values(array_filter($variants, static fn (array $variant): boo
 $chosen   = $inStock[0] ?? $variants[0] ?? null;
 $rating   = (float) $artifact['rating']['average'];
 $ratings  = (int) $artifact['rating']['count'];
-$cartUrl  = base_url(rawurlencode($business['slug']) . '/cart');
+$cartUrl  = locale_url(rawurlencode($business['slug']) . '/cart');
 $noImage  = 'data:image/svg+xml,' . rawurlencode('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 4 3"><rect width="4" height="3" fill="#e9ecef"/></svg>');
 $valueOf  = static function (array $variant, string $optionId): ?string {
     return $variant['values'][$optionId] ?? null;
@@ -316,7 +316,7 @@ $stars = static function (float $average): string {
 
             <?php // a visitor may report it to OtterNova; see Business::report() ?>
             <div class="text-end mt-4">
-                <a class="small text-muted" href="<?= esc(base_url(rawurlencode($business_slug) . '/report?item=' . rawurlencode($artifact['public_id'])), 'attr') ?>" rel="nofollow">
+                <a class="small text-muted" href="<?= esc(locale_url(rawurlencode($business_slug) . '/report?item=' . rawurlencode($artifact['public_id'])), 'attr') ?>" rel="nofollow">
                     <i class="bi bi-flag"></i> <?= lang('Business.report-page.report-product') ?></a>
             </div>
 

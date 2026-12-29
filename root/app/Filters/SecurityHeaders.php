@@ -10,7 +10,7 @@ use CodeIgniter\HTTP\ResponseInterface;
  * The security headers of every page (OWASP Secure Headers): no framing by other sites (clickjacking), no MIME
  * sniffing, a referrer of the origin only to other sites, and no camera, microphone or location for any page.
  *
- * A design preview (/{business}/design-preview/{code}) is framed by the Client app (LINK_CLIENT), so that one may be
+ * A design preview (/{locale}/{business}/design-preview/{code}) is framed by the Client app (LINK_CLIENT), so that one may be
  * framed by it too. A header a controller set itself (noStore()'s Referrer-Policy) is kept.
  */
 class SecurityHeaders implements FilterInterface
@@ -23,7 +23,7 @@ class SecurityHeaders implements FilterInterface
     public function after(RequestInterface $request, ResponseInterface $response, $arguments = null)
     {
         $framers = "'self'";
-        if (preg_match('#^[^/]+/design-preview/[^/]+$#', trim($request->getUri()->getPath(), '/')) === 1) {
+        if (preg_match('#^[^/]+/[^/]+/design-preview/[^/]+$#', trim($request->getUri()->getPath(), '/')) === 1) {
             $client = self::origin((string) getenv('LINK_CLIENT'));
             if ($client !== null) {
                 $framers .= ' ' . $client;
