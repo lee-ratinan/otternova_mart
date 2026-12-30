@@ -16,6 +16,7 @@
  * @var string      $system_home_name 'Catalog' beside the business's own home page, else 'Home'
  * @var string      $business_slug
  * @var array       $site             v1/mart/site: business {name, slogan, description, contact, country_code, shows_staff}, languages
+ * @var array|null  $structured_data  the page's schema.org JSON-LD
  * @var string|null $preview          'page' (a preview link) or 'design' (a design with sample texts), else null
  */
 $faviconUrl = isset($logo['url']) && $logo['shape'] === 'S' ? $logo['url'] : assets_url('img/logo.webp');
@@ -50,6 +51,10 @@ $canonical   = current_url();
     <meta property="og:url" content="<?= esc($canonical, 'attr') ?>">
     <meta property="og:image" content="<?= esc($logo['url'] ?? assets_url('img/logo.webp'), 'attr') ?>">
     <meta name="twitter:card" content="summary">
+    <?php if ($preview === null && ! empty($structured_data)): ?>
+    <!-- For search engines (schema.org) -->
+    <script type="application/ld+json"><?= json_encode($structured_data, JSON_HEX_TAG | JSON_HEX_AMP | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) ?></script>
+    <?php endif ?>
     <!-- Favicons -->
     <link href="<?= esc($faviconUrl, 'attr') ?>" rel="icon">
     <link href="<?= esc($faviconUrl, 'attr') ?>" rel="apple-touch-icon">

@@ -46,6 +46,7 @@ class Business extends BaseController
             'hero_tiles'       => $this->heroTiles($featured),
             'carousel'         => $this->unique(array_merge($featured['best_sellers'], $featured['trending'], $featured['highest_rated'])),
             'indicators'       => $this->indicators($business, $locale),
+            'structured_data'  => $this->schemaGraph($this->businessSchema($site)),
         ]);
     }
 
@@ -76,6 +77,7 @@ class Business extends BaseController
         $currency = (string) $site['business']['currency_code'];
         $variants = $this->productVariants($data, $currency, $locale);
         $plain    = trim(preg_replace('/\s+/u', ' ', (string) ($artifact['description'] ?? '')));
+        $crumbs   = $this->breadcrumbs($businessSlug, $locale, [['name' => $artifact['name']]]);
 
         return view('productInfo', $this->layout($site, $businessSlug, $locale) + [
             'page_title'       => $artifact['name'],
@@ -84,7 +86,8 @@ class Business extends BaseController
             'meta_keywords'    => $site['meta']['keywords'],
             'site'             => $site,
             'artifact'         => $artifact,
-            'breadcrumbs'      => $this->breadcrumbs($businessSlug, $locale, [['name' => $artifact['name']]]),
+            'breadcrumbs'      => $crumbs,
+            'structured_data'  => $this->productSchema($site['business'], $data, $variants, $plain, $crumbs),
             'summary'          => mb_strlen($plain) > self::SUMMARY_LENGTH ? mb_strimwidth($plain, 0, self::SUMMARY_LENGTH, '…') : $plain,
             'summary_cut'      => mb_strlen($plain) > self::SUMMARY_LENGTH,
             'images'           => $data['images'],
@@ -124,6 +127,7 @@ class Business extends BaseController
         $currency = (string) $site['business']['currency_code'];
         $variants = $this->serviceVariants($businessSlug, $data, $currency, $locale);
         $plain    = trim(preg_replace('/\s+/u', ' ', (string) ($artifact['description'] ?? '')));
+        $crumbs   = $this->breadcrumbs($businessSlug, $locale, [['name' => $artifact['name']]]);
 
         return view('serviceInfo', $this->layout($site, $businessSlug, $locale) + [
             'page_title'       => $artifact['name'],
@@ -132,7 +136,8 @@ class Business extends BaseController
             'meta_keywords'    => $site['meta']['keywords'],
             'site'             => $site,
             'artifact'         => $artifact,
-            'breadcrumbs'      => $this->breadcrumbs($businessSlug, $locale, [['name' => $artifact['name']]]),
+            'breadcrumbs'      => $crumbs,
+            'structured_data'  => $this->serviceSchema($site['business'], $data, $variants, $plain, $crumbs),
             'summary'          => mb_strlen($plain) > self::SUMMARY_LENGTH ? mb_strimwidth($plain, 0, self::SUMMARY_LENGTH, '…') : $plain,
             'summary_cut'      => mb_strlen($plain) > self::SUMMARY_LENGTH,
             'images'           => $data['images'],
@@ -618,11 +623,9 @@ class Business extends BaseController
         $site     = $this->site($businessSlug, $locale);
         $country  = (string) $site['business']['country_code'];
         $contact  = is_array($site['business']['contact'] ?? null) ? $site['business']['contact'] : [];
-        $website  = trim((string) ($contact['website'] ?? ''));
-        if ($website !== '' && ! preg_match('#^https?://#i', $website)) {
-            $website = 'https://' . $website;
-        }
-        $stores = array_map(function (array $store) use ($country): array {
+        $website  = $this->websiteUrl($contact);
+        $crumbs   = $this->breadcrumbs($businessSlug, $locale, [['name' => lang('Business.contact-page.title')]]);
+        $stores   = array_map(function (array $store) use ($country): array {
             $lines = $this->addressLines($store, $country);
 
             return [
@@ -638,7 +641,8 @@ class Business extends BaseController
 
         return view('contactUs', $this->layout($site, $businessSlug, $locale) + [
             'page_title'       => lang('Business.contact-page.title'),
-            'breadcrumbs'      => $this->breadcrumbs($businessSlug, $locale, [['name' => lang('Business.contact-page.title')]]),
+            'breadcrumbs'      => $crumbs,
+            'structured_data'  => $this->schemaGraph($this->businessSchema($site, true), $crumbs),
             'business_name'    => $site['business']['name'],
             'meta_description' => $site['meta']['description'],
             'meta_keywords'    => $site['meta']['keywords'],
@@ -647,7 +651,7 @@ class Business extends BaseController
             'business_contact' => [
                 'phone'   => $this->phone($contact['phone_number'] ?? null),
                 'email'   => trim((string) ($contact['email_address'] ?? '')),
-                'website' => $website === '' ? null : ['url' => $website, 'label' => preg_replace('#^https?://(www\.)?#i', '', rtrim($website, '/'))],
+                'website' => $website === null ? null : ['url' => $website, 'label' => preg_replace('#^https?://(www\.)?#i', '', rtrim($website, '/'))],
             ],
             'stores'           => $stores,
             'contact_form'     => $this->contactForm($businessSlug),
@@ -1221,6 +1225,7 @@ class Business extends BaseController
             'menu'             => $menu,
             'sections'         => $this->drawable((array) ($data['sections'] ?? [])),
             'preview'          => ($page['preview'] ?? false) ? 'page' : null,
+            'structured_data'  => $isHome ? $this->schemaGraph($this->businessSchema($site)) : null,
             'system_home_url'  => $this->businessUrl($businessSlug, 'home'),
             'system_home_name' => lang($hasOwnHome ? 'Business.customized.catalog' : 'Business.home'),
         ]);
@@ -1880,6 +1885,193 @@ class Business extends BaseController
                 'image'        => $images[$variant['public_id']] ?? null,
             ];
         }, $data['variants']);
+    }
+
+    /**
+     * A product's page for search engines (schema.org, as JSON-LD): the product and its breadcrumbs. One variant is a
+     * Product; several are a ProductGroup with a Product each. The price is the one the page shows, and says whether
+     * tax is in it; without ratings there is no rating, and without variants, nothing to sell, no product.
+     * @param array       $business v1/mart/site's
+     * @param array       $data     v1/mart/artifact
+     * @param list<array> $variants productVariants() of $data
+     * @param string      $plain    the description as plain text
+     * @param list<array> $crumbs   breadcrumbs()
+     * @return array
+     */
+    private function productSchema(array $business, array $data, array $variants, string $plain, array $crumbs): array
+    {
+        $artifact = $data['artifact'];
+        $url      = $this->businessUrl((string) $business['slug'], 'product/' . rawurlencode($artifact['public_id']));
+        if ($variants === []) {
+            return $this->schemaGraph(null, $crumbs);
+        }
+
+        $offer  = fn (array $variant, ?int $stock): array => $this->offerSchema($business, $artifact, $variant, $url)
+            + ['availability' => 'https://schema.org/' . ($stock === 0 ? 'OutOfStock' : 'InStock')];
+        $about  = ['name' => $artifact['name']] + ($plain === '' ? [] : ['description' => $plain]);
+        $images = array_column($data['images'], 'url');
+        $rating = $this->ratingSchema($artifact);
+
+        if (count($variants) === 1) {
+            $product = ['@type' => 'Product', '@id' => $url . '#product'] + $about
+                + ($images === [] ? [] : ['image' => $images])
+                + ($variants[0]['sku'] === null ? [] : ['sku' => $variants[0]['sku']])
+                + $rating + ['offers' => $offer($data['variants'][0], $variants[0]['stock'])];
+        } else {
+            $options = [];
+            foreach ($data['options'] as $option) {
+                $options[$option['public_id']] = ['name' => $option['name'], 'values' => array_column($option['values'], 'value', 'public_id')];
+            }
+            $product = ['@type' => 'ProductGroup', '@id' => $url . '#product', 'productGroupID' => $artifact['public_id'], 'url' => $url] + $about
+                + ($images === [] ? [] : ['image' => $images]) + $rating
+                + ['hasVariant' => array_map(static function (array $raw, array $variant) use ($artifact, $about, $images, $options, $offer, $url): array {
+                    $chosen = [];
+                    foreach ($variant['values'] as $optionId => $valueId) {
+                        if (isset($options[$optionId]['values'][$valueId])) {
+                            $chosen[] = ['@type' => 'PropertyValue', 'name' => $options[$optionId]['name'], 'value' => $options[$optionId]['values'][$valueId]];
+                        }
+                    }
+                    $image = $variant['image'] ?? $images[0] ?? null;
+
+                    return ['@type' => 'Product', '@id' => $url . '#' . rawurlencode($variant['public_id']), 'name' => $artifact['name'] . ' - ' . $variant['label']] + $about
+                        + ($image === null ? [] : ['image' => $image])
+                        + ($variant['sku'] === null ? [] : ['sku' => $variant['sku']])
+                        + ($chosen === [] ? [] : ['additionalProperty' => $chosen])
+                        + ['offers' => $offer($raw, $variant['stock'])];
+                }, $data['variants'], $variants)];
+        }
+
+        return $this->schemaGraph($product, $crumbs);
+    }
+
+    /**
+     * A service's page for search engines, as productSchema(): a Service with an Offer for each variant, whose url is
+     * where its free times or sessions are searched. Whether one can be booked depends on the day, so it is not said.
+     * @param array       $business v1/mart/site's
+     * @param array       $data     v1/mart/artifact
+     * @param list<array> $variants serviceVariants() of $data
+     * @param string      $plain    the description as plain text
+     * @param list<array> $crumbs   breadcrumbs()
+     * @return array
+     */
+    private function serviceSchema(array $business, array $data, array $variants, string $plain, array $crumbs): array
+    {
+        if ($variants === []) {
+            return $this->schemaGraph(null, $crumbs);
+        }
+        $artifact = $data['artifact'];
+        $url      = $this->businessUrl((string) $business['slug'], 'service/' . rawurlencode($artifact['public_id']));
+        $images   = array_column($data['images'], 'url');
+
+        return $this->schemaGraph(['@type' => 'Service', '@id' => $url . '#service', 'url' => $url, 'name' => $artifact['name']]
+            + ($plain === '' ? [] : ['description' => $plain])
+            + ($images === [] ? [] : ['image' => $images])
+            + ['provider' => ['@type' => 'Organization', 'name' => $business['name']]]
+            + $this->ratingSchema($artifact)
+            + ['offers' => array_map(fn (array $raw, array $variant): array => ['name' => $variant['label']]
+                + $this->offerSchema($business, $artifact, $raw, $variant['search_url']), $data['variants'], $variants)], $crumbs);
+    }
+
+    /**
+     * The JSON-LD of a page: what it is of, when there is something to tell, and its breadcrumbs, when it has them
+     * @param array|null  $item
+     * @param list<array> $crumbs breadcrumbs()
+     * @return array
+     */
+    private function schemaGraph(?array $item, array $crumbs = []): array
+    {
+        $trail = ['@type' => 'BreadcrumbList', 'itemListElement' => array_map(static fn (array $crumb, int $i): array => [
+            '@type'    => 'ListItem',
+            'position' => $i + 1,
+            'name'     => $crumb['name'],
+        ] + ($crumb['url'] === null ? [] : ['item' => $crumb['url']]), $crumbs, array_keys($crumbs))];
+
+        return ['@context' => 'https://schema.org', '@graph' => array_merge($item === null ? [] : [$item], $crumbs === [] ? [] : [$trail])];
+    }
+
+    /**
+     * The business for search engines, on its home pages and its contact page: an Organization with what the page
+     * shows of it. Its stores are on the contact page only, each people can visit as a LocalBusiness with its address.
+     * @param array $site       v1/mart/site
+     * @param bool  $withStores
+     * @return array
+     */
+    private function businessSchema(array $site, bool $withStores = false): array
+    {
+        helper('html');
+        $business = $site['business'];
+        $country  = (string) $business['country_code'];
+        $contact  = is_array($business['contact'] ?? null) ? $business['contact'] : [];
+        $url      = $this->businessUrl((string) $business['slug'], '');
+        $logo     = $this->logo($site['theme']['logo'] ?? null);
+        $filled   = static fn (array $fields): array => array_filter($fields, static fn ($value): bool => $value !== null && $value !== '' && $value !== []);
+        $stores   = [];
+        foreach ($withStores && is_array($site['stores'] ?? null) ? $site['stores'] : [] as $store) {
+            $address = $store['type'] === 'O' ? null : $this->addressSchema($store, $country);
+            if ($address !== null) {
+                $stores[] = $filled([
+                    '@type'     => 'LocalBusiness',
+                    'name'      => $business['name'] . ' - ' . $store['name'],
+                    'address'   => $address,
+                    'telephone' => $this->phone($store['phone_number'] ?? null)['tel'] ?? null,
+                    'hasMap'    => $this->mapsUrl($store['google_maps_url'] ?? null),
+                    'image'     => $logo['url'] ?? null,
+                ]);
+            }
+        }
+
+        return $filled([
+            '@type'       => 'Organization',
+            '@id'         => $url . '#business',
+            'name'        => $business['name'],
+            'url'         => $url,
+            'logo'        => $logo['url'] ?? null,
+            'slogan'      => trim((string) ($business['slogan'] ?? '')),
+            'description' => trim((string) ($site['meta']['description'] ?? '')),
+            'email'       => trim((string) ($contact['email_address'] ?? '')),
+            'telephone'   => $this->phone($contact['phone_number'] ?? null)['tel'] ?? null,
+            'address'     => $this->addressSchema($contact, $country),
+            'sameAs'      => array_values(array_filter([$this->websiteUrl($contact), ...array_column(socialLinksOf($site), 'url')])),
+            'location'    => $stores,
+        ]);
+    }
+
+    /** An address (as addressLines() takes it) as a schema.org PostalAddress, or null for none */
+    private function addressSchema(array $address, string $countryCode): ?array
+    {
+        $value       = static fn (string $key): string => trim((string) ($address[$key] ?? ''));
+        $subdivision = $value('subdivision_code');
+        $parts       = array_filter([
+            'streetAddress'   => implode(', ', array_filter([$value('address_line_1'), $value('address_line_2')], 'strlen')),
+            'addressLocality' => $value('city'),
+            'addressRegion'   => $subdivision === '' ? '' : (listSupportedSubdivisions($countryCode)[$subdivision] ?? $subdivision),
+            'postalCode'      => $value('postal_code'),
+        ], 'strlen');
+
+        return $parts === [] ? null : ['@type' => 'PostalAddress'] + $parts + ['addressCountry' => $countryCode];
+    }
+
+    /** A variant (v1/mart/artifact's) as a schema.org Offer, at the price the page shows */
+    private function offerSchema(array $business, array $artifact, array $variant, string $url): array
+    {
+        $price = ['price' => $variant['price']['active'], 'priceCurrency' => (string) $business['currency_code']];
+        // I: tax is in the price; E: it is added at the checkout; X: there is none to tell of
+        $taxIncluded = ['I' => true, 'E' => false][$artifact['tax']['calculation'] ?? ''] ?? null;
+
+        return ['@type' => 'Offer', 'url' => $url] + $price + ['seller' => ['@type' => 'Organization', 'name' => $business['name']]]
+            + ($taxIncluded === null ? [] : [
+                'priceSpecification' => ['@type' => 'UnitPriceSpecification'] + $price + ['valueAddedTaxIncluded' => $taxIncluded],
+            ]);
+    }
+
+    /** An artifact's rating for its schema, to be added to it; nothing when it has none */
+    private function ratingSchema(array $artifact): array
+    {
+        return (int) ($artifact['rating']['count'] ?? 0) === 0 ? [] : ['aggregateRating' => [
+            '@type'       => 'AggregateRating',
+            'ratingValue' => $artifact['rating']['average'],
+            'ratingCount' => (int) $artifact['rating']['count'],
+        ]];
     }
 
     /** Lines a cart holds at most */
@@ -2562,6 +2754,14 @@ class Business extends BaseController
         helper('html');
 
         return ['label' => formatPhoneNumber($number), 'tel' => preg_replace('/[^\d+]/', '', $number)];
+    }
+
+    /** The business's own website from its contact, https:// when it gave no scheme, or null for none */
+    private function websiteUrl(array $contact): ?string
+    {
+        $website = trim((string) ($contact['website'] ?? ''));
+
+        return $website === '' ? null : (preg_match('#^https?://#i', $website) ? $website : 'https://' . $website);
     }
 
     /**

@@ -60,6 +60,10 @@ if ($indexable) {
     <meta property="og:url" content="<?= esc($canonical, 'attr') ?>">
     <meta property="og:image" content="<?= esc($og_image ?? $logoUrl, 'attr') ?>">
     <meta name="twitter:card" content="summary">
+    <?php if ($indexable && ! empty($structured_data)): ?>
+    <!-- For search engines (schema.org) -->
+    <script type="application/ld+json"><?= json_encode($structured_data, JSON_HEX_TAG | JSON_HEX_AMP | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) ?></script>
+    <?php endif ?>
     <!-- Fonts -->
     <link href="https://fonts.googleapis.com" rel="preconnect">
     <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
