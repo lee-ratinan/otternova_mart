@@ -81,57 +81,6 @@ $canonical   = current_url();
     <style>
         :root {<?php foreach ($css['fonts'] as $key => $value): ?><?= $key . ': ' . $value ?>;<?php endforeach ?>}
         :root {<?php foreach ($css['colors'] as $key => $value): ?><?= $key . ': ' . $value ?>;<?php endforeach ?>}
-        /* main.css's .light-background is a fixed dark navy; a tint of the business's own colours instead, so the
-           sections that alternate with it (about_01, testimonials_01, why_us_01) stay readable */
-        .light-background {--surface-color: inherit; --background-color: color-mix(in srgb, var(--accent-color) 5%, var(--surface-color));}
-        /* likewise main.css's header is fixed dark navy and its menu fixed light grey: the business's colours instead,
-           so its name (--heading-color) and the menu stay readable whichever colours it picked */
-        .header {--background-color: inherit; --surface-color: inherit;}
-        :root {--nav-color: var(--default-color); --nav-hover-color: var(--accent-color); --nav-mobile-background-color: var(--surface-color);
-            --nav-dropdown-background-color: var(--surface-color); --nav-dropdown-color: var(--default-color); --nav-dropdown-hover-color: var(--accent-color);}
-        /* the footer of _layout_otternova.php (themes/mart/css/main.css's .footer), in place of main.css's own */
-        .footer {padding-bottom: 0; border-top: 1px solid color-mix(in srgb, var(--default-color), transparent 90%);}
-        .footer .footer-main {padding: 70px 0 40px;}
-        .footer .footer-main .footer-widget {margin-bottom: 30px;}
-        .footer .footer-main .footer-widget .logo {display: inline-block; margin-bottom: 20px; line-height: normal;}
-        .footer .footer-main .footer-widget .logo span {color: var(--heading-color); font-size: 26px; font-weight: 700; letter-spacing: .5px; font-family: var(--heading-font);}
-        .footer .footer-main .footer-widget .footer-logo {width: 40px; height: 40px; max-height: none; margin: 0; border-radius: 10px; object-fit: cover;}
-        .footer .footer-main .footer-widget p {margin-bottom: 20px; line-height: 1.7;}
-        .footer .footer-main .footer-about-text {max-width: 360px; color: color-mix(in srgb, var(--default-color), transparent 25%); font-size: 15px; font-family: inherit;}
-        .footer .footer-main .footer-widget h4 {font-size: 18px; font-weight: 600; margin-bottom: 25px; padding-bottom: 0;}
-        .footer .footer-main .footer-widget h4 a {color: inherit;}
-        .footer .footer-main .footer-widget h4 a:hover {color: var(--accent-color);}
-        .footer .footer-main .footer-links {list-style: none; padding: 0; margin: 0;}
-        .footer .footer-main .footer-links li {margin-bottom: 12px;}
-        .footer .footer-main .footer-links a {color: color-mix(in srgb, var(--default-color), transparent 30%); transition: all .3s ease; position: relative; display: inline-block;}
-        .footer .footer-main .footer-links a:hover {color: var(--accent-color); padding-left: 5px;}
-        .footer .footer-main .footer-links a:before {content: ""; position: absolute; width: 0; height: 1px; bottom: -2px; left: 0; background-color: var(--accent-color); transition: all .3s ease;}
-        .footer .footer-main .footer-links a:hover:before {width: 100%;}
-        .footer .footer-main .social-icons {display: flex; gap: 12px; flex-wrap: wrap;}
-        .footer .footer-main .social-icons a {display: flex; align-items: center; justify-content: center; width: 36px; height: 36px; border-radius: 50%; font-size: 16px; transition: all .3s ease;
-            background-color: color-mix(in srgb, var(--default-color), transparent 90%); color: var(--default-color);}
-        .footer .footer-main .social-icons a:hover {background-color: var(--accent-color); transform: rotate(360deg); color: var(--contrast-color);}
-        .footer .footer-main .footer-languages {display: flex; flex-wrap: wrap; align-items: center; gap: 6px;}
-        .footer .footer-main .footer-languages i {color: var(--accent-color); margin-right: 4px;}
-        .footer .footer-main .footer-languages a {padding: 3px 12px; border: 1px solid color-mix(in srgb, var(--default-color), transparent 80%); border-radius: 999px; font-size: 13px;
-            color: color-mix(in srgb, var(--default-color), transparent 20%); transition: all .2s ease;}
-        .footer .footer-main .footer-languages a:hover, .footer .footer-main .footer-languages a.active {border-color: var(--accent-color); color: var(--accent-color);}
-        .footer .footer-main .footer-languages a.active {background-color: color-mix(in srgb, var(--accent-color), transparent 90%); font-weight: 600;}
-        .footer .footer-main .footer-contact .contact-item {display: flex; align-items: flex-start; margin-bottom: 15px;}
-        .footer .footer-main .footer-contact .contact-item i {color: var(--accent-color); font-size: 18px; margin-right: 12px; margin-top: 1px;}
-        .footer .footer-main .footer-contact .contact-item a, .footer .footer-main .footer-contact .contact-item address {color: color-mix(in srgb, var(--default-color), transparent 25%); line-height: 1.5; word-break: break-word;}
-        .footer .footer-main .footer-contact .contact-item a:hover {color: var(--accent-color);}
-        .footer .footer-bottom {background-color: color-mix(in srgb, var(--default-color), transparent 95%); padding: 25px 0;}
-        .footer .footer-bottom .copyright {padding: 0; background: none; font-size: 14px;}
-        .footer .footer-bottom .copyright strong {color: color-mix(in srgb, var(--default-color), transparent 10%);}
-        .footer .footer-bottom .legal-links {display: flex; flex-wrap: wrap; gap: 8px 20px; justify-content: center;}
-        .footer .footer-bottom .legal-links a {color: color-mix(in srgb, var(--default-color), transparent 40%); font-size: 13px; transition: color .3s ease;}
-        .footer .footer-bottom .legal-links a:hover {color: var(--accent-color);}
-        .footer .footer-bottom .legal-links .powered-by {font-weight: 600;}
-        /* the header's name when it is not the h1, styled as main.css styles .header .logo h1; the menu toggle as a button */
-        .header .logo span.sitename {font-size: 30px; margin: 0; padding: 0; font-weight: 600; color: var(--heading-color); font-family: var(--heading-font); line-height: 1.2;}
-        button.mobile-nav-toggle {background: none; border: 0; padding: 0;}
-        .skip-link:focus {position: fixed !important; top: 8px; left: 8px; z-index: 10000; padding: 8px 16px; background: var(--surface-color, #fff); color: var(--accent-color); border: 2px solid var(--accent-color); border-radius: 6px;}
     </style>
 
     <!-- =======================================================
