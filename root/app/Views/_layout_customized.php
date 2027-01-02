@@ -19,7 +19,7 @@
  * @var array|null  $structured_data  the page's schema.org JSON-LD
  * @var string|null $preview          'page' (a preview link) or 'design' (a design with sample texts), else null
  */
-$faviconUrl = isset($logo['url']) && $logo['shape'] === 'S' ? $logo['url'] : assets_url('img/logo.webp');
+$faviconUrl = isset($logo['url']) && $logo['shape'] === 'S' ? $logo['url'] : assets_url('img/logo/logo.webp');
 // one h1 a page: a hero section has its own headline, else the header's name is the page's h1
 $hasHero     = array_filter($sections ?? [], static fn (array $section): bool => str_starts_with((string) ($section['view'] ?? ''), 'sections/hero')) !== [];
 $siteNameTag = $hasHero ? 'span' : 'h1';
@@ -49,7 +49,7 @@ $canonical   = current_url();
     <meta property="og:site_name" content="<?= esc($business_name, 'attr') ?>">
     <meta property="og:title" content="<?= esc($page_title, 'attr') ?>">
     <meta property="og:url" content="<?= esc($canonical, 'attr') ?>">
-    <meta property="og:image" content="<?= esc($logo['url'] ?? assets_url('img/logo.webp'), 'attr') ?>">
+    <meta property="og:image" content="<?= esc($logo['url'] ?? assets_url('img/logo/logo.webp'), 'attr') ?>">
     <meta name="twitter:card" content="summary">
     <?php if ($preview === null && ! empty($structured_data)): ?>
     <!-- For search engines (schema.org) -->

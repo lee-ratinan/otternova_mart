@@ -44,9 +44,9 @@ if ($indexable) {
     <?php endif ?>
     <!-- Favicons -->
     <?php
-    $logoUrl     = $logo['url'] ?? assets_url('img/logo');
+    $logoUrl     = $logo['url'] ?? assets_url('img/logo/?locale=' . rawurlencode($locale));
     // the business's logo, when it has one; a wide one is too narrow for a favicon, so that keeps OtterNova's
-    $faviconUrl  = isset($logo['url']) && $logo['shape'] === 'S' ? $logo['url'] : assets_url('img/logo.webp');
+    $faviconUrl  = isset($logo['url']) && $logo['shape'] === 'S' ? $logo['url'] : assets_url('img/logo/logo.webp');
     ?>
     <link href="<?= esc($faviconUrl, 'attr') ?>" rel="icon">
     <link href="<?= esc($faviconUrl, 'attr') ?>" rel="apple-touch-icon">
@@ -58,7 +58,7 @@ if ($indexable) {
     <meta property="og:description" content="<?= esc($description, 'attr') ?>">
     <?php endif ?>
     <meta property="og:url" content="<?= esc($canonical, 'attr') ?>">
-    <meta property="og:image" content="<?= esc($og_image ?? $logoUrl, 'attr') ?>">
+    <meta property="og:image" content="<?= esc($og_image ?? $logo['url'] ?? assets_url('img/logo/logo.webp'), 'attr') ?>">
     <meta name="twitter:card" content="summary">
     <?php if ($indexable && ! empty($structured_data)): ?>
     <!-- For search engines (schema.org) -->
